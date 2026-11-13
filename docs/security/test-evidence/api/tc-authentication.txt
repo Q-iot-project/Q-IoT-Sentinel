@@ -1,0 +1,48 @@
+Q-IoT Sentinel - API Authentication Evidence
+
+Date: 2026-11-07
+Environment: Localhost (127.0.0.1:8001)
+
+Test 1: Device request without token
+Expected: 401 Unauthorized
+Actual: 401 Unauthorized
+Result: PASS
+
+Test 2: Backend request without token
+Expected: 401 Unauthorized
+Actual: 401 Unauthorized
+Result: PASS
+
+Test 3: Valid device01 token
+Expected: 200 OK
+Actual: 200 OK
+Result: PASS
+
+Test 4: Valid backend token
+Expected: 200 OK
+Actual: 200 OK
+Result: PASS
+
+Test 5: device01 token used as device02
+Expected: 401 Unauthorized
+Actual: 401 Unauthorized
+Result: PASS
+
+Test 6: device02 token used as device01
+Expected: 401 Unauthorized
+Actual: Unauthorized
+Result: PASS
+
+Conclusion:
+The API enforces device-specific authentication
+and backend authentication.
+Cross-device token misuse was rejected.
+
+Test 7: Unregistered device03
+Expected: 401 Unauthorized
+Actual: 401 Unauthorized
+Result: PASS
+
+Conclusion:
+Unregistered device03 was rejected even when
+using device01 credentials.

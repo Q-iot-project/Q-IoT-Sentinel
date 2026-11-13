@@ -1,0 +1,33 @@
+Q-IoT Sentinel - TC-03 Input Validation Evidence
+
+Date: 2026-11-05
+Endpoint: POST /api/v1/telemetry/
+Environment: Localhost (127.0.0.1:8001)
+
+Test 1:
+Invalid temperature type ("HOT")
+Expected: HTTP 422
+Actual: HTTP 422
+Result: PASS
+
+Test 2:
+Humidity out of range (150)
+Expected: HTTP 422
+Actual: HTTP 422
+Result: PASS
+
+Test 3:
+Unexpected field ("admin")
+Expected: HTTP 422
+Actual: HTTP 422
+Result: PASS
+
+Test 4:
+Invalid device ID ("admin")
+Expected: HTTP 422
+Actual: HTTP 422
+Result: PASS
+
+Conclusion:
+The API rejected all tested invalid inputs
+through Pydantic schema validation.

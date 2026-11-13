@@ -4,6 +4,7 @@ from uuid import uuid4
 from fastapi import FastAPI, Query
 
 from .schemas import SensorEventIn
+from .api.telemetry import router as telemetry_router
 
 app = FastAPI(title="Q-IoT Sentinel Backend", version="0.1.0")
 
@@ -28,3 +29,5 @@ def ingest_event(event: SensorEventIn):
 @app.get("/events")
 def list_events(limit: int = Query(50, ge=1, le=500)):
     return list(reversed(EVENTS))[:limit]
+
+app.include_router(telemetry_router)
