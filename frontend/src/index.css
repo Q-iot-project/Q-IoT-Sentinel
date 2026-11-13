@@ -1,0 +1,31 @@
+/* General settings for the entire website */
+:root {
+  font-family: Arial, sans-serif;
+  color: #f8fafc;
+  background-color: #0b1220;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* Include padding and borders in element sizes */
+* {
+  box-sizing: border-box;
+}
+
+/* Remove default browser spacing */
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+/* React application container */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Use the same font in buttons and inputs */
+button,
+input {
+  font: inherit;
+}

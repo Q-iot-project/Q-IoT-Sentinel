@@ -1,0 +1,92 @@
+/* Main dashboard */
+.dashboard {
+  min-height: 100vh;
+  background-color: #0b1220;
+  color: #f8fafc;
+  padding: 40px;
+}
+
+/* Dashboard header */
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.dashboard-header h1 {
+  font-size: 42px;
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+.dashboard-header p {
+  font-size: 18px;
+  color: #94a3b8;
+}
+
+/* Overview section */
+.overview {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.overview h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.demo-note {
+  color: #94a3b8;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* Cards container */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Individual card */
+.card {
+  background-color: #172338;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
+
+.card h3 {
+  color: #94a3b8;
+  font-size: 16px;
+  font-weight: normal;
+  margin: 0 0 20px;
+}
+
+.card p {
+  color: #38bdf8;
+  font-size: 30px;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Tablet screens */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile screens */
+@media (max-width: 500px) {
+  .dashboard {
+    padding: 20px;
+  }
+
+  .dashboard-header h1 {
+    font-size: 30px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
