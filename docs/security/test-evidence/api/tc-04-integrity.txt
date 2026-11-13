@@ -1,0 +1,23 @@
+﻿Q-IoT Sentinel - TC-04 Integrity Verification
+Execution Date: 2026-11-13
+
+Test Objective:
+Verify that telemetry with an invalid HMAC signature is rejected,
+while correctly signed telemetry is accepted.
+
+Test 1: Invalid HMAC Signature
+HTTP Status: 401
+Response: Telemetry integrity verification failed
+Result: PASS
+
+Test 2: Valid HMAC Signature
+HTTP Status: 200
+Response: Telemetry integrity verified
+Result: PASS
+
+Conclusion:
+The API rejected telemetry with an invalid signature and accepted
+telemetry with a valid signature.
+
+Environment:
+Local FastAPI TestClient
