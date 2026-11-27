@@ -235,3 +235,5 @@ mqtt/logs/
 # Private keys and certificates
 *.pem
 *.key
+# Q-IoT Sentinel - Simulation Results
+results/*.json

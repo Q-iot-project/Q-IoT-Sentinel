@@ -1,4 +1,3 @@
-
 Test ID,Requirement ID,Test Scenario,Expected Result,Actual Result,Status,Evidence,Execution Date
 TC-01,SR-01,Unregistered device sends telemetry,Message rejected,Unregistered device03 rejected with HTTP 401,PASS,docs/security/test-evidence/api/tc-authentication.txt,2026-11-07
 TC-02,SR-02,Unauthorized MQTT publishing,Publishing denied,Device01 publish to device02 topic denied by broker (rc135),PASS,docs/security/test-evidence/mqtt/tc-backend-acl.log,2026-11-05
@@ -12,3 +11,4 @@ TC-09,SR-09,Generate security event,Event recorded,Not executed,NOT TESTED,,
 TC-10,SR-10,Exceed API rate limit,Request limited,Not executed,NOT TESTED,,
 TC-11,SR-11,Unauthorized model modification,Modification rejected,Not executed,NOT TESTED,,
 TC-12,SR-12,Inspect logs for sensitive secrets,No secrets found,Not executed,NOT TESTED,,
+TC-13,SR-01,Three-device end-to-end telemetry integration,All three simulated devices successfully deliver telemetry through MQTT to Backend,51 accepted records (17 per device); HTTP 200,PASS,docs/security/test-evidence/api/tc-13-e2e-iot-integration.txt,2026-11-27
