@@ -1,31 +1,72 @@
-/* General settings for the entire website */
+
 :root {
-  font-family: Arial, sans-serif;
-  color: #f8fafc;
-  background-color: #0b1220;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #edf3ff;
+  background: #080e1c;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
 }
 
-/* Include padding and borders in element sizes */
 * {
   box-sizing: border-box;
 }
 
-/* Remove default browser spacing */
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   min-width: 320px;
+  min-height: 100vh;
 }
 
-/* React application container */
 #root {
   width: 100%;
   min-height: 100vh;
 }
 
-/* Use the same font in buttons and inputs */
 button,
-input {
+input,
+select {
   font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #22d3ee40;
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1324;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b3c55;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #405875;
 }
