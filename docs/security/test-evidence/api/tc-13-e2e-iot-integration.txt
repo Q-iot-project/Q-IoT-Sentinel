@@ -1,0 +1,43 @@
+Q-IoT Sentinel - End-to-End IoT Integration Evidence
+
+Test: Simulator -> MQTT Broker -> Backend API
+Environment: Local development environment
+Execution Date: 2026-11-27
+
+Test Objective:
+Verify that all three simulated IoT devices can publish telemetry
+through the MQTT broker and that the Backend accepts the messages.
+
+Components:
+- IoT Simulator
+- Mosquitto MQTT Broker
+- FastAPI Backend
+- Telemetry API
+
+Observed Results:
+HTTP Status: 200
+Total accepted telemetry records: 51
+
+Device Distribution:
+device01: 17 records
+device02: 17 records
+device03: 17 records
+
+Expected Result:
+Telemetry from all three devices is accepted by the Backend.
+
+Actual Result:
+51 records were accepted successfully, with 17 records
+attributed to each device.
+
+Result: PASS
+
+Important Limitations:
+- Backend telemetry storage is currently in-memory.
+- This test does not prove PostgreSQL persistence.
+- This test does not prove complete replay-attack protection.
+- This result applies to the recorded test run only.
+
+Evidence Source:
+Backend telemetry API response collected after running
+the three-device simulator with the MQTT broker and Backend active.
