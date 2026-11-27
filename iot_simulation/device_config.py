@@ -1,4 +1,10 @@
 import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+ENV_PATH = Path(__file__).resolve().parent / ".env"
+
+load_dotenv(dotenv_path=ENV_PATH, override=False)
 
 BROKER = "127.0.0.1"
 PORT = 1883
