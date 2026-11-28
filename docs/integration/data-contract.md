@@ -1,50 +1,101 @@
+﻿# Q-IoT Sentinel - Integration Data Contract
 
-# Q-IoT Sentinel - Integration Data Contract
-
-**Version:** 0.1
+**Version:** 0.2
 **Status:** Draft - Pending Team Approval
 **Owner:** Project Lead & Cybersecurity
+**Last Updated:** 2026-11-27
 
-This document defines the proposed shared data formats for integrating the Q-IoT Sentinel components.
+This document defines the shared data formats and integration rules for Q-IoT Sentinel.
 
-These formats are proposals and do not imply that all endpoints or features have already been implemented.
+It distinguishes between currently implemented and tested interfaces and proposed formats that still require team approval.
 
 ---
 
-## 1. Telemetry
+## 1. Device Identity
 
-The current secure Backend telemetry endpoint expects the following structure:
+The following device IDs are used by the current IoT simulator and Backend integration:
+
+| Device ID | Sensor ID | Sensor Type | Unit |
+|---|---|---|---|
+| device01 | temp_sensor_01 | temperature | C |
+| device02 | pressure_sensor_01 | pressure | bar |
+| device03 | flow_sensor_01 | water-flow | L/min |
+
+These identifiers must remain consistent across MQTT, Backend, Security, ML/QML, and Frontend components.
+
+---
+
+## 2. Telemetry
+
+### 2.1 Current Implemented Payload
+
+The current simulator and secure Backend integration use the following unified telemetry structure:
 
 ```json
 {
   "device_id": "device01",
-  "temperature": 25.0,
-  "humidity": 60.0,
+  "sensor_id": "temp_sensor_01",
+  "sensor_type": "temperature",
+  "value": 25.123456,
+  "unit": "C",
   "timestamp": 1794652200,
-  "signature": "64-character-hex-hmac"
+  "signature": "64-character-lowercase-hex-hmac"
 }
 ```
 
-### Fields
+### 2.2 Field Definitions
 
-- `device_id`: Unique identifier of the simulated IoT device.
-- `temperature`: Temperature reading in Celsius.
-- `humidity`: Humidity reading as a percentage.
-- `timestamp`: Unix timestamp.
-- `signature`: HMAC-SHA256 signature used to verify message integrity.
+- `device_id`: Unique simulated device identifier.
+- `sensor_id`: Sensor identifier associated with the device.
+- `sensor_type`: Measurement type.
+- `value`: Numeric sensor reading.
+- `unit`: Measurement unit.
+- `timestamp`: Unix timestamp in seconds.
+- `signature`: HMAC-SHA256 signature represented as lowercase hexadecimal.
 
-**Important:**
-- The current endpoint uses temperature and humidity fields.
-- Pressure and additional sensor types require coordination with the Backend developer.
-- Device tokens and HMAC keys must never be included in dashboard responses.
+### 2.3 MQTT Topics
+
+| Device | MQTT Topic |
+|---|---|
+| device01 | qiot/telemetry/device01/temperature |
+| device02 | qiot/telemetry/device02/pressure |
+| device03 | qiot/telemetry/device03/water-flow |
+
+### 2.4 Message Integrity
+
+The current HMAC canonical message format is:
+
+`device_id|sensor_id|sensor_type|value|unit|timestamp`
+
+The numeric value is formatted to six decimal places before signing.
+
+The signature uses HMAC-SHA256 and is encoded as lowercase hexadecimal.
+
+Private HMAC keys and device authentication tokens must never be included in telemetry responses or frontend data.
+
+### 2.5 Current Integration Status
+
+The simulator-to-MQTT-to-Backend integration has been tested locally.
+
+One recorded end-to-end test run resulted in:
+
+- Total accepted telemetry records: 51
+- device01: 17 records
+- device02: 17 records
+- device03: 17 records
+- HTTP response: 200
+
+The current Backend telemetry storage is in-memory. Persistent database storage must be verified separately.
 
 ---
 
-## 2. Security Events
+## 3. Security Events
 
-Proposed structure for recording normal and simulated attack events:
+### 3.1 Proposed Structure
 
-### Attack Event Example
+Security Events represent observed or simulated security-related activities.
+
+Example:
 
 ```json
 {
@@ -53,12 +104,12 @@ Proposed structure for recording normal and simulated attack events:
   "event_type": "attack",
   "attack_type": "Replay Attack",
   "ground_truth_label": "attack",
-  "timestamp": "2026-11-14T09:30:00Z",
+  "timestamp": "2026-11-27T09:30:00Z",
   "source": "simulation"
 }
 ```
 
-### Normal Event Example
+Normal event example:
 
 ```json
 {
@@ -67,35 +118,36 @@ Proposed structure for recording normal and simulated attack events:
   "event_type": "normal",
   "attack_type": null,
   "ground_truth_label": "normal",
-  "timestamp": "2026-11-14T09:31:00Z",
+  "timestamp": "2026-11-27T09:31:00Z",
   "source": "simulation"
 }
 ```
 
-### Proposed Attack Categories
+### 3.2 Proposed Attack Categories
 
-- `Sensor Manipulation`
-- `Replay Attack`
-- `Abnormal Message Rate`
-- `Unauthorized Publishing`
+- Sensor Manipulation
+- Replay Attack
+- Abnormal Message Rate
+- Unauthorized Publishing
 
-### Field Definitions
+### 3.3 Important Rules
 
-- `event_id`: Unique event identifier.
-- `device_id`: Device associated with the event.
-- `event_type`: `normal` or `attack`.
-- `attack_type`: Attack category, or `null` for normal events.
-- `ground_truth_label`: Known simulation label (`normal` or `attack`).
-- `timestamp`: Event time in ISO 8601 UTC format.
-- `source`: Origin of the event, such as `simulation`.
+- `event_id` must uniquely identify an event.
+- `event_type` must be `normal` or `attack`.
+- `attack_type` is null for normal events.
+- `ground_truth_label` represents the known simulation scenario.
+- `timestamp` uses ISO 8601 UTC.
+- Ground-truth labels must not be treated as ML/QML predictions.
 
-Ground-truth labels represent the known scenario used for testing. They are not ML/QML predictions.
+**Status:** Proposed - Security Event API and persistence require Backend confirmation.
 
 ---
 
-## 3. Security Alerts
+## 4. Security Alerts
 
-Proposed structure for security alerts displayed on the dashboard:
+### 4.1 Proposed Structure
+
+Security Alerts represent detections raised by an actual security detection mechanism.
 
 ```json
 {
@@ -104,38 +156,38 @@ Proposed structure for security alerts displayed on the dashboard:
   "alert_type": "Replay Attack",
   "severity": "High",
   "status": "New",
-  "timestamp": "2026-11-14T09:30:00Z",
+  "timestamp": "2026-11-27T09:30:00Z",
   "source": "security_detection"
 }
 ```
 
-### Proposed Values
+### 4.2 Proposed Values
 
-**Severity:**
-- `High`
-- `Medium`
-- `Low`
+Severity:
 
-**Status:**
-- `New`
-- `Resolved`
+- High
+- Medium
+- Low
 
-**Source:**
-- `security_detection`
+Status:
 
-### Important Distinction
+- New
+- Resolved
 
-A simulated attack event does not automatically mean that a security control detected it.
+### 4.3 Alert Rules
 
-An alert should only be generated when the relevant detection mechanism actually raises an alert.
+- A simulated attack does not automatically mean that an alert was generated.
+- An alert must only be created when a detection mechanism actually raises it.
+- Severity assignment rules must be documented and approved.
+- Alert records must remain distinguishable from simulation events and model predictions.
 
-Severity levels must be assigned according to documented rules.
+**Status:** Proposed - Requires Security and Backend approval.
 
 ---
 
-## 4. ML/QML Predictions
+## 5. ML/QML Predictions
 
-Proposed structure for model prediction results:
+### 5.1 Proposed Structure
 
 ```json
 {
@@ -146,86 +198,146 @@ Proposed structure for model prediction results:
   "prediction": "Suspicious",
   "score": 0.92,
   "score_type": "confidence",
-  "timestamp": "2026-11-14T09:30:01Z"
+  "timestamp": "2026-11-27T09:30:01Z"
 }
 ```
 
-### Proposed Values
-
-**Model Type:**
-- `Classical ML`
-- `Quantum ML`
-
-**Prediction:**
-- `Normal`
-- `Suspicious`
-
-### Field Definitions
+### 5.2 Proposed Fields
 
 - `prediction_id`: Unique prediction identifier.
-- `device_id`: Device associated with the prediction.
-- `input_event_id`: Event analyzed by the model, if applicable.
-- `model_type`: Model that generated the prediction.
+- `device_id`: Associated device.
+- `input_event_id`: Event analyzed, if applicable.
+- `model_type`: Classical ML or Quantum ML.
 - `prediction`: Model output.
-- `score`: Optional numeric score.
+- `score`: Optional numeric model score.
 - `score_type`: Meaning of the score, to be confirmed by the ML/QML developer.
-- `timestamp`: Prediction time in ISO 8601 UTC format.
+- `timestamp`: Prediction time in ISO 8601 UTC.
 
-The score must not be described as a confidence probability unless the model actually produces a calibrated probability.
+### 5.3 Important Rules
 
-ML/QML predictions must remain separate from simulation ground-truth labels.
+- Proposed model types: `Classical ML` and `Quantum ML`.
+- Proposed prediction labels: `Normal` and `Suspicious`.
+- A score must not be described as a calibrated probability unless the model actually produces one.
+- Predictions must remain separate from simulation ground-truth labels.
+- ML/QML model inputs and output formats require confirmation from Zaid.
 
----
-
-## 5. Shared Integration Rules
-
-1. Use consistent `device_id` values across MQTT, Backend, ML/QML, and Frontend.
-2. Use ISO 8601 UTC timestamps for new events, alerts, and predictions.
-3. The existing secure telemetry endpoint currently uses Unix timestamps. Changing this requires Backend coordination.
-4. Keep simulation ground-truth labels separate from actual ML/QML predictions.
-5. Do not expose device tokens, HMAC keys, or private cryptographic keys in frontend data.
-6. Use consistent field names across all components.
-7. Final formats require approval from the relevant team members.
+**Status:** Proposed - Pending ML/QML implementation and approval.
 
 ---
 
-## 6. Pending Team Confirmation
+## 6. Device Status
+
+The Frontend may need to display device availability.
+
+Proposed status values:
+
+- Online
+- Offline
+- Unknown
+
+The method for determining device status must be confirmed.
+
+Possible mechanisms include MQTT connection state, Last Will and Testament (LWT), or a telemetry timeout.
+
+No device status should be presented as verified until the Backend and IoT developers agree on its implementation.
+
+**Status:** Proposed.
+
+---
+
+## 7. PQC Integration
+
+The project includes an experimental Post-Quantum Cryptography module.
+
+The following are proposed integration areas:
+
+- ML-KEM: Post-quantum key encapsulation.
+- ML-DSA: Post-quantum digital signatures.
+- AES-GCM: Authenticated symmetric encryption.
+
+The team must document:
+
+- Algorithm and implementation library.
+- Key and ciphertext formats.
+- Nonce and authentication-tag handling for AES-GCM.
+- Public and private key storage requirements.
+- Key exchange and verification workflow.
+- Successful and unsuccessful test cases.
+
+Private cryptographic keys must never be exposed through the API or dashboard.
+
+**Status:** Proposed - Requires implementation and security testing.
+
+---
+
+## 8. Shared Integration Rules
+
+1. Use the same device IDs across all components.
+2. Preserve the currently implemented telemetry field names.
+3. Telemetry currently uses Unix timestamps in seconds.
+4. Proposed Security Events, Alerts, and Predictions use ISO 8601 UTC timestamps.
+5. Keep ground-truth labels separate from actual security alerts and model predictions.
+6. Never expose device tokens, HMAC keys, or private cryptographic keys.
+7. Keep mock frontend data distinguishable from real Backend responses.
+8. Document API errors and validation responses.
+9. Do not claim database persistence until it has been implemented and tested.
+10. Changes to shared interfaces require coordination between the relevant developers.
+
+---
+
+## 9. Pending Team Confirmation
 
 ### Laith - IoT & MQTT
-- Confirm device IDs and names.
+
+- Confirm device IDs and sensor identifiers.
 - Confirm sensor types and measurement units.
-- Provide actual MQTT message payload examples.
-- Explain how device online/offline status is determined.
+- Confirm final MQTT payload examples.
+- Confirm device online/offline mechanism.
+- Confirm whether message IDs or nonces will be added for stronger replay protection.
 
 ### Qusai - Backend & Database
-- Confirm available API endpoints.
-- Confirm request and response structures.
-- Confirm timestamp handling and timezone.
-- Confirm database persistence and error responses.
-- Coordinate changes to the existing secure telemetry endpoint.
 
-### Zaid - AI & Quantum ML
+- Confirm API endpoints and schemas.
+- Confirm telemetry validation and authentication behavior.
+- Confirm timestamp handling.
+- Confirm database persistence.
+- Confirm Security Event and Security Alert endpoints.
+- Confirm error response formats.
+
+### Zaid - Classical ML & QML
+
 - Confirm model input features.
 - Confirm output labels.
-- Confirm score type and meaning.
-- Provide sample prediction output.
+- Confirm score meaning and range.
+- Provide sample prediction responses.
+- Confirm how predictions reference input events.
 
 ### Mahmoud - Frontend & PQC Integration
-- Confirm frontend field mapping.
+
+- Confirm dashboard field mapping.
 - Confirm API integration requirements.
-- Keep mock data separate from real backend responses.
-- Keep security alerts separate from ML/QML predictions.
+- Keep mock data separate from real responses.
+- Keep alerts separate from predictions.
+- Confirm PQC integration requirements and test evidence.
 
 ### Project Lead & Cybersecurity
-- Define attack simulation categories.
+
+- Define attack simulation scenarios.
 - Maintain ground-truth labels.
-- Define security severity rules.
-- Develop security tests and review integration.
+- Define severity rules.
+- Review authentication, integrity, and replay protection.
+- Maintain security test evidence.
 
 ---
 
-## 7. Document Status
+## 10. Document Status
+
+**Current Version:** 0.2
 
 **Current Status:** Draft - Pending Team Approval
 
-This document will be updated after all team members confirm their respective data structures and integration requirements.
+The telemetry section reflects the currently tested simulator and Backend integration.
+
+Security Events, Security Alerts, ML/QML Predictions, Device Status, and PQC integration remain proposed interfaces until the responsible team members confirm their implementation details.
+
+Final approval is required before treating this document as the project's authoritative integration contract.
