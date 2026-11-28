@@ -1,0 +1,12 @@
+TC-09 - Security Event Logging Evidence
+Date: 2026-11-28
+Test: Generate security event using invalid MQTT JSON payload.
+MQTT Topic: qiot/telemetry/device01/temperature
+
+Observed Backend Log:
+WARNING:qiot.mqtt:Invalid JSON received on topic qiot/telemetry/device01/temperature
+
+Result: PASS
+
+Expected: Security event recorded.
+Actual: Backend logged the invalid JSON event.
