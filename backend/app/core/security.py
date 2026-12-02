@@ -1,3 +1,4 @@
+
 import os
 import hmac
 import hashlib
@@ -11,12 +12,21 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 load_dotenv(PROJECT_ROOT / ".env")
 
 
+ALLOWED_DEVICES = {
+    "device01",
+    "device02",
+    "device03"
+}
+
+
 def get_device_hmac_key(device_id: str) -> str | None:
-    keys = {
-        "device01": os.getenv("DEVICE01_HMAC_KEY"),
-        "device02": os.getenv("DEVICE02_HMAC_KEY"),
-    }
-    return keys.get(device_id)
+
+    if device_id not in ALLOWED_DEVICES:
+        return None
+
+    return os.getenv(
+        f"{device_id.upper()}_HMAC_KEY"
+    )
 
 
 def verify_device_token(
@@ -24,17 +34,20 @@ def verify_device_token(
     token: str | None
 ) -> None:
 
-    allowed_devices = {
-        "device01": os.getenv("DEVICE01_API_TOKEN"),
-        "device02": os.getenv("DEVICE02_API_TOKEN"),
-    }
+    expected_token = None
 
-    expected_token = allowed_devices.get(device_id)
+    if device_id in ALLOWED_DEVICES:
+        expected_token = os.getenv(
+            f"{device_id.upper()}_API_TOKEN"
+        )
 
     if (
         not expected_token
         or not token
-        or not hmac.compare_digest(expected_token, token)
+        or not hmac.compare_digest(
+            expected_token.encode("utf-8"),
+            token.encode("utf-8")
+        )
     ):
         raise HTTPException(
             status_code=401,
@@ -44,27 +57,42 @@ def verify_device_token(
 
 def verify_telemetry_signature(
     device_id: str,
-    temperature: float,
-    humidity: float,
+    sensor_id: str,
+    sensor_type: str,
+    value: float,
+    unit: str,
     timestamp: int,
     signature: str
 ) -> None:
 
-    key = get_device_hmac_key(device_id)
+    key_hex = get_device_hmac_key(device_id)
 
-    if not key:
+    if not key_hex:
         raise HTTPException(
             status_code=401,
             detail="Unknown device"
         )
 
+    try:
+        key = bytes.fromhex(key_hex)
+
+        if len(key_hex) != 64 or len(key) != 32:
+            raise ValueError("Invalid HMAC key")
+
+    except ValueError:
+        raise HTTPException(
+            status_code=500,
+            detail="Device security configuration error"
+        )
+
     message = (
-        f"{device_id}|{temperature}|{humidity}|{timestamp}"
+        f"{device_id}|{sensor_id}|{sensor_type}|"
+        f"{value:.6f}|{unit}|{timestamp}"
     )
 
     expected_signature = hmac.new(
-        key.encode(),
-        message.encode(),
+        key,
+        message.encode("utf-8"),
         hashlib.sha256
     ).hexdigest()
 
@@ -90,7 +118,10 @@ async def verify_backend_token(
     if (
         not expected_token
         or not token
-        or not hmac.compare_digest(expected_token, token)
+        or not hmac.compare_digest(
+            expected_token.encode("utf-8"),
+            token.encode("utf-8")
+        )
     ):
         raise HTTPException(
             status_code=401,

@@ -1,7 +1,19 @@
+
 import time
+import logging
 
-from fastapi import APIRouter, Header, Depends, HTTPException
+from fastapi import (
+    APIRouter,
+    Header,
+    Depends,
+    HTTPException,
+    Query
+)
 
+from sqlalchemy.orm import Session
+from sqlalchemy.exc import SQLAlchemyError
+
+from app.database import get_db
 from app.models.telemetry import TelemetryInput
 
 from app.core.security import (
@@ -10,24 +22,45 @@ from app.core.security import (
     verify_telemetry_signature
 )
 
+from app.services.telemetry_service import (
+    save_telemetry,
+    get_telemetry
+)
+
+
 router = APIRouter(
     prefix="/api/v1/telemetry",
     tags=["Telemetry"]
 )
 
-telemetry_records = []
+logger = logging.getLogger(__name__)
 
 MAX_MESSAGE_AGE = 300
 MAX_FUTURE_SKEW = 30
 
 
+def serialize_record(record):
+
+    return {
+        "id": record.id,
+        "device_id": record.device_id,
+        "sensor_id": record.sensor_id,
+        "sensor_type": record.sensor_type,
+        "value": record.value,
+        "unit": record.unit,
+        "timestamp": record.timestamp,
+        "received_at": record.received_at.isoformat()
+    }
+
+
 @router.post("/")
-async def receive_telemetry(
+def receive_telemetry(
     data: TelemetryInput,
     x_device_token: str | None = Header(
         default=None,
         alias="X-Device-Token"
-    )
+    ),
+    db: Session = Depends(get_db)
 ):
 
     verify_device_token(
@@ -47,21 +80,51 @@ async def receive_telemetry(
         )
 
     verify_telemetry_signature(
-        data.device_id,
-        data.temperature,
-        data.humidity,
-        data.timestamp,
-        data.signature
+        device_id=data.device_id,
+        sensor_id=data.sensor_id,
+        sensor_type=data.sensor_type,
+        value=data.value,
+        unit=data.unit,
+        timestamp=data.timestamp,
+        signature=data.signature
     )
 
-    record = data.model_dump(exclude={"signature"})
+    try:
 
-    telemetry_records.append(record)
+        record = save_telemetry(
+            db=db,
+            device_id=data.device_id,
+            sensor_id=data.sensor_id,
+            sensor_type=data.sensor_type,
+            value=data.value,
+            unit=data.unit,
+            timestamp=data.timestamp
+        )
+
+    except ValueError as exc:
+
+        db.rollback()
+
+        raise HTTPException(
+            status_code=400,
+            detail=str(exc)
+        )
+
+    except SQLAlchemyError:
+
+        db.rollback()
+
+        logger.error("Telemetry database write failed")
+
+        raise HTTPException(
+            status_code=503,
+            detail="Database operation failed"
+        )
 
     return {
         "status": "accepted",
-        "message": "Telemetry integrity verified",
-        "data": record
+        "message": "Telemetry verified and stored",
+        "data": serialize_record(record)
     }
 
 
@@ -69,9 +132,30 @@ async def receive_telemetry(
     "/",
     dependencies=[Depends(verify_backend_token)]
 )
-async def get_telemetry():
+def list_telemetry(
+    limit: int = Query(50, ge=1, le=500),
+    db: Session = Depends(get_db)
+):
 
-    return {
-        "count": len(telemetry_records),
-        "records": telemetry_records
-    }
+    try:
+
+        records = get_telemetry(db, limit)
+
+        return {
+            "count": len(records),
+            "records": [
+                serialize_record(record)
+                for record in records
+            ]
+        }
+
+    except SQLAlchemyError:
+
+        db.rollback()
+
+        logger.error("Telemetry database read failed")
+
+        raise HTTPException(
+            status_code=503,
+            detail="Database operation failed"
+        )
