@@ -1,0 +1,402 @@
+{
+    "environment": {
+        "python": "3.13.5",
+        "platform": "Windows-10-10.0.19045-SP0",
+        "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+        "logical_cpu_cores": 4,
+        "physical_cpu_cores": 2,
+        "total_ram_mib": 16259.20703125,
+        "numpy": "2.5.5",
+        "scikit_learn": "1.9.1",
+        "qiskit": "2.6.3",
+        "qiskit_machine_learning": "0.9.1",
+        "psutil": "7.2.2"
+    },
+    "experiment": {
+        "repeats": 5,
+        "random_seed": 42,
+        "training_samples": 200,
+        "testing_samples": 100,
+        "features": 4
+    },
+    "classical": {
+        "training": {
+            "summary": {
+                "elapsed_seconds": {
+                    "median": 0.0034733000002233894,
+                    "minimum": 0.0034077000000252156,
+                    "maximum": 0.003624199999649136
+                },
+                "cpu_time_seconds": {
+                    "median": 0.0,
+                    "minimum": 0.0,
+                    "maximum": 0.015625
+                },
+                "process_cpu_percent": {
+                    "median": 0.0,
+                    "minimum": 0.0,
+                    "maximum": 458.520409657082
+                },
+                "normalized_cpu_percent": {
+                    "median": 0.0,
+                    "minimum": 0.0,
+                    "maximum": 114.6301024142705
+                },
+                "baseline_ram_mib": {
+                    "median": 356.07421875,
+                    "minimum": 353.34375,
+                    "maximum": 356.2109375
+                },
+                "peak_sampled_ram_mib": {
+                    "median": 356.09375,
+                    "minimum": 353.4921875,
+                    "maximum": 356.23046875
+                },
+                "additional_ram_mib": {
+                    "median": 0.01953125,
+                    "minimum": 0.01953125,
+                    "maximum": 0.1484375
+                }
+            },
+            "individual_runs": [
+                {
+                    "elapsed_seconds": 0.0035961000003226218,
+                    "cpu_time_seconds": 0.0,
+                    "process_cpu_percent": 0.0,
+                    "normalized_cpu_percent": 0.0,
+                    "baseline_ram_mib": 353.34375,
+                    "peak_sampled_ram_mib": 353.4921875,
+                    "additional_ram_mib": 0.1484375
+                },
+                {
+                    "elapsed_seconds": 0.0034733000002233894,
+                    "cpu_time_seconds": 0.0,
+                    "process_cpu_percent": 0.0,
+                    "normalized_cpu_percent": 0.0,
+                    "baseline_ram_mib": 355.953125,
+                    "peak_sampled_ram_mib": 355.97265625,
+                    "additional_ram_mib": 0.01953125
+                },
+                {
+                    "elapsed_seconds": 0.003448999999818625,
+                    "cpu_time_seconds": 0.0,
+                    "process_cpu_percent": 0.0,
+                    "normalized_cpu_percent": 0.0,
+                    "baseline_ram_mib": 356.1015625,
+                    "peak_sampled_ram_mib": 356.12109375,
+                    "additional_ram_mib": 0.01953125
+                },
+                {
+                    "elapsed_seconds": 0.0034077000000252156,
+                    "cpu_time_seconds": 0.015625,
+                    "process_cpu_percent": 458.520409657082,
+                    "normalized_cpu_percent": 114.6301024142705,
+                    "baseline_ram_mib": 356.07421875,
+                    "peak_sampled_ram_mib": 356.09375,
+                    "additional_ram_mib": 0.01953125
+                },
+                {
+                    "elapsed_seconds": 0.003624199999649136,
+                    "cpu_time_seconds": 0.0,
+                    "process_cpu_percent": 0.0,
+                    "normalized_cpu_percent": 0.0,
+                    "baseline_ram_mib": 356.2109375,
+                    "peak_sampled_ram_mib": 356.23046875,
+                    "additional_ram_mib": 0.01953125
+                }
+            ]
+        },
+        "inference": {
+            "summary": {
+                "elapsed_seconds": {
+                    "median": 0.0019966999998359825,
+                    "minimum": 0.0019658999999592197,
+                    "maximum": 0.002757299999757379
+                },
+                "cpu_time_seconds": {
+                    "median": 0.0,
+                    "minimum": 0.0,
+                    "maximum": 0.015625
+                },
+                "process_cpu_percent": {
+                    "median": 0.0,
+                    "minimum": 0.0,
+                    "maximum": 767.0217465808652
+                },
+                "normalized_cpu_percent": {
+                    "median": 0.0,
+                    "minimum": 0.0,
+                    "maximum": 191.7554366452163
+                },
+                "baseline_ram_mib": {
+                    "median": 356.07421875,
+                    "minimum": 353.47265625,
+                    "maximum": 356.2109375
+                },
+                "peak_sampled_ram_mib": {
+                    "median": 356.09375,
+                    "minimum": 353.515625,
+                    "maximum": 356.23046875
+                },
+                "additional_ram_mib": {
+                    "median": 0.01953125,
+                    "minimum": 0.01953125,
+                    "maximum": 0.04296875
+                },
+                "samples_per_second": {
+                    "median": 50082.63635409147,
+                    "minimum": 36267.36300322752,
+                    "maximum": 50867.28724862627
+                }
+            },
+            "individual_runs": [
+                {
+                    "elapsed_seconds": 0.0020371000000523054,
+                    "cpu_time_seconds": 0.015625,
+                    "process_cpu_percent": 767.0217465808652,
+                    "normalized_cpu_percent": 191.7554366452163,
+                    "baseline_ram_mib": 353.47265625,
+                    "peak_sampled_ram_mib": 353.515625,
+                    "additional_ram_mib": 0.04296875,
+                    "samples_per_second": 49089.39178117538
+                },
+                {
+                    "elapsed_seconds": 0.0019966999998359825,
+                    "cpu_time_seconds": 0.0,
+                    "process_cpu_percent": 0.0,
+                    "normalized_cpu_percent": 0.0,
+                    "baseline_ram_mib": 355.953125,
+                    "peak_sampled_ram_mib": 355.97265625,
+                    "additional_ram_mib": 0.01953125,
+                    "samples_per_second": 50082.63635409147
+                },
+                {
+                    "elapsed_seconds": 0.00199129999964498,
+                    "cpu_time_seconds": 0.0,
+                    "process_cpu_percent": 0.0,
+                    "normalized_cpu_percent": 0.0,
+                    "baseline_ram_mib": 356.1015625,
+                    "peak_sampled_ram_mib": 356.12109375,
+                    "additional_ram_mib": 0.01953125,
+                    "samples_per_second": 50218.45026757825
+                },
+                {
+                    "elapsed_seconds": 0.0019658999999592197,
+                    "cpu_time_seconds": 0.0,
+                    "process_cpu_percent": 0.0,
+                    "normalized_cpu_percent": 0.0,
+                    "baseline_ram_mib": 356.07421875,
+                    "peak_sampled_ram_mib": 356.09375,
+                    "additional_ram_mib": 0.01953125,
+                    "samples_per_second": 50867.28724862627
+                },
+                {
+                    "elapsed_seconds": 0.002757299999757379,
+                    "cpu_time_seconds": 0.0,
+                    "process_cpu_percent": 0.0,
+                    "normalized_cpu_percent": 0.0,
+                    "baseline_ram_mib": 356.2109375,
+                    "peak_sampled_ram_mib": 356.23046875,
+                    "additional_ram_mib": 0.01953125,
+                    "samples_per_second": 36267.36300322752
+                }
+            ]
+        }
+    },
+    "quantum": {
+        "training": {
+            "summary": {
+                "elapsed_seconds": {
+                    "median": 1.0409232999991218,
+                    "minimum": 1.0190708999998606,
+                    "maximum": 1.058322899999439
+                },
+                "cpu_time_seconds": {
+                    "median": 1.078125,
+                    "minimum": 1.015625,
+                    "maximum": 1.078125
+                },
+                "process_cpu_percent": {
+                    "median": 101.8710830126204,
+                    "minimum": 99.07070002188154,
+                    "maximum": 103.99410678355727
+                },
+                "normalized_cpu_percent": {
+                    "median": 25.4677707531551,
+                    "minimum": 24.767675005470384,
+                    "maximum": 25.998526695889318
+                },
+                "baseline_ram_mib": {
+                    "median": 356.07421875,
+                    "minimum": 353.49609375,
+                    "maximum": 356.2109375
+                },
+                "peak_sampled_ram_mib": {
+                    "median": 356.12109375,
+                    "minimum": 355.72265625,
+                    "maximum": 356.4375
+                },
+                "additional_ram_mib": {
+                    "median": 0.15625,
+                    "minimum": 0.01953125,
+                    "maximum": 2.2265625
+                }
+            },
+            "individual_runs": [
+                {
+                    "elapsed_seconds": 1.0190708999998606,
+                    "cpu_time_seconds": 1.015625,
+                    "process_cpu_percent": 99.66185865970061,
+                    "normalized_cpu_percent": 24.915464664925153,
+                    "baseline_ram_mib": 353.49609375,
+                    "peak_sampled_ram_mib": 355.72265625,
+                    "additional_ram_mib": 2.2265625
+                },
+                {
+                    "elapsed_seconds": 1.0367174000002706,
+                    "cpu_time_seconds": 1.078125,
+                    "process_cpu_percent": 103.99410678355727,
+                    "normalized_cpu_percent": 25.998526695889318,
+                    "baseline_ram_mib": 355.953125,
+                    "peak_sampled_ram_mib": 356.0546875,
+                    "additional_ram_mib": 0.1015625
+                },
+                {
+                    "elapsed_seconds": 1.049818999999843,
+                    "cpu_time_seconds": 1.078125,
+                    "process_cpu_percent": 102.69627431015833,
+                    "normalized_cpu_percent": 25.674068577539582,
+                    "baseline_ram_mib": 356.1015625,
+                    "peak_sampled_ram_mib": 356.12109375,
+                    "additional_ram_mib": 0.01953125
+                },
+                {
+                    "elapsed_seconds": 1.058322899999439,
+                    "cpu_time_seconds": 1.078125,
+                    "process_cpu_percent": 101.8710830126204,
+                    "normalized_cpu_percent": 25.4677707531551,
+                    "baseline_ram_mib": 356.07421875,
+                    "peak_sampled_ram_mib": 356.23046875,
+                    "additional_ram_mib": 0.15625
+                },
+                {
+                    "elapsed_seconds": 1.0409232999991218,
+                    "cpu_time_seconds": 1.03125,
+                    "process_cpu_percent": 99.07070002188154,
+                    "normalized_cpu_percent": 24.767675005470384,
+                    "baseline_ram_mib": 356.2109375,
+                    "peak_sampled_ram_mib": 356.4375,
+                    "additional_ram_mib": 0.2265625
+                }
+            ]
+        },
+        "inference": {
+            "summary": {
+                "elapsed_seconds": {
+                    "median": 1.0928029000006063,
+                    "minimum": 1.073240500000793,
+                    "maximum": 1.0963870000005045
+                },
+                "cpu_time_seconds": {
+                    "median": 1.109375,
+                    "minimum": 1.09375,
+                    "maximum": 1.140625
+                },
+                "process_cpu_percent": {
+                    "median": 101.91098826397176,
+                    "minimum": 100.08666704667357,
+                    "maximum": 104.33549960895078
+                },
+                "normalized_cpu_percent": {
+                    "median": 25.47774706599294,
+                    "minimum": 25.021666761668392,
+                    "maximum": 26.083874902237696
+                },
+                "baseline_ram_mib": {
+                    "median": 356.0625,
+                    "minimum": 355.703125,
+                    "maximum": 356.41796875
+                },
+                "peak_sampled_ram_mib": {
+                    "median": 356.12109375,
+                    "minimum": 355.97265625,
+                    "maximum": 356.5
+                },
+                "additional_ram_mib": {
+                    "median": 0.08203125,
+                    "minimum": 0.01953125,
+                    "maximum": 0.26953125
+                },
+                "samples_per_second": {
+                    "median": 91.5078098712444,
+                    "minimum": 91.20866993128702,
+                    "maximum": 93.17576069848847
+                }
+            },
+            "individual_runs": [
+                {
+                    "elapsed_seconds": 1.073240500000793,
+                    "cpu_time_seconds": 1.09375,
+                    "process_cpu_percent": 101.91098826397176,
+                    "normalized_cpu_percent": 25.47774706599294,
+                    "baseline_ram_mib": 355.703125,
+                    "peak_sampled_ram_mib": 355.97265625,
+                    "additional_ram_mib": 0.26953125,
+                    "samples_per_second": 93.17576069848847
+                },
+                {
+                    "elapsed_seconds": 1.0932280999995783,
+                    "cpu_time_seconds": 1.140625,
+                    "process_cpu_percent": 104.33549960895078,
+                    "normalized_cpu_percent": 26.083874902237696,
+                    "baseline_ram_mib": 356.03515625,
+                    "peak_sampled_ram_mib": 356.12109375,
+                    "additional_ram_mib": 0.0859375,
+                    "samples_per_second": 91.47221883524452
+                },
+                {
+                    "elapsed_seconds": 1.0915844999999536,
+                    "cpu_time_seconds": 1.109375,
+                    "process_cpu_percent": 101.62978679159032,
+                    "normalized_cpu_percent": 25.40744669789758,
+                    "baseline_ram_mib": 356.0625,
+                    "peak_sampled_ram_mib": 356.09375,
+                    "additional_ram_mib": 0.03125,
+                    "samples_per_second": 91.60994865720818
+                },
+                {
+                    "elapsed_seconds": 1.0928029000006063,
+                    "cpu_time_seconds": 1.09375,
+                    "process_cpu_percent": 100.08666704667357,
+                    "normalized_cpu_percent": 25.021666761668392,
+                    "baseline_ram_mib": 356.2109375,
+                    "peak_sampled_ram_mib": 356.23046875,
+                    "additional_ram_mib": 0.01953125,
+                    "samples_per_second": 91.5078098712444
+                },
+                {
+                    "elapsed_seconds": 1.0963870000005045,
+                    "cpu_time_seconds": 1.125,
+                    "process_cpu_percent": 102.6097536726979,
+                    "normalized_cpu_percent": 25.652438418174476,
+                    "baseline_ram_mib": 356.41796875,
+                    "peak_sampled_ram_mib": 356.5,
+                    "additional_ram_mib": 0.08203125,
+                    "samples_per_second": 91.20866993128702
+                }
+            ]
+        }
+    },
+    "limitations": [
+        "Five repeated timing measurements",
+        "Preprocessing excluded from measurements",
+        "Quantum kernel computation included",
+        "Exact statevector simulation",
+        "Process-wide CPU and RAM measurements",
+        "RAM peaks sampled every 5 milliseconds",
+        "Very short classical operations limit CPU precision",
+        "Sequential benchmarks within the same process",
+        "Fixed dataset split across all repetitions",
+        "No demonstrated general quantum advantage"
+    ]
+}

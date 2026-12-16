@@ -1,0 +1,52 @@
+{
+    "model": "Quantum Kernel SVM",
+    "random_seed": 42,
+    "training_samples": 200,
+    "testing_samples": 100,
+    "features": 4,
+    "qubits": 4,
+    "feature_map": "ZZFeatureMap",
+    "repetitions": 2,
+    "entanglement": "full",
+    "simulator": "Exact statevector",
+    "accuracy": 0.81,
+    "balanced_accuracy": 0.8333333333333334,
+    "precision": 0.9714285714285714,
+    "recall": 0.8,
+    "f1_score": 0.8774193548387097,
+    "false_positive_rate": 0.13333333333333333,
+    "training_kernel_time_seconds": 1.284390099999655,
+    "svm_fit_time_seconds": 0.0030677000004288857,
+    "training_time_seconds": 1.2874578000000838,
+    "testing_kernel_time_seconds": 1.404795199999171,
+    "prediction_time_seconds": 0.0010402999996586004,
+    "inference_time_seconds": 1.4058354999988296,
+    "inference_ms_per_sample": 14.058354999988296,
+    "confusion_matrix": [
+        [
+            13,
+            2
+        ],
+        [
+            17,
+            68
+        ]
+    ],
+    "parameters": {
+        "C": 1.0,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": "balanced",
+        "coef0": 0.0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "precomputed",
+        "max_iter": -1,
+        "probability": "deprecated",
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+    }
+}

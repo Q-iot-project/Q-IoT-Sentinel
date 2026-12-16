@@ -1,0 +1,65 @@
+{
+    "verification_passed": true,
+    "experiments_verified": 5,
+    "experiment_settings_match": true,
+    "aggregate_classification_results_match": true,
+    "all_data_fingerprints_match": true,
+    "all_classical_predictions_match": true,
+    "all_quantum_predictions_match": true,
+    "execution_time_equality_required": false,
+    "individual_experiments": [
+        {
+            "seed": 42,
+            "data_fingerprints_match": true,
+            "feature_group_overlap": 0,
+            "classical_metrics_match": true,
+            "classical_predictions_match": true,
+            "quantum_metrics_match": true,
+            "quantum_predictions_match": true
+        },
+        {
+            "seed": 43,
+            "data_fingerprints_match": true,
+            "feature_group_overlap": 0,
+            "classical_metrics_match": true,
+            "classical_predictions_match": true,
+            "quantum_metrics_match": true,
+            "quantum_predictions_match": true
+        },
+        {
+            "seed": 44,
+            "data_fingerprints_match": true,
+            "feature_group_overlap": 0,
+            "classical_metrics_match": true,
+            "classical_predictions_match": true,
+            "quantum_metrics_match": true,
+            "quantum_predictions_match": true
+        },
+        {
+            "seed": 45,
+            "data_fingerprints_match": true,
+            "feature_group_overlap": 0,
+            "classical_metrics_match": true,
+            "classical_predictions_match": true,
+            "quantum_metrics_match": true,
+            "quantum_predictions_match": true
+        },
+        {
+            "seed": 46,
+            "data_fingerprints_match": true,
+            "feature_group_overlap": 0,
+            "classical_metrics_match": true,
+            "classical_predictions_match": true,
+            "quantum_metrics_match": true,
+            "quantum_predictions_match": true
+        }
+    ],
+    "limitations": [
+        "Verification performed on the same machine",
+        "Verification performed in the same environment",
+        "Execution times may vary between runs",
+        "Cross-platform reproducibility not verified",
+        "Experiments share a fixed outer split",
+        "No demonstrated general quantum advantage"
+    ]
+}
