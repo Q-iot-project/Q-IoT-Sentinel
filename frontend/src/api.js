@@ -21,7 +21,7 @@ export const endpoints = Object.fromEntries(
 const allowedFields = {
   devices: [
     'device_id', 'sensor_id', 'sensor_type',
-    'name', 'unit', 'status'
+    'name', 'unit', 'status', 'last_seen'
   ],
   readings: [
     'device_id', 'sensor_id', 'sensor_type',
@@ -53,26 +53,50 @@ const allowedFields = {
   ]
 }
 
+function normalizeDeviceStatus(value) {
+  if (typeof value !== 'string') {
+    return 'Unknown'
+  }
+
+  switch (value.trim().toLowerCase()) {
+    case 'online':
+      return 'Online'
+    case 'offline':
+      return 'Offline'
+    default:
+      return 'Unknown'
+  }
+}
+
 export function normalizeSection(section, payload) {
+  if (!Object.hasOwn(allowedFields, section)) {
+    throw new Error('Unsupported API section')
+  }
+
   const records = Array.isArray(payload)
     ? payload
-    : Array.isArray(payload?.records)
-      ? payload.records
-      : null
+    : Array.isArray(payload?.[section])
+      ? payload[section]
+      : Array.isArray(payload?.records)
+        ? payload.records
+        : null
 
   if (!records) {
     throw new Error('Unsupported API response format')
   }
 
   return records.map(record => {
-    if (!record || typeof record !== 'object' ||
-        Array.isArray(record)) {
+    if (
+      !record ||
+      typeof record !== 'object' ||
+      Array.isArray(record)
+    ) {
       throw new Error('Invalid record format')
     }
 
     const safe = {}
 
-    for (const key of allowedFields[section] || []) {
+    for (const key of allowedFields[section]) {
       const value = record[key]
 
       if (
@@ -86,7 +110,7 @@ export function normalizeSection(section, payload) {
     }
 
     if (section === 'devices') {
-      safe.status = safe.status || 'Unknown'
+      safe.status = normalizeDeviceStatus(safe.status)
     }
 
     if (section === 'readings') {
