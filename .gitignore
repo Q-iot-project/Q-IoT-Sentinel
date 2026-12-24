@@ -237,3 +237,4 @@ mqtt/logs/
 *.key
 # Q-IoT Sentinel - Simulation Results
 results/*.json
+*.pyc
