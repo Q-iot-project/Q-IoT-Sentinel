@@ -98,9 +98,9 @@ The current preparation pipeline expects the following columns:
 | value | Numerical sensor reading |
 | unit | Measurement unit |
 | ground_truth_label | Binary classification label |
-| attack_type | Anomaly category |
-| sequence_id | Sequence identifier |
-| simulation_run_id | Simulation run identifier |
+| attack_type | Required for attack records only |
+| sequence_id | Required for attack records only |
+| simulation_run_id | Required for all records |
 
 The revised dataset should include independent simulation runs, improved temporal class distribution, realistic anomaly scenarios, and consistent measurement units.
 
@@ -175,7 +175,7 @@ The implemented preparation pipeline includes the following safeguards:
 
 - Raw readings are split before feature extraction.
 - Simulation runs are assigned exclusively to training or testing.
-- Sequence identifiers are evaluated within their simulation run.
+- Attack sequence identifiers are evaluated within their simulation run. Normal records may have missing sequence identifiers.
 - Rolling features do not use future readings.
 - Sensor streams and simulation runs are processed independently.
 - Feature windows restart after sampling gaps.
@@ -221,11 +221,11 @@ The tests cover:
 - Unlabeled inference data.
 - Sensor type encoding.
 
-Observed execution time: 1.198 seconds.
+
 
 ### Data Preparation Tests
 
-18 out of 18 tests passed.
+21 out of 21 tests passed.
 
 The tests cover:
 
@@ -239,15 +239,17 @@ The tests cover:
 - Invalid dataset rejection.
 - Metadata exclusion.
 
-Observed execution time: 0.765 seconds.
+
 
 ### Combined Results
+
+Latest combined execution time: 2.052 seconds (December 24, 2026).
 
 | Test Suite | Passed | Failed |
 |---|---:|---:|
 | Feature extraction | 15 | 0 |
-| Data preparation | 18 | 0 |
-| Total | 33 | 0 |
+| Data preparation | 21 | 0 |
+| Total | 36 | 0 |
 
 The preparation tests use a controlled synthetic fixture containing 3,000 records across ten simulation runs.
 
@@ -356,6 +358,6 @@ No sensor classification performance metrics are currently available because mod
 
 The preliminary Sensor Anomaly Detection data preparation pipeline has been implemented and successfully tested.
 
-All 33 automated tests passed. The pipeline provides causal feature extraction and group-based data separation as foundations for subsequent machine learning experiments.
+All 36 automated tests passed. The pipeline provides causal feature extraction and group-based data separation as foundations for subsequent machine learning experiments.
 
 Final model training and evaluation remain pending until the revised synthetic dataset is received and validated.

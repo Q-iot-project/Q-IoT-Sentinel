@@ -283,10 +283,34 @@ class TestPrepareSensorData(unittest.TestCase):
 
         df = self.dataset.copy()
 
-        df.loc[0, "sequence_id"] = ""
+        df.loc[df[df['ground_truth_label'] == 'attack'].index[0], 'sequence_id'] = ''
 
         with self.assertRaises(ValueError):
             run_preparation(df)
+
+    def test_normal_without_sequence_id(self):
+        df = self.dataset.copy()
+        df.loc[df['ground_truth_label'] == 'normal', 'sequence_id'] = None
+        result = run_preparation(df)
+        self.assertEqual(result['run_overlap'], 0)
+        self.assertEqual(result['sequence_overlap'], 0)
+
+    def test_empty_run_identifier(self):
+        for index in (0, 40):
+            for value in (None, str(), chr(32)):
+                with self.subTest(index=index, value=value):
+                    df = self.dataset.copy()
+                    df.loc[index, 'simulation_run_id'] = value
+                    with self.assertRaises(ValueError):
+                        run_preparation(df)
+
+    def test_missing_attack_sequence_id(self):
+        for value in (None, str(), chr(32)):
+            with self.subTest(value=value):
+                df = self.dataset.copy()
+                df.loc[40, 'sequence_id'] = value
+                with self.assertRaises(ValueError):
+                    run_preparation(df)
 
     # Test 14: Reject insufficient simulation runs
     def test_insufficient_runs(self):

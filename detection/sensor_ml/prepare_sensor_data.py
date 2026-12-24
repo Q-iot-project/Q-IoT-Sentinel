@@ -48,7 +48,7 @@ def validate_dataset(df):
     # Attack type may be missing for normal readings.
     mandatory_columns = [
         col for col in REQUIRED_COLUMNS
-        if col != "attack_type"
+        if col not in ('attack_type', 'sequence_id')
     ]
 
     if df[mandatory_columns].isna().any().any():
@@ -57,7 +57,6 @@ def validate_dataset(df):
         )
 
     for column in [
-        "sequence_id",
         "simulation_run_id"
     ]:
 
@@ -82,10 +81,9 @@ def validate_dataset(df):
         df["ground_truth_label"] == "attack"
     ]
 
-    if attack_rows["attack_type"].isna().any():
-        raise ValueError(
-            "Attack records have missing attack types."
-        )
+    for column in ('attack_type', 'sequence_id'):
+        if attack_rows[column].isna().any() or attack_rows[column].astype(str).str.strip().eq(str()).any():
+            raise ValueError(f'Attack records have missing or empty {column}.')
 
     # Require independent simulation runs.
     run_count = df["simulation_run_id"].nunique()
@@ -101,13 +99,8 @@ def validate_dataset(df):
 
 
 def get_sequence_keys(df):
-
-    # Sequence identifiers are scoped to simulation runs.
-    return set(
-        df[
-            ["simulation_run_id", "sequence_id"]
-        ].itertuples(index=False, name=None)
-    )
+    attack_rows = df[df['ground_truth_label'] == 'attack']
+    return set(attack_rows[['simulation_run_id', 'sequence_id']].itertuples(index=False, name=None))
 
 
 def contains_both_classes(df):
