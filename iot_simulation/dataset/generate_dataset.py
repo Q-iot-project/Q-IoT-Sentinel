@@ -1,8 +1,13 @@
 import csv
 import random
+import uuid
 from pathlib import Path
 
 SEED = 42
+
+SIMULATION_RUN_ID = str(
+    uuid.uuid5(uuid.NAMESPACE_DNS, f"qiot-sentinel-{SEED}")
+)
 NORMAL_RECORDS = 5000
 ANOMALY_RECORDS = 5000
 SAMPLING_INTERVAL = 1
@@ -16,7 +21,9 @@ SENSORS = [
         "sensor_type": "temperature",
         "unit": "C",
         "min_value": 20,
-        "max_value": 35
+        "max_value": 35,
+        "operating_min": 0,
+        "operating_max": 60
     },
     {
         "device_id": "device02",
@@ -24,7 +31,9 @@ SENSORS = [
         "sensor_type": "pressure",
         "unit": "bar",
         "min_value": 2,
-        "max_value": 6
+        "max_value": 6,
+        "operating_min": 0,
+        "operating_max": 10
     },
     {
         "device_id": "device03",
@@ -32,7 +41,9 @@ SENSORS = [
         "sensor_type": "water-flow",
         "unit": "L/min",
         "min_value": 10,
-        "max_value": 50
+        "max_value": 50,
+        "operating_min": 0,
+        "operating_max": 100
     }
 ]
 
@@ -44,7 +55,10 @@ FIELDS = [
     "unit",
     "timestamp",
     "ground_truth_label",
-    "attack_type"
+    "attack_type",
+    "sequence_id",
+    "simulation_run_id"
+
 ]
 def generate_normal_value(sensor, previous_value, rng):
     minimum = sensor["min_value"]
@@ -80,6 +94,9 @@ def generate_anomaly_value(
         value = normal_value + span * rng.uniform(0.4, 0.8)
 
     elif attack_type == "sudden_drop":
+     if sensor["sensor_type"] == "water-flow":
+        value = -rng.uniform(5, 20)
+     else:
         value = normal_value - span * rng.uniform(0.4, 0.8)
 
     elif attack_type == "sensor_manipulation":
@@ -113,58 +130,87 @@ def generate_sensor_records(sensor, start_timestamp, rng):
 
     while normal_remaining > 0 or anomaly_remaining > 0:
 
-        for _ in range(min(rng.randint(50, 200), normal_remaining)):
-            normal_value = generate_normal_value(
-                sensor, normal_value, rng
-            )
+        normal_progress = (
+            (NORMAL_RECORDS - normal_remaining) / NORMAL_RECORDS
+        )
 
-            previous_value = normal_value
+        anomaly_progress = (
+            (ANOMALY_RECORDS - anomaly_remaining) / ANOMALY_RECORDS
+        )
 
-            records.append({
-                "device_id": sensor["device_id"],
-                "sensor_id": sensor["sensor_id"],
-                "sensor_type": sensor["sensor_type"],
-                "value": normal_value,
-                "unit": sensor["unit"],
-                "timestamp": timestamp,
-                "ground_truth_label": "normal",
-                "attack_type": ""
-            })
+        if normal_remaining > 0 and (
+            anomaly_remaining == 0 or normal_progress <= anomaly_progress
+        ):
+            batch_size = min(rng.randint(50, 200), normal_remaining)
 
-            timestamp += SAMPLING_INTERVAL
-            normal_remaining -= 1
+            for _ in range(batch_size):
+                normal_value = generate_normal_value(
+                    sensor, normal_value, rng
+                )
 
-        attack_type = rng.choice(ANOMALY_TYPES)
+                previous_value = normal_value
 
-        for step in range(1, min(rng.randint(10, 80), anomaly_remaining) + 1):
-            normal_value = generate_normal_value(
-                sensor, normal_value, rng
-            )
+                records.append({
+                    "device_id": sensor["device_id"],
+                    "sensor_id": sensor["sensor_id"],
+                    "sensor_type": sensor["sensor_type"],
+                    "value": normal_value,
+                    "unit": sensor["unit"],
+                    "timestamp": timestamp,
+                    "ground_truth_label": "normal",
+                    "attack_type": "",
+                    "sequence_id": "",
+                    "simulation_run_id": SIMULATION_RUN_ID
+                })
 
-            value = generate_anomaly_value(
-                sensor,
-                normal_value,
-                previous_value,
-                attack_type,
-                step,
-                rng
-            )
+                timestamp += SAMPLING_INTERVAL
 
-            records.append({
-                "device_id": sensor["device_id"],
-                "sensor_id": sensor["sensor_id"],
-                "sensor_type": sensor["sensor_type"],
-                "value": value,
-                "unit": sensor["unit"],
-                "timestamp": timestamp,
-                "ground_truth_label": "attack",
-                "attack_type": attack_type
-            })
+            normal_remaining -= batch_size
 
-            previous_value = value
-            timestamp += SAMPLING_INTERVAL
-            anomaly_remaining -= 1
+        else:
+            attack_type = rng.choice(ANOMALY_TYPES)
+            sequence_id = str(
+    uuid.uuid5(
+        uuid.NAMESPACE_DNS,
+        f"{SIMULATION_RUN_ID}-{sensor['device_id']}-{timestamp}-{attack_type}"
+    )
+)
+            batch_size = min(rng.randint(10, 80), anomaly_remaining)
 
+            for step in range(batch_size):
+                normal_value = generate_normal_value(
+                    sensor, normal_value, rng
+                )
+
+                value = generate_anomaly_value(
+                    sensor,
+                    normal_value,
+                    previous_value,
+                    attack_type,
+                    step,
+                    rng
+                )
+
+                records.append({
+                    "device_id": sensor["device_id"],
+                    "sensor_id": sensor["sensor_id"],
+                    "sensor_type": sensor["sensor_type"],
+                    "value": value,
+                    "unit": sensor["unit"],
+                    "timestamp": timestamp,
+                    "ground_truth_label": "attack",
+                    "attack_type": attack_type,
+                    "sequence_id": sequence_id,
+                    "simulation_run_id": SIMULATION_RUN_ID
+                    
+                })
+
+                previous_value = value
+                timestamp += SAMPLING_INTERVAL
+
+            anomaly_remaining -= batch_size
+
+    return records
     return records
 if __name__ == "__main__":
     rng = random.Random(SEED)
