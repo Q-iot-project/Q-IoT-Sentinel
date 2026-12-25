@@ -63,7 +63,7 @@ requiring a database, broker or actual secret credentials.
 | Requirement | Action | Coordination |
 |---|---|---|
 | SR-06 / TC-06 follow-up | Student/Admin event authorization passed in isolated tests. Configure separate role tokens, verify full-stack integration and use a server-side gateway/session for frontend access. | Khair + Qusai + Mahmoud |
-| SR-07 / TC-07 | Execute the proposed workflow or disposable DB test and obtain actual 42501 denial evidence; use the DBA-reviewed least-privilege policy for deployment. | Qusai + Khair |
+| SR-07 / TC-07 follow-up | Disposable PostgreSQL CI passed all eight checks including SQLSTATE 42501 denials. Use DBA-reviewed policy and verify the actual deployed DB permissions/binding. | Qusai + Khair |
 | SR-08 / TC-08 follow-up | Inspect actual frontend build/network responses and server-only key storage. Static source scan is insufficient to certify key protection. | Mahmoud + Khair |
 | SR-10 / TC-10 follow-up | Run the integrated local stack and verify normal telemetry, 429 above configured budget and recovery. | Khair + Laith + Qusai |
 | SR-11 / TC-11 follow-up | Classical ML model and preprocessor SHA-256 tamper checks passed. Coordinate reviewed baseline updates, dataset/QML protections and separate write privileges; repeat actual predictor load with project dependency versions. | Zaid + Khair |
@@ -135,8 +135,7 @@ test_postgres_security.py with a fresh disposable loopback PostgreSQL
 database named qiot_security_test and the DB_* environment variables plus
 QIOT_ALLOW_DISPOSABLE_DB_TEST=1. The fixture creates temporary test roles
 and data: discard the instance afterward, never run against the team DB.
-The local review run was skipped (no DB); check real CI results before
-claiming TC-07 passed.
+The local review run was skipped (no DB), but the subsequent [GitHub Actions run](https://github.com/Q-iot-project/Q-IoT-Sentinel/actions/runs/51796614558) completed successfully: 94 pytest cases and 8 real PostgreSQL permission tests passed. See [TC-07 evidence](test-evidence/database/tc-07-postgres-ci-2026-12-25.txt). The tested code was commit 05696512e3001399f8d59b2a3b152d6aa65b97cc; this evidence update only changes documentation.
 
 ## References
 

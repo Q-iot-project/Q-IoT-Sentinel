@@ -76,9 +76,9 @@ Recorded results must reflect available evidence and must not imply that unverif
 
 ## 7. Current Recorded Test Status
 
-The original security scenarios TC-01 through TC-12 have **11 recorded PASS** (including limited TC-06 events-router RBAC, TC-08 source inspection, TC-10 middleware testing and TC-11 classical ML artifact integrity) and **1 NOT TESTED** (TC-07, real PostgreSQL execution pending). TC-13 is one additional historical integration PASS: 51 records on November 27 and 27 on December 2, separate in-memory runs. Total: 12 PASS, 1 NOT TESTED.
+The original security scenarios TC-01 through TC-12 have **12 recorded PASS** (including limited TC-06 events-router RBAC, TC-07 disposable PostgreSQL authorization, TC-08 source inspection, TC-10 middleware testing and TC-11 classical ML artifact integrity) and **0 NOT TESTED**. TC-13 is one additional historical integration PASS: 51 records on November 27 and 27 on December 2, separate in-memory runs. Total: 13 PASS, 0 NOT TESTED. All 13 recorded scenarios passed within their documented scopes, not every aspect of the underlying security requirements.
 
-The 47 isolated security regression tests (27 re-run + 20 new) are separate from the 13 scenario records. TC-02 has historical recorded PASS but no original broker log in this review package.
+The 47 isolated security regression tests (27 re-run + 20 new) are separate from the 13 scenario records. A subsequent GitHub Actions run recorded 94 pytest tests and 8 real PostgreSQL permission tests passing (102 test cases total, plus 23 reported pytest subtests). These counts overlap the local tests and are not added to 47. See [CI evidence](test-evidence/database/tc-07-postgres-ci-2026-12-25.txt). TC-02 has historical recorded PASS but no original broker log in this review package.
 
 These results describe the available project evidence and do not establish that all security requirements have been fully verified.
 

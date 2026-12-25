@@ -1,7 +1,7 @@
 # Q-IoT Sentinel - Security Review Checklist
 
 **Prepared by:** Cybersecurity Lead
-**Version:** 1.3
+**Version:** 1.4
 **Environment:** Isolated IIoT Simulation
 **Review Basis:** Available project documentation and recorded test evidence
 
@@ -55,9 +55,9 @@
 | Review Item | Status | Evidence / Notes |
 |---|---|---|
 | Protected database credentials | NOT REVIEWED | Requires further review |
-| Least privilege | NOT REVIEWED | SQL policy and isolated DB tests prepared; not executed |
+| Least privilege | DONE | TC-07: service permitted required operations and denied unauthorized modifications in disposable migrated PostgreSQL |
 | Sensitive data protection | NOT REVIEWED | Requires further review |
-| Restricted database access | NOT REVIEWED | TC-07 pending real PostgreSQL run |
+| Restricted database access | DONE | TC-07: 8/8 isolated PostgreSQL tests; confirm deployed roles/binding separately |
 
 ## 6. ML/QML Security
 
@@ -96,14 +96,14 @@ Findings:
 - Documentation exists for the system architecture and threat model.
 - Recorded evidence supports selected device authentication, MQTT ACL,
   API authentication, telemetry validation, integrity, and log inspection checks.
-- TC-06 and TC-11 passed scoped regression checks. TC-07 remains NOT TESTED; TC-08 and TC-10 retain their source and in-process limits. All 47 automated security checks passed in an isolated run. Full integration remains pending.
+- TC-06 and TC-11 passed scoped regression checks. TC-07 passed 8 real isolated PostgreSQL permission tests. TC-08 and TC-10 retain source and in-process limits. 47 local security checks passed; subsequent CI passed 94 pytest cases and 8 PostgreSQL cases. Full team-wide integration remains pending.
 - TC-09 provides evidence of one security event being logged.
 - TC-12 covers only the files and patterns described in its evidence.
 - TC-13 is an additional end-to-end integration test.
 
 Required Improvements:
 - Verify the role credential setup and events consumer integration in the full running application.
-- Review database access restrictions.
+- Apply the DBA-reviewed least-privilege policy to the intended dedicated database and verify deployed access and binding.
 - Review PQC private key protection.
 - Validate the rate limiter against the running, shared broker/API/DB stack.
 - Coordinate reviewed model baseline updates, dataset/QML integrity, and deployed filesystem permissions.

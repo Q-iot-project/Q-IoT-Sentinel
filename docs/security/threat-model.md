@@ -3,7 +3,7 @@
 **Project:** Q-IoT Sentinel
 **Prepared by:** Khairaldeen Abusir
 **Role:** Cybersecurity Lead
-**Version:** 1.2
+**Version:** 1.3
 **Status:** Reviewed - Partial Security Verification
 **Environment:** Isolated IIoT Simulation
 **Review Date:** 2026-12-25
@@ -127,17 +127,16 @@ Security controls are assessed separately based on
 available implementation evidence and recorded test results.
 
 The original security test cases (TC-01 to TC-12) include:
-- 11 PASS test cases (scenario-specific).
-- 1 NOT TESTED test case.
+- 12 PASS test cases (scenario-specific).
+- 0 NOT TESTED test cases.
 
 An additional integration test (TC-13) was recorded as PASS.
 
 Including TC-13, the total recorded results are:
-- 12 PASS test cases (including TC-13).
-- 1 NOT TESTED test case.
+- 13 PASS test cases (including TC-13).
+- 0 NOT TESTED test cases.
 
-The following areas remain without recorded test verification:
-- Database access restrictions (TC-07), pending real PostgreSQL execution.
+All recorded scenarios have scoped PASS results. TC-07 passed eight permission checks on a disposable migrated PostgreSQL instance; the deployed team database remains to be independently verified.
 
 TC-06 passed actual events-router role tests; TC-11 passed classical ML artifact tamper-rejection checks. Full-stack RBAC, dataset/QML and deployed filesystem protections require further verification.
 
@@ -639,10 +638,10 @@ The recorded test results are maintained in:
 docs/security/test-results.csv
 
 The current recorded status is:
-- PASS: 12 test cases.
+- PASS: 13 test cases.
 - FAIL: 0 test cases.
 - BLOCKED: 0 test cases.
-- NOT TESTED: 1 test case.
+- NOT TESTED: 0 test cases.
 
 These results reflect historical executions, a limited frontend source inspection, and isolated automated regression tests. They do not indicate that all
 tests were re-executed against the final project version.
@@ -753,8 +752,7 @@ Selected controls have supporting evidence, including:
 - Limited security event logging.
 - Scoped log inspection.
 
-The following areas remain without recorded test verification:
-- Database access restrictions (TC-07), pending real PostgreSQL execution.
+All recorded scenarios have scoped PASS results. TC-07 passed eight permission checks on a disposable migrated PostgreSQL instance; the deployed team database remains to be independently verified.
 
 TC-06 passed actual events-router role tests; TC-11 passed classical ML artifact tamper-rejection checks. Full-stack RBAC, dataset/QML and deployed filesystem protections require further verification.
 
