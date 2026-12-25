@@ -29,3 +29,5 @@ scikit-learn==1.9.1
 SQLAlchemy==2.1.9
 psycopg==3.3.9
 alembic==1.20.1
+# Optional local MQTT bridge
+paho-mqtt>=2.0,<3.0

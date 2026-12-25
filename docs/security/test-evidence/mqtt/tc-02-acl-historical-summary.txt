@@ -1,0 +1,13 @@
+Q-IoT Sentinel - TC-02 Historical Evidence Reference
+
+Reported execution date: 2026-11-05
+Source: existing test-results.csv at main commit 069af49708088a6f9c0d21a64ca1010504e3be24
+Historical recorded scenario: device01 attempted publishing to the device02 telemetry topic.
+Recorded result: broker denied publication (reason code 135).
+Historical status: PASS (as recorded).
+
+Evidence gap: the originally linked tc-backend-acl.log was not present in the
+remote repository or provided review ZIP. This is a reference summary of the
+existing result, NOT an original broker log or a new test. Re-run in a local
+broker with authorized test accounts and capture sanitized publish and
+subscribe denial evidence before claiming complete SR-02 coverage.

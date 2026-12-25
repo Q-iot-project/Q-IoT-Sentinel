@@ -1,0 +1,27 @@
+Q-IoT Sentinel - TC-04 Data Integrity Evidence
+
+Date: 2026-11-07
+Endpoint: POST /api/v1/telemetry/
+Environment: Localhost (127.0.0.1:8001)
+Mechanism: HMAC-SHA256
+
+Test 1: Valid signed telemetry
+Original temperature: 28.5
+Expected: HTTP 200
+Actual: HTTP 200
+Result: PASS
+
+Test 2: Modified telemetry with original signature
+Original temperature: 28.5
+Modified temperature: 99.0
+Expected: HTTP 401
+Actual: HTTP 401
+Error: Telemetry integrity verification failed
+Result: PASS
+
+Conclusion:
+The backend successfully detected telemetry
+modification through HMAC-SHA256 verification.
+Modified data with an invalid signature was rejected.
+
+Evidence type: historical written summary supplied by the contributor, not a new raw execution log.

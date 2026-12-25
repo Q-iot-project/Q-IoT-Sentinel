@@ -1,24 +1,104 @@
-﻿# Q-IoT Sentinel Security
+# Q-IoT Sentinel – Security Documentation
 
-This directory contains the project's security documentation and test records.
+## 1. Overview
 
-## Contents
+This directory contains the cybersecurity documentation for the Q-IoT Sentinel project, a simulation-based Industrial Internet of Things (IIoT) security platform.
 
-- threat-model.md: Initial threat model and security scope.
-- security-requirements.md: Security requirements.
-- risk-register.csv: Identified security risks.
-- security-test-plan.md: Planned security tests.
-- security-review-checklist.md: Security review checklist.
-- test-results.csv: Test execution status and evidence references.
-- test-evidence/: Supporting test evidence.
+It documents the security architecture, requirements, threat analysis, risk assessment, testing approach, recorded results, and supporting evidence.
 
-## Test Status
+## 2. Security Documentation Structure
 
-Only tests marked PASS have been executed and recorded as successful.
-Tests marked NOT TESTED have not yet been executed.
+| File / Directory | Description |
+|---|---|
+| `security-requirements.md` | Security requirements SR-01 to SR-12 |
+| `threat-model.md` | System assets, trust boundaries, threats, and risk analysis |
+| `risk-register.csv` | Identified security risks and their treatment status |
+| `security-test-plan.md` | Security test scenarios and expected results |
+| `security-test-report.md` | Summary of recorded testing, results, evidence, and limitations |
+| `test-results.csv` | Recorded security test execution results |
+| `security-review-checklist.md` | Security review checklist |
+| `test-evidence/` | Supporting test evidence and execution records |
+| `security-integration-handoff.md` | Setup, limitations, open checks and team handoff |
 
-## Scope Note
+## 3. Security Scope
 
-The project is an isolated IIoT simulation. Experimental QML and other
-planned modules should not be considered production-ready unless separately
-implemented and verified.
+The security documentation covers the following components within the isolated IIoT simulation:
+
+- Virtual IIoT devices.
+- MQTT broker and communication.
+- Backend API.
+- PostgreSQL database.
+- Classical ML and experimental QML components.
+- Post-Quantum Cryptography (PQC) module.
+- Security dashboard.
+- Security event logging.
+
+## 4. Security Requirements
+
+The project defines security requirements covering:
+
+- Device authentication.
+- MQTT access control.
+- API authentication.
+- Telemetry validation and integrity.
+- Role-Based Access Control (RBAC).
+- Database access restrictions.
+- Cryptographic key protection.
+- Security event logging.
+- Rate limiting.
+- ML/QML model and dataset protection.
+- Sensitive information protection in logs.
+
+Refer to `security-requirements.md` for the complete requirements.
+
+## 5. Threat Modeling and Risk Assessment
+
+The threat model identifies system assets, trust boundaries, potential threats, and security risks.
+
+The risk register records identified risks, their priorities, and treatment status.
+
+A risk must not be considered mitigated without supporting evidence or documented verification.
+
+## 6. Security Testing and Evidence
+
+Security testing documentation is maintained through:
+
+- `security-test-plan.md`
+- `test-results.csv`
+- `security-test-report.md`
+- `test-evidence/`
+
+Test evidence is organized by category. Each evidence record should reference its test ID and execution date where available.
+
+Tests that have not been executed must remain marked as `NOT TESTED`.
+
+Recorded results must reflect available evidence and must not imply that unverified requirements have passed.
+
+## 7. Current Recorded Test Status
+
+The original security scenarios TC-01 through TC-12 have **9 recorded PASS** (including limited TC-08 source inspection and TC-10 middleware testing) and **3 NOT TESTED** (TC-06, TC-07 and TC-11). TC-13 is one additional historical integration PASS: 51 records on November 27 and 27 on December 2, separate in-memory runs. Total: 10 PASS, 3 NOT TESTED.
+
+The 27 new isolated security regression tests are separate from the 13 scenario records. TC-02 has historical recorded PASS but no original broker log in this review package.
+
+These results describe the available project evidence and do not establish that all security requirements have been fully verified.
+
+## 8. Environment
+
+**Environment:** Isolated IIoT Simulation.
+
+The documentation describes the project's simulated environment and its components. Results should be interpreted within this scope.
+
+## 9. Documentation Maintenance
+
+When security requirements, system components, or test results change:
+
+1. Update the relevant documentation.
+2. Keep test IDs consistent across plans, results, and evidence.
+3. Record execution dates where available.
+4. Preserve the distinction between `PASS`, `FAIL`, and `NOT TESTED`.
+5. Update risk treatment status only when supported by documented evidence.
+6. Never include real passwords, API tokens, private keys, or other secrets in documentation.
+
+---
+
+**Q-IoT Sentinel – Cybersecurity Documentation**

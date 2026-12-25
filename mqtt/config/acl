@@ -9,3 +9,7 @@ topic read qiot/commands/device02/#
 user backend
 topic read qiot/telemetry/#
 topic write qiot/commands/#
+
+user device03
+topic write qiot/telemetry/device03/#
+topic read qiot/commands/device03/#

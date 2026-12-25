@@ -53,3 +53,9 @@ Any modifications must be documented.
 Evidence references must be recorded in:
 
 docs/security/test-results.csv
+
+## Review updates (2026-12-25)
+- Existing dated evidence is preserved; separate historic runs receive dated files.
+- `automated/` contains isolated test output and source inspection results.
+- TC-02's raw broker log was unavailable; its new summary explicitly points to
+  the historical result, not a replacement raw log.
