@@ -218,11 +218,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-# Environment secrets
-.env
+
+# Q-IoT Sentinel - Security
 .env.*
 !.env.example
+mqtt/config/passwd
+mqtt/secrets/
+mqtt/data/
+mqtt/logs/
 
-# Python cache
-__pycache__/
-*.pyc
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Private keys and certificates
+*.pem
+*.key
+# Q-IoT Sentinel - Simulation Results
+results/*.json
