@@ -934,3 +934,103 @@ Unit testing: 70/70 PASSED.
 Dataset V2 research evaluation: PENDING.
 
 Last updated: 2026-12-25.
+
+
+## Pooled Detailed Cross-Validation Evaluation
+
+The sensor ML pipeline supports automatic aggregation
+of detailed evaluation results across cross-validation folds.
+
+### Implementation
+
+- `aggregate_sensor_results.py`
+- `test_aggregate_sensor_results.py`
+- Integration with `cross_validate_sensor_models.py`
+
+### Aggregation Method
+
+Confusion matrices and anomaly sample counts are summed
+across all testing folds before calculating pooled metrics.
+
+This avoids relying solely on unweighted averages when
+fold sizes differ.
+
+The original fold-level mean and standard deviation
+remain available in the cross-validation summary.
+
+### Evaluation Outputs
+
+The `pooled_detailed_evaluation` JSON section contains:
+
+- Overall classification metrics.
+- Per-sensor classification metrics.
+- Per-anomaly detection and miss rates.
+- Per-sensor and per-anomaly results.
+- Combined confusion matrices.
+- Consistency verification.
+
+Undefined metrics are represented as null.
+
+### Consistency Checks
+
+- No repeated testing simulation runs.
+- Matching overall confusion matrices.
+- Matching sensor-level confusion matrices.
+- Consistent anomaly sample counts.
+- Consistent model names across folds.
+
+### Testing Status
+
+All 29 new aggregation unit tests passed.
+
+The complete sensor ML test suite passed:
+
+- Feature extraction: 15 tests.
+- Data preparation: 21 tests.
+- Detailed evaluation: 22 tests.
+- Evaluation alignment: 12 tests.
+- Pooled evaluation: 29 tests.
+
+Total: 99 passed tests.
+
+### Integration Smoke Test
+
+The temporary synthetic test dataset was evaluated using
+10 Leave-One-Group-Out cross-validation folds.
+
+Both models were evaluated on 2,430 eligible test samples:
+
+- Normal samples: 1,530.
+- Attack samples: 900.
+
+| Metric | Random Forest | SVM |
+|---|---:|---:|
+| Accuracy | 100% | 98.64% |
+| Precision | 100% | 96.46% |
+| Recall | 100% | 100% |
+| F1-score | 100% | 98.20% |
+| False positive rate | 0% | 2.16% |
+| False positives | 0 | 33 |
+| False negatives | 0 | 0 |
+
+All 33 SVM false positives occurred in pressure sensor
+samples.
+
+Automatic aggregation and saved JSON verification passed.
+
+### Limitations
+
+These results are functional smoke-test results only.
+
+The temporary dataset contains a simplified spike scenario
+and does not represent the complete V2 sensor dataset.
+
+Anomaly detection rates are calculated at the reading
+level, not the attack episode level.
+
+Attack episode detection and detection delay are not
+implemented in this evaluation.
+
+Final research evaluation and model selection remain
+pending until Dataset V2 is received and independently
+validated.

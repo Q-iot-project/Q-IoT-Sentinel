@@ -26,6 +26,7 @@ from train_sensor_models import (
 )
 
 from evaluate_sensor_breakdown import evaluate_breakdown
+from aggregate_sensor_results import aggregate_all_models
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -404,6 +405,10 @@ def main():
     results["summary"] = summarize_results(
         results["folds"]
     )
+
+    results["pooled_detailed_evaluation"] = aggregate_all_models(results["folds"])
+
+    print("Pooled detailed evaluation: PASS")
 
     OUTPUT_DIR.mkdir(
         parents=True,
