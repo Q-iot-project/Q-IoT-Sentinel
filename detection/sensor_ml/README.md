@@ -1,9 +1,11 @@
+
 # Q-IoT Sentinel — Sensor Anomaly Detection
 
-**Author:** Zaid Kanaan
-**Role:** AI & Quantum Machine Learning Research Engineer
-**Date:** December 18, 2026
-**Status:** Data preparation and preliminary testing completed. Model training pending revised dataset.
+**Author:** Zaid Kanaan  
+**Role:** AI & Quantum Machine Learning Research Engineer  
+**Created:** December 18, 2026  
+**Last Updated:** December 25, 2026  
+**Status:** Classical ML training and evaluation pipeline implemented and smoke-tested. Research evaluation pending revised Dataset V2.
 
 ## 1. Overview
 
@@ -28,7 +30,7 @@ The initial sampling interval is one second.
 
 ## 3. Supported Anomaly Scenarios
 
-The original synthetic dataset includes six anomaly categories:
+The synthetic dataset includes six anomaly categories:
 
 - Spike
 - Sudden drop
@@ -47,6 +49,9 @@ detection/sensor_ml/
     inspect_sensor_dataset.py
     extract_sensor_features.py
     prepare_sensor_data.py
+    train_sensor_models.py
+    cross_validate_sensor_models.py
+    benchmark_resources.py
     test_sensor_features.py
     test_prepare_sensor_data.py
 ```
@@ -83,11 +88,9 @@ The original synthetic dataset was obtained from:
 - The final 30% of readings for each sensor contains only attack records.
 - A chronological 80/20 split produces a test partition containing only attack records.
 
-The original dataset is suitable for preliminary pipeline testing but has not been approved for final model evaluation.
+The original dataset is suitable for preliminary feature extraction testing but has not been approved for final model evaluation.
 
 ## 6. Revised Dataset Requirements
-
-The current preparation pipeline expects the following columns:
 
 | Column | Purpose |
 |---|---|
@@ -97,14 +100,26 @@ The current preparation pipeline expects the following columns:
 | timestamp | Reading timestamp |
 | value | Numerical sensor reading |
 | unit | Measurement unit |
-| ground_truth_label | Binary classification label |
+| ground_truth_label | Normal or attack classification label |
 | attack_type | Required for attack records only |
 | sequence_id | Required for attack records only |
 | simulation_run_id | Required for all records |
 
-The revised dataset should include independent simulation runs, improved temporal class distribution, realistic anomaly scenarios, and consistent measurement units.
+The revised dataset should include:
 
-The current splitting policy requires at least five simulation runs. This is a preliminary implementation requirement, not a guarantee of sufficient statistical coverage.
+- Independent simulation runs.
+- Improved temporal class distribution.
+- Realistic anomaly scenarios.
+- Consistent measurement units.
+- Reproducible dataset generation.
+- Documented validation results.
+- Dataset checksum for integrity verification.
+
+The current preparation pipeline requires at least five simulation runs.
+
+This is a preliminary implementation requirement, not a guarantee of sufficient statistical coverage.
+
+Dataset V2 has not yet been independently validated by the AI/ML pipeline.
 
 ## 7. Feature Extraction
 
@@ -151,9 +166,9 @@ Rolling standard deviation uses ddof=0.
 
 Rolling features include the current reading and previous readings within the corresponding window.
 
-## 8. Feature Extraction Results
+No future readings are used.
 
-The feature extraction script was successfully tested using the original synthetic dataset.
+## 8. Original Dataset Feature Extraction Results
 
 | Property | Result |
 |---|---:|
@@ -167,25 +182,30 @@ The feature extraction script was successfully tested using the original synthet
 
 The first 19 readings of each uninterrupted sensor stream are excluded because the largest feature window requires 20 readings.
 
-No model training was performed during this test.
+Feature windows restart after sampling gaps.
+
+No model training was performed on the original dataset during this test.
 
 ## 9. Data Leakage Prevention
 
-The implemented preparation pipeline includes the following safeguards:
+The implemented pipeline includes the following safeguards:
 
 - Raw readings are split before feature extraction.
-- Simulation runs are assigned exclusively to training or testing.
-- Attack sequence identifiers are evaluated within their simulation run. Normal records may have missing sequence identifiers.
+- Simulation runs are assigned exclusively to training or testing within each split.
+- Attack sequence identifiers are evaluated within their simulation run.
+- Normal records may have missing sequence identifiers.
 - Rolling features do not use future readings.
 - Sensor streams and simulation runs are processed independently.
 - Feature windows restart after sampling gaps.
 - Ground-truth labels and anomaly categories are excluded from model inputs.
-- Device identifiers, sensor identifiers, timestamps, and sequence identifiers are excluded from model inputs.
-- Identical feature vectors across partitions are reported for further investigation.
+- Device identifiers, sensor identifiers, timestamps, sequence identifiers, and simulation run identifiers are excluded from model inputs.
+- Identical feature vectors across partitions are reported for investigation.
+- SVM preprocessing is fitted exclusively on training data.
+- Fresh models are created for each cross-validation fold.
 
 These safeguards reduce leakage risks but do not independently establish that the source simulation runs are genuinely independent.
 
-## 10. Data Splitting Methodology
+## 10. Group-Based Holdout Methodology
 
 The current implementation uses:
 
@@ -196,13 +216,191 @@ The current implementation uses:
 - Random state: 42
 - Maximum candidate splits: 100
 
-The pipeline checks class coverage, sensor coverage, simulation run overlap, sequence overlap, feature consistency, and numerical integrity.
+The pipeline checks:
+
+- Class coverage.
+- Sensor coverage.
+- Simulation run overlap.
+- Attack sequence overlap.
+- Feature consistency.
+- Numerical integrity.
+- Identical feature-vector overlap.
 
 The target proportions apply to simulation groups rather than guaranteeing an exact record-level split.
 
 Feature extraction is performed separately for training and testing.
 
-## 11. Automated Testing
+## 11. Classical Machine Learning Models
+
+### Random Forest
+
+| Parameter | Value |
+|---|---|
+| Algorithm | RandomForestClassifier |
+| n_estimators | 100 |
+| class_weight | balanced |
+| random_state | 42 |
+| n_jobs | -1 |
+| Input features | 22 |
+
+Random Forest receives the extracted numerical features without additional feature scaling.
+
+### Support Vector Machine
+
+| Parameter | Value |
+|---|---|
+| Algorithm | SVC |
+| Kernel | RBF |
+| C | 1.0 |
+| gamma | scale |
+| class_weight | balanced |
+| random_state | 42 |
+| Preprocessing | StandardScaler |
+| Input features | 22 |
+
+StandardScaler and SVC are combined within a scikit-learn Pipeline.
+
+The scaler is fitted exclusively on the training partition.
+
+Both models use the same training and testing samples within each evaluation split.
+
+The current model configurations are fixed baseline configurations. Hyperparameter optimization has not been performed.
+
+## 12. Model Training and Evaluation
+
+The train_sensor_models.py script performs:
+
+1. Dataset loading and validation.
+2. Group-based training and testing separation.
+3. Independent feature extraction.
+4. Leakage checks.
+5. Random Forest training.
+6. SVM training.
+7. Classification evaluation.
+8. Training time measurement.
+9. Batch and single-sample inference benchmarking.
+10. Model artifact serialization.
+11. JSON results generation.
+
+### Classification Metrics
+
+- Accuracy.
+- Balanced accuracy.
+- Precision.
+- Recall.
+- F1-score.
+- False positive rate.
+- Confusion matrix.
+- Classification report.
+
+Attack / Anomaly is the positive class.
+
+Confusion matrix ordering:
+
+```text
+[[TN, FP],
+ [FN, TP]]
+```
+
+### Timing Measurements
+
+- Training execution time.
+- Median batch inference time across five repetitions.
+- Average batch inference time per sample.
+- Median single-sample inference latency across up to 100 samples.
+
+Inference measurements include fitted model preprocessing where applicable.
+
+Feature extraction, MQTT communication, database operations, and API latency are excluded.
+
+## 13. Group Cross-Validation
+
+The cross_validate_sensor_models.py script implements LeaveOneGroupOut cross-validation.
+
+Each simulation run is used as the testing partition exactly once.
+
+All remaining simulation runs are used for training.
+
+For a dataset containing five simulation runs:
+
+| Fold | Training Runs | Testing Run |
+|---|---|---|
+| 1 | 2, 3, 4, 5 | 1 |
+| 2 | 1, 3, 4, 5 | 2 |
+| 3 | 1, 2, 4, 5 | 3 |
+| 4 | 1, 2, 3, 5 | 4 |
+| 5 | 1, 2, 3, 4 | 5 |
+
+Each fold includes:
+
+- Independent training and testing feature extraction.
+- Simulation run isolation checks.
+- Attack sequence isolation checks.
+- Class and sensor coverage checks.
+- Fresh Random Forest and SVM models.
+- Classification and timing measurements.
+
+The final report includes:
+
+- Individual fold results.
+- Mean metric values.
+- Sample standard deviation.
+- Minimum and maximum metric values.
+- Combined confusion matrices.
+- Verification that every run was tested exactly once.
+
+This evaluation is exploratory.
+
+If all simulation runs are used for model comparison or selection, the group-based holdout from the same dataset must not subsequently be described as an independent final evaluation.
+
+Additional independent simulation runs or external data would be required for stronger generalization claims.
+
+## 14. Resource Benchmarking
+
+The benchmark_resources.py script measures computational resource consumption during training and inference.
+
+### Benchmark Configuration
+
+| Setting | Value |
+|---|---|
+| Repetitions per model | 3 |
+| Minimum inference duration per repetition | 5 seconds |
+| Memory sampling interval | 10 milliseconds |
+| Training models | Fresh model per repetition |
+| Resource measurement library | psutil |
+
+### Measured Resources
+
+- Execution time.
+- Process CPU time.
+- Process CPU utilization.
+- Normalized CPU utilization.
+- Baseline resident memory.
+- Peak sampled resident memory.
+- Additional sampled resident memory.
+- Prediction throughput.
+- Average batch inference time.
+- Average inference time per prediction.
+
+CPU utilization can exceed 100% when multiple logical CPU cores are used.
+
+Normalized CPU utilization is calculated relative to the available logical CPU count.
+
+Memory measurements represent process-wide Resident Set Size (RSS), rather than isolated model memory.
+
+The benchmark reports median, mean, sample standard deviation, minimum, and maximum values.
+
+### Benchmark Limitations
+
+- Short memory peaks may be missed.
+- Short CPU measurements may have limited resolution.
+- Models are benchmarked within the same Python process.
+- Memory allocator behavior can affect subsequent measurements.
+- Resource monitoring introduces measurement overhead.
+- Feature extraction and communication latency are excluded.
+- Results depend on hardware and system load.
+
+## 15. Automated Testing
 
 ### Feature Extraction Tests
 
@@ -221,8 +419,6 @@ The tests cover:
 - Unlabeled inference data.
 - Sensor type encoding.
 
-
-
 ### Data Preparation Tests
 
 21 out of 21 tests passed.
@@ -239,11 +435,11 @@ The tests cover:
 - Invalid dataset rejection.
 - Metadata exclusion.
 
-
-
 ### Combined Results
 
-Latest combined execution time: 2.052 seconds (December 24, 2026).
+Latest execution date: December 25, 2026.
+
+Execution time: 1.809 seconds.
 
 | Test Suite | Passed | Failed |
 |---|---:|---:|
@@ -251,113 +447,334 @@ Latest combined execution time: 2.052 seconds (December 24, 2026).
 | Data preparation | 21 | 0 |
 | Total | 36 | 0 |
 
-The preparation tests use a controlled synthetic fixture containing 3,000 records across ten simulation runs.
+The training, cross-validation, and resource benchmarking scripts were additionally tested through separate functional smoke tests.
 
-These tests validate the implementation under the tested conditions and do not represent model performance results.
+The 36 automated tests do not constitute dedicated unit test coverage for all three new scripts.
 
-## 12. Execution Instructions
+## 16. Functional Smoke Testing
+
+IMPORTANT: The results in this section were obtained using a controlled synthetic test fixture, not Dataset V2.
+
+These results verify software functionality and must not be presented as research model performance.
+
+### Smoke-Test Dataset
+
+| Property | Value |
+|---|---:|
+| Total records | 3,000 |
+| Simulation runs | 10 |
+| Normal records | 2,100 |
+| Attack records | 900 |
+| Sensor types | 3 |
+| Anomaly scenarios | 1 |
+| Extracted features | 22 |
+
+The fixture contains a simplified spike anomaly scenario.
+
+### Holdout Split
+
+| Property | Training | Testing |
+|---|---:|---:|
+| Simulation runs | 8 | 2 |
+| Raw records | 2,400 | 600 |
+| Warm-up records removed | 456 | 114 |
+| Remaining samples | 1,944 | 486 |
+| Normal samples | 1,224 | 306 |
+| Attack samples | 720 | 180 |
+
+Leakage diagnostics:
+
+- Simulation run overlap: 0
+- Attack sequence overlap: 0
+- Identical feature-vector groups: 0
+
+### Holdout Classification Results
+
+| Metric | Random Forest | SVM |
+|---|---:|---:|
+| Accuracy | 1.000000 | 0.983539 |
+| Balanced accuracy | 1.000000 | 0.986928 |
+| Precision | 1.000000 | 0.957447 |
+| Recall | 1.000000 | 1.000000 |
+| F1-score | 1.000000 | 0.978261 |
+| False positive rate | 0.000000 | 0.026144 |
+
+Random Forest confusion matrix:
+
+```text
+[[306,   0],
+ [  0, 180]]
+```
+
+SVM confusion matrix:
+
+```text
+[[298,   8],
+ [  0, 180]]
+```
+
+### Model Serialization Verification
+
+Both models were saved and successfully reloaded using joblib.
+
+| Verification | Random Forest | SVM |
+|---|---|---|
+| Model loading | PASS | PASS |
+| Feature compatibility | PASS | PASS |
+| Accuracy reproduction | PASS | PASS |
+| Confusion matrix reproduction | PASS | PASS |
+
+These checks confirm artifact usability under the tested conditions.
+
+They do not establish backend integration or production readiness.
+
+### Cross-Validation Smoke-Test Results
+
+Ten folds were completed, resulting in twenty model training operations.
+
+Each fold contained nine training runs and one testing run.
+
+| Metric | Random Forest | SVM |
+|---|---:|---:|
+| Mean accuracy | 1.000000 | 0.986420 |
+| Accuracy standard deviation | 0.000000 | 0.001988 |
+| Mean balanced accuracy | 1.000000 | 0.989216 |
+| Mean precision | 1.000000 | 0.964653 |
+| Mean recall | 1.000000 | 1.000000 |
+| Mean F1-score | 1.000000 | 0.982003 |
+| Mean false positive rate | 0.000000 | 0.021569 |
+| Mean training time (s) | 0.444847 | 0.123713 |
+| Mean batch inference time (s) | 0.074075 | 0.020470 |
+
+Combined Random Forest confusion matrix:
+
+```text
+[[1530,   0],
+ [   0, 900]]
+```
+
+Combined SVM confusion matrix:
+
+```text
+[[1497,  33],
+ [   0, 900]]
+```
+
+Run coverage verification: PASS.
+
+### Resource Benchmark Smoke-Test Results
+
+The following values represent medians across three repetitions.
+
+#### Training
+
+| Metric | Random Forest | SVM |
+|---|---:|---:|
+| Execution time (s) | 0.828380 | 0.141954 |
+| CPU utilization (%) | 168.278690 | 99.063432 |
+| Normalized CPU (%) | 42.069673 | 24.765858 |
+| Peak sampled RSS (MiB) | 149.000000 | 152.894531 |
+| Additional sampled RSS (MiB) | 0.558594 | 3.218750 |
+
+#### Inference
+
+| Metric | Random Forest | SVM |
+|---|---:|---:|
+| Normalized CPU (%) | 25.995031 | 24.954424 |
+| Peak sampled RSS (MiB) | 148.992188 | 149.187500 |
+| Additional sampled RSS (MiB) | 0.210938 | 0.179688 |
+| Predictions per second | 4414.631966 | 12496.448906 |
+| Average batch time (ms) | 110.088452 | 38.891048 |
+| Average time per prediction (ms) | 0.226519 | 0.080023 |
+
+All three resource benchmark repetitions completed successfully for both models.
+
+The smoke-test results must not be used to select the final research model.
+
+## 17. Execution Instructions
 
 Run the following commands from the repository root using the classical ML Python environment.
+
+The dataset paths below are examples.
+
+Dataset V2 must be received and independently validated before research training.
 
 ### Inspect Dataset
 
 ```bash
-python detection/sensor_ml/inspect_sensor_dataset.py data/raw/sensor_dataset.csv
+python detection/sensor_ml/inspect_sensor_dataset.py data/raw/sensor_dataset_v2.csv
 ```
 
 ### Extract Features
 
 ```bash
-python detection/sensor_ml/extract_sensor_features.py data/raw/sensor_dataset.csv
+python detection/sensor_ml/extract_sensor_features.py data/raw/sensor_dataset_v2.csv
 ```
 
 ### Prepare Training and Testing Data
 
 ```bash
-python detection/sensor_ml/prepare_sensor_data.py data/raw/sensor_dataset.csv
+python detection/sensor_ml/prepare_sensor_data.py data/raw/sensor_dataset_v2.csv
 ```
 
-The preparation command requires the revised dataset containing sequence_id and simulation_run_id.
+### Train and Evaluate Models
+
+```bash
+python detection/sensor_ml/train_sensor_models.py data/raw/sensor_dataset_v2.csv
+```
+
+### Run Group Cross-Validation
+
+```bash
+python detection/sensor_ml/cross_validate_sensor_models.py data/raw/sensor_dataset_v2.csv
+```
+
+### Benchmark Computational Resources
+
+```bash
+python detection/sensor_ml/benchmark_resources.py data/raw/sensor_dataset_v2.csv
+```
 
 ### Run Automated Tests
 
 ```bash
-python detection/sensor_ml/test_sensor_features.py
+python -m unittest discover -s detection/sensor_ml -p "test_*.py" -v
 ```
+
+### Check Script Syntax
 
 ```bash
-python detection/sensor_ml/test_prepare_sensor_data.py
+python -m py_compile detection/sensor_ml/train_sensor_models.py detection/sensor_ml/cross_validate_sensor_models.py detection/sensor_ml/benchmark_resources.py
 ```
 
-## 13. Development Environment
+## 18. Generated Artifacts
+
+The default output directory is:
+
+```text
+data/raw/sensor_ml_outputs/
+```
+
+Generated files:
+
+```text
+random_forest_sensor_model.pkl
+svm_sensor_model.pkl
+sensor_model_results.json
+sensor_cross_validation_results.json
+sensor_resource_results.json
+```
+
+The SVM artifact includes its fitted StandardScaler.
+
+Dataset hashes, model settings where applicable, environment information, and evaluation results are recorded in JSON output files.
+
+Recording a dataset checksum does not independently verify its integrity against a trusted source checksum.
+
+The default output filenames may overwrite previous experiment outputs. Preserve important results before repeating experiments.
+
+Raw datasets and preliminary model artifacts are not intended to be committed to the repository.
+
+Smoke-test artifacts were generated in a temporary local directory and are not research deliverables.
+
+Only trusted joblib artifacts should be loaded.
+
+## 19. Development Environment
 
 | Component | Version |
 |---|---|
-| Operating system | Windows |
+| Operating system | Windows 10 |
 | Python | 3.13.5 |
 | pandas | 3.1.1 |
 | scikit-learn | 1.9.1 |
 | NumPy | Required |
+| joblib | 1.6.0 |
+| psutil | 7.2.2 |
 | Testing framework | unittest |
 
-## 14. Planned Model Training
+The evaluation scripts record relevant runtime environment information in their JSON results.
 
-After receiving and validating the revised dataset, the following classical models are planned:
+Cross-platform execution has not yet been verified.
 
-- Random Forest
-- Support Vector Machine
+## 20. Current Limitations
 
-Any fitted preprocessing operations must be learned exclusively from training data.
-
-Model selection and hyperparameter tuning must not use the held-out test partition.
-
-## 15. Planned Evaluation Metrics
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Balanced accuracy
-- False positive rate
-- Confusion matrix
-- Training time
-- Inference latency
-- CPU utilization
-- Memory consumption
-
-No sensor classification performance metrics are currently available because model training has not started.
-
-## 16. Current Limitations
-
-- Revised synthetic dataset is pending.
-- Simulation run independence has not yet been verified on the revised dataset.
-- The selected features and window sizes have not been evaluated for classification effectiveness.
-- Per-sensor and per-anomaly evaluation coverage requires further validation.
-- Measurement units are checked for consistency within streams but are not yet fully validated against canonical units across all runs.
-- Real-time sensor inference and backend integration are not implemented.
-- Cross-platform execution has not been verified.
+- Dataset V2 has not yet been independently inspected and validated.
+- Simulation run independence remains to be verified.
+- Smoke-test data contains only a simplified anomaly scenario.
+- Research classification effectiveness has not been established.
+- Per-sensor and per-anomaly performance breakdowns are pending.
+- Measurement units are checked within streams but are not fully validated against canonical units across all runs.
+- The selected rolling window sizes have not been optimized.
+- Dedicated automated tests for all training and evaluation functions remain pending.
+- Resource measurements are hardware-dependent.
+- No independent external validation dataset has been evaluated.
+- Real-time sensor inference is not implemented.
+- Backend predictor integration is pending.
+- Probability calibration and confidence reporting are not implemented for the sensor models.
 - No sensor-based quantum machine learning results are currently available.
 
-## 17. Project Status
+## 21. Remaining Research Tasks
+
+1. Receive Dataset V2 and its generation documentation.
+2. Verify the dataset checksum against the supplied reference.
+3. Inspect dataset structure, labels, units, and numerical integrity.
+4. Validate simulation runs and anomaly sequence metadata.
+5. Inspect temporal class distribution and anomaly coverage.
+6. Execute group-based holdout experiments.
+7. Execute LeaveOneGroupOut cross-validation.
+8. Evaluate per-sensor and per-anomaly performance.
+9. Benchmark training and inference resources.
+10. Compare model effectiveness and computational costs.
+11. Document research limitations and model selection rationale.
+12. Generate approved sensor model artifacts.
+13. Define the real-time sensor prediction interface.
+14. Coordinate backend integration with the responsible team member.
+15. Complete the final research report.
+
+## 22. Project Status
+
+### Completed Implementation
 
 - [x] Original dataset inspection
 - [x] Dataset limitation identification
 - [x] Sensor feature extraction
 - [x] Group-based data preparation
+- [x] Data leakage safeguards
 - [x] Feature extraction testing
 - [x] Data preparation testing
-- [x] Preliminary documentation
-- [ ] Revised dataset validation
-- [ ] Classical model training
-- [ ] Model evaluation and comparison
-- [ ] Model artifact generation
+- [x] Random Forest training script
+- [x] SVM training script
+- [x] Classification evaluation script
+- [x] Model artifact generation functionality
+- [x] Model reloading verification
+- [x] Group cross-validation script
+- [x] CPU and RAM benchmarking script
+- [x] Functional smoke testing
+- [x] Preliminary implementation documentation
+
+### Pending Research and Integration
+
+- [ ] Dataset V2 receipt and independent validation
+- [ ] Research model training
+- [ ] Research model evaluation and comparison
+- [ ] Per-sensor and per-anomaly evaluation
+- [ ] Research resource benchmarking
+- [ ] Final model selection
+- [ ] Approved model artifact generation
+- [ ] Sensor prediction interface
 - [ ] Backend predictor integration
 - [ ] Final research report
 
-## 18. Conclusion
+## 23. Conclusion
 
-The preliminary Sensor Anomaly Detection data preparation pipeline has been implemented and successfully tested.
+The preliminary Sensor Anomaly Detection machine learning pipeline has been implemented and functionally tested.
 
-All 36 automated tests passed. The pipeline provides causal feature extraction and group-based data separation as foundations for subsequent machine learning experiments.
+All 36 existing automated tests passed on December 25, 2026.
 
-Final model training and evaluation remain pending until the revised synthetic dataset is received and validated.
+Random Forest and SVM training, classification evaluation, model serialization, model reloading, group cross-validation, and computational resource benchmarking completed successfully using a controlled synthetic smoke-test dataset.
+
+The current implementation provides a reproducible foundation for subsequent sensor anomaly detection experiments.
+
+No research performance conclusions are claimed from the smoke-test results.
+
+Research training, model selection, and final evaluation remain pending until Dataset V2 is received and independently validated.
