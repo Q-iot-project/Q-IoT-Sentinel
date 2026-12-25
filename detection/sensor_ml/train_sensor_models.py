@@ -174,7 +174,56 @@ def benchmark_inference(model, X_test):
 
         "single_sample_repetitions": len(single_times)
     }
+def validate_evaluation_alignment(X, y, metadata):
 
+    if not (len(X) == len(y) == len(metadata)):
+        raise ValueError(
+            "Evaluation data length mismatch."
+        )
+
+    if not (
+        X.index.is_unique
+        and y.index.is_unique
+        and metadata.index.is_unique
+    ):
+        raise ValueError(
+            "Duplicate evaluation indices."
+        )
+
+    if not (
+        X.index.equals(y.index)
+        and X.index.equals(metadata.index)
+    ):
+        raise ValueError(
+            "Evaluation index mismatch."
+        )
+
+    if not np.array_equal(
+        X.to_numpy(),
+        metadata[X.columns.tolist()].to_numpy()
+    ):
+        raise ValueError(
+            "Metadata feature values mismatch."
+        )
+
+    expected_labels = metadata[
+        "ground_truth_label"
+    ].map({
+        "normal": 0,
+        "attack": 1
+    })
+
+    if not np.array_equal(
+        y.to_numpy(),
+        expected_labels.to_numpy()
+    ):
+        raise ValueError(
+            "Ground-truth label mismatch."
+        )
+
+    print("Evaluation alignment: PASSED")
+
+    return True
 
 def train_and_evaluate(
     model_name,
@@ -199,6 +248,15 @@ def train_and_evaluate(
     training_time = (
         time.perf_counter() - start
     )
+    from evaluate_sensor_breakdown import evaluate_breakdown
+
+    test_metadata = prepared["test_metadata"]
+
+    validate_evaluation_alignment(
+        X_test,
+        y_test,
+        test_metadata
+    )
 
     predictions = model.predict(X_test)
 
@@ -206,6 +264,36 @@ def train_and_evaluate(
         y_test,
         predictions
     )
+
+    metrics["detailed_evaluation"] = evaluate_breakdown(
+        y_test,
+        predictions,
+        test_metadata
+    )
+
+    print("\nDETAILED EVALUATION")
+    print("-" * 50)
+
+    for sensor, result in metrics[
+        "detailed_evaluation"
+    ]["per_sensor"].items():
+
+        print(
+            sensor,
+            "- Accuracy:",
+            result.get("accuracy")
+        )
+
+    for anomaly, result in metrics[
+        "detailed_evaluation"
+    ]["per_anomaly"].items():
+
+        print(
+            anomaly,
+            "- Detection rate:",
+            result["detection_rate"]
+        )
+    
 
     metrics["training_time_seconds"] = (
         training_time

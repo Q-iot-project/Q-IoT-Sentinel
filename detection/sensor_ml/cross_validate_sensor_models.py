@@ -21,8 +21,11 @@ from extract_sensor_features import extract_features
 
 from train_sensor_models import (
     create_models,
-    calculate_metrics
+    calculate_metrics,
+    validate_evaluation_alignment
 )
+
+from evaluate_sensor_breakdown import evaluate_breakdown
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -128,6 +131,7 @@ def prepare_fold(train_raw, test_raw):
         "X_test": X_test,
         "y_train": y_train,
         "y_test": y_test,
+        "test_metadata": test_metadata,
         "feature_names": train_names,
         "train_runs": sorted(map(str, train_runs)),
         "test_runs": sorted(map(str, test_runs)),
@@ -167,9 +171,19 @@ def evaluate_model(model, prepared):
             time.perf_counter() - start
         )
 
+    test_metadata = prepared["test_metadata"]
+
+    validate_evaluation_alignment(X_test, y_test, test_metadata)
+
     metrics = calculate_metrics(
         y_test,
         predictions
+    )
+
+    metrics["detailed_evaluation"] = evaluate_breakdown(
+        y_test,
+        predictions,
+        test_metadata
     )
 
     metrics["training_time_seconds"] = (

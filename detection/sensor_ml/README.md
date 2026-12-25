@@ -778,3 +778,159 @@ The current implementation provides a reproducible foundation for subsequent sen
 No research performance conclusions are claimed from the smoke-test results.
 
 Research training, model selection, and final evaluation remain pending until Dataset V2 is received and independently validated.
+
+
+
+---
+
+## Detailed Sensor and Anomaly Evaluation
+
+### Overview
+
+The sensor ML pipeline now supports detailed evaluation
+in addition to overall binary classification metrics.
+
+The evaluation is integrated into both:
+
+- Group-based holdout evaluation.
+- Leave-One-Group-Out cross-validation.
+
+### New Files
+
+- `evaluate_sensor_breakdown.py`
+- `test_evaluate_sensor_breakdown.py`
+- `test_evaluation_alignment.py`
+
+### Updated Files
+
+- `train_sensor_models.py`
+- `cross_validate_sensor_models.py`
+
+### Evaluation Levels
+
+The detailed evaluation includes four sections:
+
+1. `overall`
+   - Overall binary classification metrics.
+
+2. `per_sensor`
+   - Temperature.
+   - Pressure.
+   - Water flow.
+   - Classification metrics and confusion matrices.
+   - Normal and attack sample counts.
+
+3. `per_anomaly`
+   - Total attack samples.
+   - Detected attack samples.
+   - Missed attack samples.
+   - Detection rate.
+   - Miss rate.
+
+4. `per_sensor_anomaly`
+   - Detection performance for each observed anomaly
+     category within each sensor type.
+
+Anomaly detection rates are calculated at the individual
+reading level, not at the attack episode level.
+
+### Evaluation Alignment
+
+Before detailed evaluation, the pipeline verifies:
+
+- Equal sample counts.
+- Unique evaluation indices.
+- Matching feature, label, and metadata indices.
+- Exact feature value consistency.
+- Ground-truth label consistency.
+
+Invalid alignment raises an exception.
+
+### Missing Classes and Samples
+
+Undefined per-sensor metrics are represented as null
+where applicable.
+
+Sensor-anomaly combinations without samples have null
+detection and miss rates.
+
+Anomaly categories absent from the entire evaluation
+set are not automatically listed.
+
+Single-class evaluation may produce scikit-learn
+warnings. These warnings require appropriate metric
+interpretation.
+
+### Functional Verification
+
+The updated pipeline was tested using a temporary
+synthetic smoke-test dataset.
+
+Verification results:
+
+- Holdout evaluation: PASS.
+- Cross-validation: 10/10 folds completed.
+- Model evaluations: 20/20 completed.
+- Run coverage verification: PASS.
+- Detailed evaluation section verification: PASS.
+- Evaluation alignment checks: PASS.
+
+### Unit Testing
+
+| Test category | Passed |
+|---|---:|
+| Sensor feature extraction | 15 |
+| Sensor data preparation | 21 |
+| Detailed sensor evaluation | 22 |
+| Evaluation alignment | 12 |
+| Total | 70 |
+
+All 70 unit tests passed together.
+
+Test execution time: 7.348 seconds.
+
+Run the complete test suite from the repository root:
+
+```bash
+python -m unittest discover -s detection/sensor_ml -p "test_*.py" -v
+```
+
+### Output Integration
+
+Detailed results are included under the
+`detailed_evaluation` key in:
+
+- `sensor_model_results.json`
+- `sensor_cross_validation_results.json`
+
+Cross-validation stores detailed evaluation results
+separately for every model in every fold.
+
+### Limitations and Remaining Work
+
+- Current verification uses temporary smoke-test data.
+- The smoke-test dataset contains only a simple spike
+  anomaly scenario.
+- The results do not represent final research performance.
+- Dataset V2 has not yet been independently verified
+  or used for research model training.
+- Pooled detailed metrics across all cross-validation
+  folds are not yet implemented.
+- Attack episode-level detection and detection delay
+  evaluation are not yet implemented.
+- Generalization to real industrial sensor environments
+  has not been established.
+- Final model selection and backend integration remain
+  pending.
+
+### Status
+
+Detailed evaluation implementation: COMPLETED.
+
+Functional verification: PASSED.
+
+Unit testing: 70/70 PASSED.
+
+Dataset V2 research evaluation: PENDING.
+
+Last updated: 2026-12-25.
