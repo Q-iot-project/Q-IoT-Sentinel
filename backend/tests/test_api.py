@@ -16,11 +16,15 @@ SAMPLE = {
 
 
 @pytest.fixture(autouse=True)
-def clear_events():
+def clear_events(monkeypatch):
     # قائمة فاضية قبل وبعد كل اختبار، حتى ما يتأثروا ببعض
+    monkeypatch.setenv("STUDENT_API_TOKEN", "synthetic-student-" + "s" * 32)
+    monkeypatch.setenv("ADMIN_API_TOKEN", "synthetic-admin-" + "a" * 32)
+    client.headers["Authorization"] = "Bearer synthetic-admin-" + "a" * 32
     EVENTS.clear()
     yield
     EVENTS.clear()
+    client.headers.pop("Authorization", None)
 
 
 def test_health():

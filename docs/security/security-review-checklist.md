@@ -1,7 +1,7 @@
 # Q-IoT Sentinel - Security Review Checklist
 
 **Prepared by:** Cybersecurity Lead
-**Version:** 1.2
+**Version:** 1.3
 **Environment:** Isolated IIoT Simulation
 **Review Basis:** Available project documentation and recorded test evidence
 
@@ -27,9 +27,9 @@
 |---|---|---|
 | Unique device identities | DONE | Three distinct device IDs and token tests; deployed credential uniqueness not verified |
 | Device authentication | DONE | TC-01 |
-| User roles defined | NOT REVIEWED | No supporting evidence |
-| Server-side authorization | NOT REVIEWED | No supporting evidence |
-| Administrative access restricted | NOT REVIEWED | TC-06 not tested |
+| User roles defined | DONE | TC-06; separate server-configured Student/Admin credentials |
+| Server-side authorization | DONE | TC-06 actual events router; other service routes retain existing credentials |
+| Administrative access restricted | DONE | TC-06: student 403; admin 201 on POST /events |
 
 ## 3. MQTT Security
 
@@ -45,7 +45,7 @@
 | Review Item | Status | Evidence / Notes |
 |---|---|---|
 | Authentication for protected endpoints | DONE | TC-05 |
-| Authorization checks | NOT REVIEWED | No supporting evidence |
+| Authorization checks | DONE | TC-06 events router; full live backend still requires integration review |
 | Input validation | DONE | TC-03 |
 | Secure error handling | NOT REVIEWED | Requires further review |
 | Rate limiting | DONE | TC-10 in-process HTTP 429; live-stack check pending |
@@ -55,16 +55,16 @@
 | Review Item | Status | Evidence / Notes |
 |---|---|---|
 | Protected database credentials | NOT REVIEWED | Requires further review |
-| Least privilege | NOT REVIEWED | Requires further review |
+| Least privilege | NOT REVIEWED | SQL policy and isolated DB tests prepared; not executed |
 | Sensitive data protection | NOT REVIEWED | Requires further review |
-| Restricted database access | NOT REVIEWED | TC-07 not tested |
+| Restricted database access | NOT REVIEWED | TC-07 pending real PostgreSQL run |
 
 ## 6. ML/QML Security
 
 | Review Item | Status | Evidence / Notes |
 |---|---|---|
 | Dataset validation | NOT REVIEWED | Requires further review |
-| Model integrity protection | NOT REVIEWED | TC-11 not tested |
+| Model integrity protection | DONE | TC-11 classical model/preprocessor SHA-256 verification before load; QML/dataset unverified |
 | Model versioning | NOT REVIEWED | Requires further review |
 | Evaluation documentation | NOT REVIEWED | Requires further review |
 
@@ -96,17 +96,17 @@ Findings:
 - Documentation exists for the system architecture and threat model.
 - Recorded evidence supports selected device authentication, MQTT ACL,
   API authentication, telemetry validation, integrity, and log inspection checks.
-- TC-06, TC-07 and TC-11 remain NOT TESTED. TC-08 passed a limited source inspection and TC-10 passed an in-process middleware test; full integration remains pending.
+- TC-06 and TC-11 passed scoped regression checks. TC-07 remains NOT TESTED; TC-08 and TC-10 retain their source and in-process limits. All 47 automated security checks passed in an isolated run. Full integration remains pending.
 - TC-09 provides evidence of one security event being logged.
 - TC-12 covers only the files and patterns described in its evidence.
 - TC-13 is an additional end-to-end integration test.
 
 Required Improvements:
-- Review authorization and RBAC coverage.
+- Verify the role credential setup and events consumer integration in the full running application.
 - Review database access restrictions.
 - Review PQC private key protection.
 - Validate the rate limiter against the running, shared broker/API/DB stack.
-- Review ML/QML model integrity and versioning.
+- Coordinate reviewed model baseline updates, dataset/QML integrity, and deployed filesystem permissions.
 - Expand audit logging and monitoring evidence.
 
 Evidence Location: docs/security/test-evidence/

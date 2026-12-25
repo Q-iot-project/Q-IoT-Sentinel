@@ -1,7 +1,7 @@
 # Q-IoT Sentinel — Security Test Plan
 
 **Prepared by:** Cybersecurity Lead
-**Version:** 1.1
+**Version:** 1.2
 **Environment:** Isolated IIoT Simulation
 
 ## 1. Objective
@@ -18,12 +18,12 @@ security requirements through controlled testing.
 | TC-03 | SR-03 | Invalid telemetry data type | Rejected |
 | TC-04 | SR-04 | Controlled telemetry modification | Integrity violation detected |
 | TC-05 | SR-05 | Unauthenticated API request | Rejected |
-| TC-06 | SR-06 | Student performs Admin action | Denied |
-| TC-07 | SR-07 | Unauthorized database access | Denied |
+| TC-06 | SR-06 | Student attempts admin-only POST /events; admin positive control | Student HTTP 403; admin HTTP 201 |
+| TC-07 | SR-07 | Unauthorized account attempts table access on a disposable migrated PostgreSQL instance | Access denied with SQLSTATE 42501; service allowed only necessary operations |
 | TC-08 | SR-08 | Inspect frontend source for PQC private-key indicators; repeat on final deployed frontend | No exposure in inspected scope |
 | TC-09 | SR-09 | Generate security event | Event logged |
 | TC-10 | SR-10 | Exceed configured API request limit in isolated test app; repeat with running local stack | HTTP 429 and Retry-After |
-| TC-11 | SR-11 | Unauthorized model modification | Rejected |
+| TC-11 | SR-11 | Modify temporary copies of classical model or preprocessor; verify before load | Modified artifacts rejected before deserialization |
 | TC-12 | SR-12 | Inspect logs for secrets | No secrets found |
 
 ## 3. Test Status

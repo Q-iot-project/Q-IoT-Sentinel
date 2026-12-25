@@ -1,0 +1,23 @@
+Q-IoT Sentinel - TC-07 PostgreSQL authorization status
+Review date: 2026-12-25
+Prepared least-privilege policy and eight integration checks targeting a
+disposable migrated PostgreSQL instance. The isolated review workspace
+does not contain a PostgreSQL server or psycopg. No real DB access test
+was executed here. The integration tests are deliberately opt-in, so the
+local unittest command skipped all eight tests.
+TC-07 remains NOT TESTED pending a real isolated PostgreSQL execution.
+The proposed CI workflow provisions a fresh PostgreSQL service; inspect
+the actual workflow result before recording PASS.
+test_restricted_account_cannot_insert_telemetry (test_postgres_security.TestPostgresSecurity.test_restricted_account_cannot_insert_telemetry) ... skipped 'Requires an explicitly enabled disposable PostgreSQL instance'
+test_restricted_account_cannot_read_devices (test_postgres_security.TestPostgresSecurity.test_restricted_account_cannot_read_devices) ... skipped 'Requires an explicitly enabled disposable PostgreSQL instance'
+test_restricted_account_cannot_read_telemetry (test_postgres_security.TestPostgresSecurity.test_restricted_account_cannot_read_telemetry) ... skipped 'Requires an explicitly enabled disposable PostgreSQL instance'
+test_service_can_read_insert_and_update_last_seen (test_postgres_security.TestPostgresSecurity.test_service_can_read_insert_and_update_last_seen) ... skipped 'Requires an explicitly enabled disposable PostgreSQL instance'
+test_service_cannot_change_device_identity (test_postgres_security.TestPostgresSecurity.test_service_cannot_change_device_identity) ... skipped 'Requires an explicitly enabled disposable PostgreSQL instance'
+test_service_cannot_create_schema_objects (test_postgres_security.TestPostgresSecurity.test_service_cannot_create_schema_objects) ... skipped 'Requires an explicitly enabled disposable PostgreSQL instance'
+test_service_cannot_delete_telemetry (test_postgres_security.TestPostgresSecurity.test_service_cannot_delete_telemetry) ... skipped 'Requires an explicitly enabled disposable PostgreSQL instance'
+test_service_cannot_modify_telemetry (test_postgres_security.TestPostgresSecurity.test_service_cannot_modify_telemetry) ... skipped 'Requires an explicitly enabled disposable PostgreSQL instance'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK (skipped=8)

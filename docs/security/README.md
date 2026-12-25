@@ -76,9 +76,9 @@ Recorded results must reflect available evidence and must not imply that unverif
 
 ## 7. Current Recorded Test Status
 
-The original security scenarios TC-01 through TC-12 have **9 recorded PASS** (including limited TC-08 source inspection and TC-10 middleware testing) and **3 NOT TESTED** (TC-06, TC-07 and TC-11). TC-13 is one additional historical integration PASS: 51 records on November 27 and 27 on December 2, separate in-memory runs. Total: 10 PASS, 3 NOT TESTED.
+The original security scenarios TC-01 through TC-12 have **11 recorded PASS** (including limited TC-06 events-router RBAC, TC-08 source inspection, TC-10 middleware testing and TC-11 classical ML artifact integrity) and **1 NOT TESTED** (TC-07, real PostgreSQL execution pending). TC-13 is one additional historical integration PASS: 51 records on November 27 and 27 on December 2, separate in-memory runs. Total: 12 PASS, 1 NOT TESTED.
 
-The 27 new isolated security regression tests are separate from the 13 scenario records. TC-02 has historical recorded PASS but no original broker log in this review package.
+The 47 isolated security regression tests (27 re-run + 20 new) are separate from the 13 scenario records. TC-02 has historical recorded PASS but no original broker log in this review package.
 
 These results describe the available project evidence and do not establish that all security requirements have been fully verified.
 
