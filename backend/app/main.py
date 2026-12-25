@@ -5,8 +5,10 @@ from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
 from .schemas import SensorEventIn
 from .api.telemetry import router as telemetry_router
+from .core.rate_limit import SecurityRateLimitMiddleware
 
 app = FastAPI(title="Q-IoT Sentinel Backend", version="0.1.0")
+app.add_middleware(SecurityRateLimitMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[

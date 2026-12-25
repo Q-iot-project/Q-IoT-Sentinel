@@ -1,7 +1,7 @@
-Risk ID,STRIDE Category,Threat,Affected Asset,Likelihood,Impact,Risk Score,Risk Level,Treatment,Status
-R-01,Spoofing,Device Impersonation,Device Identity,4,4,16,High,Mitigate,Pending
-R-02,Tampering,Telemetry Tampering,Sensor Telemetry,3,5,15,High,Mitigate,Pending
-R-03,Repudiation,Missing Audit Logs,Security Logs,3,3,9,Medium,Mitigate,Pending
-R-04,Information Disclosure,Sensitive Data Exposure,Cryptographic Keys,3,5,15,High,Mitigate,Pending
-R-05,Denial of Service,Resource Exhaustion,MQTT Broker and Backend API,4,4,16,High,Mitigate,Pending
-R-06,Elevation of Privilege,Privilege Escalation,Backend API and Dashboard,3,5,15,High,Mitigate,Pending
+Risk ID,STRIDE Category,Threat,Affected Asset,Likelihood,Impact,Risk Score,Risk Level,Treatment,Status,Related Test Evidence,Review Notes
+R-01,Spoofing,Device Impersonation,Device Identity,4,4,16,High,Mitigate,Pending,TC-01,Device authentication evidence exists; broader risk verification remains pending
+R-02,Tampering,Telemetry Tampering,Sensor Telemetry,3,5,15,High,Mitigate,Pending,TC-03; TC-04,Validation and integrity checks passed; broader verification remains pending
+R-03,Repudiation,Missing Audit Logs,Security Logs,3,3,9,Medium,Mitigate,Pending,TC-09,One security event was recorded; comprehensive audit coverage remains unverified
+R-04,Information Disclosure,Sensitive Data Exposure,Cryptographic Keys,3,5,15,High,Mitigate,Pending,TC-12; TC-08,Limited log inspection and frontend source checks passed; deployed key protection remains unverified
+R-05,Denial of Service,Resource Exhaustion,MQTT Broker and Backend API,4,4,16,High,Mitigate,Pending,TC-10,In-process rate limiter test passed; full-stack capacity and distributed availability remain unverified
+R-06,Elevation of Privilege,Privilege Escalation,Backend API and Dashboard,3,5,15,High,Mitigate,Pending,TC-06,RBAC administrative authorization test remains not tested

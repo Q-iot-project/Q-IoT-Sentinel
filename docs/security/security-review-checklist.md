@@ -1,79 +1,115 @@
-# Q-IoT Sentinel — Security Review Checklist
+# Q-IoT Sentinel - Security Review Checklist
 
-**Prepared by:** Project Lead & Cybersecurity
-**Version:** 1.0
+**Prepared by:** Cybersecurity Lead
+**Version:** 1.2
 **Environment:** Isolated IIoT Simulation
+**Review Basis:** Available project documentation and recorded test evidence
 
 ## Review Status
 
-- DONE: Reviewed and verified.
-- NOT DONE: Reviewed but not implemented.
+- DONE: Reviewed and supported by available evidence.
+- NOT DONE: Reviewed and confirmed not implemented.
 - NOT APPLICABLE: Not relevant to the project.
-- NOT REVIEWED: Not reviewed yet.
+- NOT REVIEWED: Not reviewed or insufficient evidence available.
 
 ## 1. Architecture Security
 
-- [ ] System components documented.
-- [ ] Trust boundaries identified.
-- [ ] Data flows documented.
-- [ ] Communication paths identified.
+| Review Item | Status | Evidence / Notes |
+|---|---|---|
+| System components documented | DONE | threat-model.md |
+| Trust boundaries identified | DONE | threat-model.md |
+| Data flows documented | DONE | threat-model.md |
+| Communication paths identified | DONE | threat-model.md |
 
 ## 2. Authentication and Authorization
 
-- [ ] Unique device identities.
-- [ ] Device authentication.
-- [ ] User roles defined.
-- [ ] Server-side authorization.
-- [ ] Administrative access restricted.
+| Review Item | Status | Evidence / Notes |
+|---|---|---|
+| Unique device identities | DONE | Three distinct device IDs and token tests; deployed credential uniqueness not verified |
+| Device authentication | DONE | TC-01 |
+| User roles defined | NOT REVIEWED | No supporting evidence |
+| Server-side authorization | NOT REVIEWED | No supporting evidence |
+| Administrative access restricted | NOT REVIEWED | TC-06 not tested |
 
 ## 3. MQTT Security
 
-- [ ] MQTT authentication.
-- [ ] MQTT ACL configuration.
-- [ ] Unauthorized publishing prevention.
-- [ ] Message validation.
+| Review Item | Status | Evidence / Notes |
+|---|---|---|
+| MQTT authentication | DONE | Broker config disallows anonymous access; runtime authentication not re-tested |
+| MQTT ACL configuration | DONE | TC-02 |
+| Unauthorized publishing prevention | NOT REVIEWED | Historical TC-02 recorded PASS; original raw log unavailable |
+| Message validation | DONE | TC-03 |
 
 ## 4. API Security
 
-- [ ] Authentication for protected endpoints.
-- [ ] Authorization checks.
-- [ ] Input validation.
-- [ ] Secure error handling.
-- [ ] Rate limiting.
+| Review Item | Status | Evidence / Notes |
+|---|---|---|
+| Authentication for protected endpoints | DONE | TC-05 |
+| Authorization checks | NOT REVIEWED | No supporting evidence |
+| Input validation | DONE | TC-03 |
+| Secure error handling | NOT REVIEWED | Requires further review |
+| Rate limiting | DONE | TC-10 in-process HTTP 429; live-stack check pending |
 
 ## 5. Database Security
 
-- [ ] Protected database credentials.
-- [ ] Least privilege.
-- [ ] Sensitive data protection.
-- [ ] Restricted database access.
+| Review Item | Status | Evidence / Notes |
+|---|---|---|
+| Protected database credentials | NOT REVIEWED | Requires further review |
+| Least privilege | NOT REVIEWED | Requires further review |
+| Sensitive data protection | NOT REVIEWED | Requires further review |
+| Restricted database access | NOT REVIEWED | TC-07 not tested |
 
 ## 6. ML/QML Security
 
-- [ ] Dataset validation.
-- [ ] Model integrity protection.
-- [ ] Model versioning.
-- [ ] Evaluation documentation.
+| Review Item | Status | Evidence / Notes |
+|---|---|---|
+| Dataset validation | NOT REVIEWED | Requires further review |
+| Model integrity protection | NOT REVIEWED | TC-11 not tested |
+| Model versioning | NOT REVIEWED | Requires further review |
+| Evaluation documentation | NOT REVIEWED | Requires further review |
 
 ## 7. PQC Security
 
-- [ ] PQC algorithm documentation.
-- [ ] Private key protection.
-- [ ] Secure secret storage.
-- [ ] Cryptographic testing.
+| Review Item | Status | Evidence / Notes |
+|---|---|---|
+| PQC algorithm documentation | DONE | pqc/INTEGRATION.md documents experimental algorithms |
+| Private key protection | NOT REVIEWED | TC-08 source scan PASS; runtime/key storage not verified |
+| Secure secret storage | NOT REVIEWED | Requires further review |
+| Cryptographic testing | NOT REVIEWED | Requires further review |
 
 ## 8. Logging and Monitoring
 
-- [ ] Authentication events logged.
-- [ ] Unauthorized access logged.
-- [ ] Timestamps recorded.
-- [ ] Secrets excluded from logs.
-- [ ] Audit log integrity protected.
+| Review Item | Status | Evidence / Notes |
+|---|---|---|
+| Authentication events logged | NOT REVIEWED | Requires broader evidence |
+| Unauthorized access logged | NOT REVIEWED | Requires broader evidence |
+| Timestamps recorded | NOT REVIEWED | Requires further review |
+| Secrets excluded from logs | DONE | TC-12, limited scan scope |
+| Audit log integrity protected | NOT REVIEWED | Requires further review |
 
 ## 9. Review Notes
 
-Reviewer:
-Review Date:
+Reviewer: Cybersecurity Lead
+Review Date: 2026-12-25
+
 Findings:
+- Documentation exists for the system architecture and threat model.
+- Recorded evidence supports selected device authentication, MQTT ACL,
+  API authentication, telemetry validation, integrity, and log inspection checks.
+- TC-06, TC-07 and TC-11 remain NOT TESTED. TC-08 passed a limited source inspection and TC-10 passed an in-process middleware test; full integration remains pending.
+- TC-09 provides evidence of one security event being logged.
+- TC-12 covers only the files and patterns described in its evidence.
+- TC-13 is an additional end-to-end integration test.
+
 Required Improvements:
-Evidence Location:
+- Review authorization and RBAC coverage.
+- Review database access restrictions.
+- Review PQC private key protection.
+- Validate the rate limiter against the running, shared broker/API/DB stack.
+- Review ML/QML model integrity and versioning.
+- Expand audit logging and monitoring evidence.
+
+Evidence Location: docs/security/test-evidence/
+
+This checklist reflects the available documentation and historical evidence.
+It does not certify that all project components are secure or fully implemented.

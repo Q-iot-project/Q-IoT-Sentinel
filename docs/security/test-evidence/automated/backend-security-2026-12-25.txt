@@ -1,0 +1,49 @@
+Q-IoT Sentinel - Security regression test execution
+Date: 2026-12-25
+Base GitHub commit: 069af49708088a6f9c0d21a64ca1010504e3be24
+Environment: isolated Linux workspace; Python 3.12.16, FastAPI 0.141.1, Pydantic 2.13.4.
+Command: python -m unittest discover -s tests/security -p 'test_*.py' -v
+Scope: the three newly added unittest-compatible security files in an isolated
+copy of the relevant repository modules, including the proposed limiter and
+MQTT bridge. Uses synthetic credentials, mocked HTTP forwarding and an
+in-process FastAPI test app. No live broker, PostgreSQL, browser or production API.
+Result: 27 tests passed. The dependency emitted a TestClient deprecation
+warning; it did not fail the run. Host path in warning omitted.
+TC-01/03/04/05: direct function and schema regression tests.
+TC-09/12: specific MQTT rejection/logging scenarios with mocks.
+TC-10: bounded rate limiter, 429 and Retry-After, expiry, local workload budget,
+header non-trust, and source registration check.
+
+Runner output:
+test_cross_device_token (test_backend_security.TestBackendSecurity.test_cross_device_token) ... ok
+test_invalid_backend_token (test_backend_security.TestBackendSecurity.test_invalid_backend_token) ... ok
+test_invalid_key_configuration (test_backend_security.TestBackendSecurity.test_invalid_key_configuration) ... ok
+test_invalid_schema (test_backend_security.TestBackendSecurity.test_invalid_schema) ... ok
+test_invalid_signature (test_backend_security.TestBackendSecurity.test_invalid_signature) ... ok
+test_missing_device_token (test_backend_security.TestBackendSecurity.test_missing_device_token) ... ok
+test_missing_key (test_backend_security.TestBackendSecurity.test_missing_key) ... ok
+test_registered_devices (test_backend_security.TestBackendSecurity.test_registered_devices) ... ok
+test_tampered_sensor (test_backend_security.TestBackendSecurity.test_tampered_sensor) ... ok
+test_tampered_timestamp (test_backend_security.TestBackendSecurity.test_tampered_timestamp) ... ok
+test_tampered_value (test_backend_security.TestBackendSecurity.test_tampered_value) ... ok
+test_unconfigured_backend_token (test_backend_security.TestBackendSecurity.test_unconfigured_backend_token) ... ok
+test_unconfigured_device_token (test_backend_security.TestBackendSecurity.test_unconfigured_device_token) ... ok
+test_unknown_device (test_backend_security.TestBackendSecurity.test_unknown_device) ... ok
+test_valid_backend_token (test_backend_security.TestBackendSecurity.test_valid_backend_token) ... ok
+test_valid_hmac (test_backend_security.TestBackendSecurity.test_valid_hmac) ... ok
+test_valid_schema (test_backend_security.TestBackendSecurity.test_valid_schema) ... ok
+test_wrong_device_token (test_backend_security.TestBackendSecurity.test_wrong_device_token) ... ok
+test_correct_topic_passes_expected_token (test_mqtt_bridge.TestMQTTBridge.test_correct_topic_passes_expected_token) ... ok
+test_invalid_device_and_mismatched_topic (test_mqtt_bridge.TestMQTTBridge.test_invalid_device_and_mismatched_topic) ... ok
+test_invalid_json_logged_without_payload (test_mqtt_bridge.TestMQTTBridge.test_invalid_json_logged_without_payload) ... ok
+test_oversized_payload_rejected (test_mqtt_bridge.TestMQTTBridge.test_oversized_payload_rejected) ... ok
+test_bounded_clients (test_rate_limit.TestRateLimit.test_bounded_clients) ... ok
+test_default_simulation_budget (test_rate_limit.TestRateLimit.test_default_simulation_budget) ... ok
+test_http_429_and_untrusted_forwarding_header (test_rate_limit.TestRateLimit.test_http_429_and_untrusted_forwarding_header) ... ok
+test_limit_and_reset (test_rate_limit.TestRateLimit.test_limit_and_reset) ... ok
+test_production_app_wires_middleware (test_rate_limit.TestRateLimit.test_production_app_wires_middleware) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.040s
+
+OK

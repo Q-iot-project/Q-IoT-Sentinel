@@ -1,7 +1,7 @@
 # Q-IoT Sentinel — Security Requirements
 
-**Prepared by:** Project Lead & Cybersecurity
-**Version:** 1.0
+**Prepared by:** Cybersecurity Lead
+**Version:** 1.1
 **Environment:** Isolated IIoT Simulation
 
 ## 1. Identity and Access Management
@@ -41,3 +41,5 @@ controlled tests in the isolated project environment.
 Evidence must be stored under:
 
 docs/security/test-evidence/
+
+Verification is scenario-specific. A PASS for one scenario does not establish full requirement coverage. See the traceability and remaining integration checks in security-test-report.md.

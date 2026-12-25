@@ -1,0 +1,24 @@
+Q-IoT Sentinel - TC-08 Frontend source inspection
+Execution date: 2026-12-25
+Source: main commit 069af49708088a6f9c0d21a64ca1010504e3be24, fetched from GitHub.
+Method: scan the nine listed frontend text files for PEM private-key headers,
+secret-like VITE build variable names and explicit PQC secret-key field names.
+Manual source review: api.js uses per-section allowed-field lists and
+frontend/.env.example declares endpoint URLs only. PQC integration returns
+an encrypted envelope and is documented as experimental, not a deployed
+browser key-management mechanism.
+
+Results:
+.env.example: PEM private key header=0, secret-like VITE variable=0, PQC secret key field identifier=0
+index.html: PEM private key header=0, secret-like VITE variable=0, PQC secret key field identifier=0
+package.json: PEM private key header=0, secret-like VITE variable=0, PQC secret key field identifier=0
+src/App.jsx: PEM private key header=0, secret-like VITE variable=0, PQC secret key field identifier=0
+src/api.js: PEM private key header=0, secret-like VITE variable=0, PQC secret key field identifier=0
+src/benchmark_results.json: PEM private key header=0, secret-like VITE variable=0, PQC secret key field identifier=0
+src/data.js: PEM private key header=0, secret-like VITE variable=0, PQC secret key field identifier=0
+src/main.jsx: PEM private key header=0, secret-like VITE variable=0, PQC secret key field identifier=0
+vite.config.js: PEM private key header=0, secret-like VITE variable=0, PQC secret key field identifier=0
+Status: PASS (source inspection only).
+Limitations: identifier/pattern-based inspection is not a proof of absence of
+all secrets. No production bundle, network response, browser runtime, key
+storage or Git history was audited. Repeat on the final running integration.

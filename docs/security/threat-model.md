@@ -2,10 +2,11 @@
 
 **Project:** Q-IoT Sentinel
 **Prepared by:** Khairaldeen Abusir
-**Role:** Project Lead & Cybersecurity
-**Version:** 0.1
-**Status:** Initial Draft
+**Role:** Cybersecurity Lead
+**Version:** 1.1
+**Status:** Reviewed - Partial Security Verification
 **Environment:** Isolated IIoT Simulation
+**Review Date:** 2026-12-25
 
 ---
 
@@ -113,6 +114,41 @@ The PQC module operates as a separate cryptographic
 component and is evaluated independently from
 the ML/QML anomaly detection engines.
 
+### 3.2.1 Implementation and Verification Note
+
+The architecture and data flow described above represent
+the intended system design.
+
+The presence of a component in this architecture does not
+by itself confirm that the component is fully implemented,
+integrated, or security-verified.
+
+Security controls are assessed separately based on
+available implementation evidence and recorded test results.
+
+The original security test cases (TC-01 to TC-12) include:
+- 9 PASS test cases (scenario-specific).
+- 3 NOT TESTED test cases.
+
+An additional integration test (TC-13) was recorded as PASS.
+
+Including TC-13, the total recorded results are:
+- 10 PASS test cases (including TC-13).
+- 3 NOT TESTED test cases.
+
+The following areas remain without recorded test verification:
+- Role-Based Access Control (RBAC).
+- Database access restrictions.
+- ML/QML model modification protection.
+
+TC-08 passed a limited frontend source inspection; deployed key exposure and storage remain unverified. TC-10 passed an isolated middleware request-limit test; live end-to-end behavior remains unverified.
+
+Refer to:
+- security-test-report.md
+- security-review-checklist.md
+- risk-register.csv
+
+---
 ### 3.3 Security Considerations
 
 - Device identities must be validated.
@@ -222,7 +258,7 @@ at each trust boundary:
 - Private cryptographic keys are not exposed to the frontend.
 ---
 
-## 7. STRIDE Threat Analysis
+## 6. STRIDE Threat Analysis
 
 STRIDE is a threat modeling methodology used to
 identify and classify potential security threats.
@@ -230,7 +266,7 @@ identify and classify potential security threats.
 The six STRIDE categories are evaluated against
 the Q-IoT Sentinel architecture.
 
-### 7.1 Spoofing
+### 6.1 Spoofing
 
 Threat:
 An unauthorized virtual device may attempt to
@@ -246,7 +282,7 @@ Security Controls:
 - Unique Device Identifiers
 - MQTT Access Control Lists (ACLs)
 
-### 7.2 Tampering
+### 6.2 Tampering
 
 Threat:
 Telemetry messages or stored records may be
@@ -262,7 +298,7 @@ Security Controls:
 - Message Integrity Verification
 - Database Access Restrictions
 
-### 7.3 Repudiation
+### 6.3 Repudiation
 
 Threat:
 A device or user may deny performing an action
@@ -278,7 +314,7 @@ Security Controls:
 - Timestamped Security Events
 - Log Integrity Protection
 
-### 7.4 Information Disclosure
+### 6.4 Information Disclosure
 
 Threat:
 Sensitive telemetry, system information, or
@@ -296,7 +332,7 @@ Security Controls:
 - Restricted Database Access
 - Protection of Private Keys
 
-### 7.5 Denial of Service
+### 6.5 Denial of Service
 
 Threat:
 Excessive or invalid requests may consume system
@@ -313,7 +349,7 @@ Security Controls:
 - Resource Monitoring
 - Input Validation
 
-### 7.6 Elevation of Privilege
+### 6.6 Elevation of Privilege
 
 Threat:
 A user or service may gain permissions beyond
@@ -329,7 +365,7 @@ Security Controls:
 - Least Privilege Principle
 - Server-Side Authorization Checks
 
-### 7.7 STRIDE Summary
+### 6.7 STRIDE Summary
 
 | Category | Main Threat | Primary Security Control |
 |---|---|---|
@@ -340,7 +376,7 @@ Security Controls:
 | Denial of Service | Resource Exhaustion | Rate Limiting |
 | Elevation of Privilege | Unauthorized Privilege Gain | RBAC |
 
-### 7.8 Assessment Scope
+### 6.8 Assessment Scope
 
 STRIDE scenarios will be evaluated using synthetic
 data and controlled test cases within the isolated
@@ -350,9 +386,9 @@ No real industrial equipment, production systems,
 or unauthorized third-party targets are included.
 ---
 
-## 8. Risk Assessment
+## 7. Risk Assessment
 
-### 8.1 Risk Assessment Methodology
+### 7.1 Risk Assessment Methodology
 
 Risk assessment is used to estimate the severity
 of identified threats based on two factors:
@@ -364,7 +400,7 @@ The project uses a 1–5 scoring scale for both factors.
 
 Risk Score = Likelihood × Impact
 
-### 8.2 Likelihood Scale
+### 7.2 Likelihood Scale
 
 | Score | Level | Description |
 |---|---|---|
@@ -374,7 +410,7 @@ Risk Score = Likelihood × Impact
 | 4 | Likely | Expected to occur |
 | 5 | Almost Certain | Expected to occur frequently |
 
-### 8.3 Impact Scale
+### 7.3 Impact Scale
 
 | Score | Level | Description |
 |---|---|---|
@@ -384,7 +420,7 @@ Risk Score = Likelihood × Impact
 | 4 | Major | Significant impact |
 | 5 | Critical | Severe impact on the system |
 
-### 8.4 Risk Classification
+### 7.4 Risk Classification
 
 | Risk Score | Risk Level |
 |---|---|
@@ -393,7 +429,7 @@ Risk Score = Likelihood × Impact
 | 10–16 | High |
 | 17–25 | Critical |
 
-### 8.5 Initial Risk Register
+### 7.5 Initial Risk Register
 
 The following scores are preliminary estimates
 for project planning. They must be reviewed after
@@ -408,7 +444,27 @@ security testing and evidence collection.
 | R-05 | Resource Exhaustion | 4 | 4 | 16 | High |
 | R-06 | Privilege Escalation | 3 | 5 | 15 | High |
 
-### 8.6 Risk Treatment Strategy
+### 7.5.1 Risk Register Status and Evidence Review
+
+The initial risk scores remain unchanged following the review of available historical and limited current evidence.
+
+The current risk register is maintained separately in:
+
+docs/security/risk-register.csv
+
+All six identified risks remain classified as Pending.
+
+Available test results provide evidence for selected
+security controls, but do not establish complete
+risk mitigation or verified residual risk reduction.
+
+Related test evidence is documented in the current
+risk register.
+
+No risk has been marked as fully mitigated or verified.
+
+---
+### 7.6 Risk Treatment Strategy
 
 The project will use the following risk treatment
 approaches:
@@ -422,7 +478,7 @@ approaches:
 - Transfer: Not generally applicable to this
   isolated academic simulation.
 
-### 8.7 Risk Assessment Scope
+### 7.7 Risk Assessment Scope
 
 Risk assessments and validation activities will
 be performed only within the isolated Q-IoT Sentinel
@@ -432,9 +488,9 @@ All initial risk scores are estimates and will be
 updated based on documented test evidence.
 ---
 
-## 9. Security Requirements
+## 8. Security Requirements
 
-### 9.1 Purpose
+### 8.1 Purpose
 
 Security requirements define the controls needed
 to protect Q-IoT Sentinel against identified threats.
@@ -442,7 +498,7 @@ to protect Q-IoT Sentinel against identified threats.
 Each requirement must be testable and traceable
 to the project's threat model and risk register.
 
-### 9.2 Security Requirements List
+### 8.2 Security Requirements List
 
 | ID | Requirement | Priority |
 |---|---|---|
@@ -459,34 +515,34 @@ to the project's threat model and risk register.
 | SR-11 | ML/QML models and datasets must be protected against unauthorized modification. | High |
 | SR-12 | Logs must not contain passwords, private keys, or other sensitive secrets. | High |
 
-### 9.3 Authentication and Authorization
+### 8.3 Authentication and Authorization
 
 - Each simulated device must have a unique identity.
 - Device permissions must follow the least privilege principle.
 - User roles must be checked on the server side.
 - Administrative operations must not be available to ordinary users.
 
-### 9.4 Data Protection
+### 8.4 Data Protection
 
 - Telemetry must be validated before processing.
 - Database credentials must be stored securely.
 - Sensitive data must not be exposed through API responses.
 - Cryptographic private keys must be protected.
 
-### 9.5 Logging and Monitoring
+### 8.5 Logging and Monitoring
 
 - Authentication failures must be logged.
 - Unauthorized access attempts must be recorded.
 - Security events must include timestamps.
 - Sensitive secrets must be excluded from logs.
 
-### 9.6 Availability
+### 8.6 Availability
 
 - Input sizes and request rates must be controlled.
 - Invalid messages must be rejected safely.
 - Resource usage must be monitored during simulation.
 
-### 9.7 Verification
+### 8.7 Verification
 
 Each security requirement must be linked to
 at least one security test case.
@@ -495,9 +551,9 @@ Test results and supporting evidence must be
 documented in the security test evidence directory.
 ---
 
-## 10. Security Test Plan
+## 9. Security Test Plan
 
-### 10.1 Purpose
+### 9.1 Purpose
 
 The Security Test Plan defines the security
 validation activities required to verify that
@@ -506,9 +562,9 @@ Q-IoT Sentinel meets its security requirements.
 Testing will be performed only within the
 isolated project simulation environment.
 
-### 10.2 Test Environment
+### 9.2 Test Environment
 
-- Operating System: Kali Linux
+- Operating System: Windows (historical local runs); Linux (isolated automated review)
 - Application Backend: FastAPI
 - Messaging Protocol: MQTT
 - Database: PostgreSQL
@@ -516,7 +572,7 @@ isolated project simulation environment.
 - Data: Synthetic Telemetry
 - Testing Scope: Local and isolated project components
 
-### 10.3 Security Test Cases
+### 9.3 Security Test Cases
 
 | Test ID | Requirement | Test Scenario | Expected Result |
 |---|---|---|---|
@@ -533,7 +589,7 @@ isolated project simulation environment.
 | TC-11 | SR-11 | Attempt unauthorized modification of an ML/QML model. | Modification rejected. |
 | TC-12 | SR-12 | Inspect application logs for sensitive secrets. | No sensitive secrets are present. |
 
-### 10.4 Test Execution Procedure
+### 9.4 Test Execution Procedure
 
 For each test case:
 
@@ -545,14 +601,14 @@ For each test case:
 6. Assign a test status.
 7. Save supporting evidence.
 
-### 10.5 Test Status Definitions
+### 9.5 Test Status Definitions
 
 - PASS: Actual result matches expected result.
 - FAIL: Actual result does not match expected result.
 - BLOCKED: Test cannot be executed because a dependency is unavailable.
 - NOT TESTED: Test has not yet been executed.
 
-### 10.6 Evidence Collection
+### 9.6 Evidence Collection
 
 Test evidence may include:
 
@@ -566,7 +622,7 @@ Test evidence may include:
 Evidence must not contain passwords, private keys,
 real student data, or other sensitive information.
 
-### 10.7 Test Limitations
+### 9.7 Test Limitations
 
 All tests must use synthetic data and controlled
 project accounts.
@@ -576,16 +632,49 @@ real university services, or unauthorized targets
 is included in this plan.
 ---
 
-## 11. Security Review Checklist
+### 9.8 Recorded Test Execution Status
 
-### 11.1 Architecture Security
+The recorded test results are maintained in:
+
+docs/security/test-results.csv
+
+The current recorded status is:
+- PASS: 10 test cases.
+- FAIL: 0 test cases.
+- BLOCKED: 0 test cases.
+- NOT TESTED: 3 test cases.
+
+These results reflect historical executions, a limited frontend source inspection, and isolated automated regression tests. They do not indicate that all
+tests were re-executed against the final project version.
+
+TC-13 is documented separately as an additional
+end-to-end integration test.
+
+The evidence limitations and execution dates are
+documented in security-test-report.md.
+
+### 9.9 Evidence Classification
+
+Evidence records must clearly identify whether
+they are:
+- Raw execution logs.
+- Independently captured screenshots.
+- Summarized observations.
+
+Evidence summaries must not be presented as
+raw execution output.
+
+---
+## 10. Security Review Checklist
+
+### 10.1 Architecture Security
 
 - [ ] System components are documented.
 - [ ] Trust boundaries are identified.
 - [ ] Data flows are documented.
 - [ ] Component communication paths are identified.
 
-### 11.2 Authentication and Authorization
+### 10.2 Authentication and Authorization
 
 - [ ] Every virtual device has a unique identity.
 - [ ] Device authentication is enforced.
@@ -593,14 +682,14 @@ is included in this plan.
 - [ ] Server-side authorization is implemented.
 - [ ] Administrative functions are restricted.
 
-### 11.3 MQTT Security
+### 10.3 MQTT Security
 
 - [ ] MQTT authentication is enabled.
 - [ ] MQTT access control lists are configured.
 - [ ] Unauthorized publishing is rejected.
 - [ ] Incoming messages are validated.
 
-### 11.4 API Security
+### 10.4 API Security
 
 - [ ] Protected endpoints require authentication.
 - [ ] Authorization is enforced.
@@ -608,28 +697,28 @@ is included in this plan.
 - [ ] Error handling does not expose sensitive information.
 - [ ] Rate limiting is configured where required.
 
-### 11.5 Database Security
+### 10.5 Database Security
 
 - [ ] Database credentials are protected.
 - [ ] Database privileges follow least privilege.
 - [ ] Sensitive information is not exposed through APIs.
 - [ ] Database operations are appropriately restricted.
 
-### 11.6 ML/QML Security
+### 10.6 ML/QML Security
 
 - [ ] Input datasets are validated.
 - [ ] Model modification is restricted.
 - [ ] Model versions are documented.
 - [ ] ML/QML evaluation results are recorded.
 
-### 11.7 PQC Security
+### 10.7 PQC Security
 
 - [ ] PQC algorithms are documented.
 - [ ] Private keys are not exposed to the frontend.
 - [ ] Cryptographic secrets are securely stored.
 - [ ] Cryptographic operations are tested.
 
-### 11.8 Logging and Monitoring
+### 10.8 Logging and Monitoring
 
 - [ ] Failed authentication attempts are logged.
 - [ ] Unauthorized access attempts are logged.
@@ -637,7 +726,7 @@ is included in this plan.
 - [ ] Sensitive secrets are excluded from logs.
 - [ ] Audit logs are protected against unauthorized modification.
 
-### 11.9 Review Status
+### 10.9 Review Status
 
 Each checklist item must be assigned one of:
 
@@ -650,14 +739,43 @@ Review results must be supported by implementation
 evidence or documented technical verification.
 ---
 
-## 12. Security Documentation and Evidence Management
+### 10.10 Current Review Summary
 
-### 12.1 Purpose
+The current security review is based on available
+project documentation and historical test evidence.
+
+Selected controls have supporting evidence, including:
+- Device authentication.
+- MQTT access control.
+- Telemetry validation.
+- Telemetry integrity.
+- API authentication.
+- Limited security event logging.
+- Scoped log inspection.
+
+The following areas remain without recorded test verification:
+- Role-Based Access Control (RBAC).
+- Database access restrictions.
+- ML/QML model modification protection.
+
+TC-08 passed a limited frontend source inspection; deployed key exposure and storage remain unverified. TC-10 passed an isolated middleware request-limit test; live end-to-end behavior remains unverified.
+
+The detailed review status is maintained in:
+
+docs/security/security-review-checklist.md
+
+Checklist items must not be marked DONE without
+supporting implementation or verification evidence.
+
+---
+## 11. Security Documentation and Evidence Management
+
+### 11.1 Purpose
 
 This section defines how security testing activities,
 results, and supporting evidence are documented and preserved.
 
-### 12.2 Evidence Types
+### 11.2 Evidence Types
 
 The project may collect the following evidence:
 
@@ -669,13 +787,13 @@ The project may collect the following evidence:
 - Security configuration files
 - Test execution records
 
-### 12.3 Evidence Naming Convention
+### 11.3 Evidence Naming Convention
 
 Evidence files must follow this format:
 
 TC-ID_EvidenceType_Description_Date.ext
 
-### 12.4 Evidence Requirements
+### 11.4 Evidence Requirements
 
 Each evidence item must:
 
@@ -686,12 +804,12 @@ Each evidence item must:
 - Avoid exposing sensitive information.
 - Use synthetic data only.
 
-### 12.5 Evidence Integrity
+### 11.5 Evidence Integrity
 
 Collected evidence must be preserved.
 Any changes to evidence must be documented.
 
-### 12.6 Test Results Tracking
+### 11.6 Test Results Tracking
 
 Test execution results must be maintained in:
 
@@ -700,8 +818,32 @@ docs/security/test-results.csv
 Each test record must include its status and
 the corresponding evidence reference when available.
 
-### 12.7 Security and Privacy
+### 11.7 Security and Privacy
 
 Passwords, authentication tokens, private keys,
 and real personal information must not be included
 in security evidence.
+
+### 11.8 Evidence Classification and Preservation
+
+Evidence must be identified according to its type:
+
+- Raw Evidence: Original logs or directly captured outputs.
+- Screenshot Evidence: Independently captured screenshots.
+- Evidence Summary: A documented summary of previously
+  observed results.
+
+Evidence summaries must not be presented as raw logs
+or independent screenshots.
+
+Original evidence should be preserved.
+Any correction, annotation, or modification must be
+documented without misrepresenting the original result.
+
+### 11.9 Evidence Review Limitations
+
+The presence of an evidence file does not automatically
+confirm that a security requirement has been fully verified.
+
+Evidence must be reviewed for relevance, completeness,
+execution date, and consistency with the recorded test result.
