@@ -62,18 +62,20 @@ requiring a database, broker or actual secret credentials.
 
 | Requirement | Action | Coordination |
 |---|---|---|
-| SR-06 / TC-06 | Define student/admin identities, server-side permissions and an administrative action. Verify a student receives denial and an admin receives expected success. Shared backend token is not RBAC. | Khair + Qusai + Mahmoud |
-| SR-07 / TC-07 | On isolated PostgreSQL, test permitted service account and restricted account; verify unauthorized table access/writes denied, least privilege and non-public binding. | Qusai + Khair |
+| SR-06 / TC-06 follow-up | Student/Admin event authorization passed in isolated tests. Configure separate role tokens, verify full-stack integration and use a server-side gateway/session for frontend access. | Khair + Qusai + Mahmoud |
+| SR-07 / TC-07 follow-up | Disposable PostgreSQL CI passed all eight checks including SQLSTATE 42501 denials. Use DBA-reviewed policy and verify the actual deployed DB permissions/binding. | Qusai + Khair |
 | SR-08 / TC-08 follow-up | Inspect actual frontend build/network responses and server-only key storage. Static source scan is insufficient to certify key protection. | Mahmoud + Khair |
 | SR-10 / TC-10 follow-up | Run the integrated local stack and verify normal telemetry, 429 above configured budget and recovery. | Khair + Laith + Qusai |
-| SR-11 / TC-11 | Define trusted artifact digest/signature baseline and separate write/download privileges. Verify a modified test copy is rejected and authorized deployment works. Never modify the original model or load an untrusted pickle. | Zaid + Khair |
+| SR-11 / TC-11 follow-up | Classical ML model and preprocessor SHA-256 tamper checks passed. Coordinate reviewed baseline updates, dataset/QML protections and separate write privileges; repeat actual predictor load with project dependency versions. | Zaid + Khair |
 | TC-02 / TC-13 follow-up | Repeat broker publish/subscribe ACL denials and three-device telemetry with PostgreSQL persistence. | Laith + Qusai + Khair |
 
 ## Residual concerns
 
-- The baseline legacy /events routes are unauthenticated and in-memory.
-  Coordinate removal or server-side access control with the backend owner;
-  rate limiting is not authentication.
+- Legacy /events remains in-memory but now requires bearer role credentials. Both
+  Student and Admin can read; only Admin can create. This changes anonymous
+  access deliberately. Role tokens are for an isolated role demo, not per-user
+  identity or a production identity provider. Frontend integration requires an
+  authenticated gateway/session; never embed privileged tokens in VITE variables.
 - HMAC v0.2 signs the six-decimal canonical representation of the value. Changes
   below that precision may not change the signature; store/validate consistently
   with the agreed contract. Timestamp freshness is not complete replay
@@ -89,8 +91,51 @@ requiring a database, broker or actual secret credentials.
 - The static source scan and historical log scan do not cover hidden files,
   all responses, Git history or deployed key storage. Rotate credentials that
   may have been shared during development; never publish actual .env/password files.
-- ML model artifacts use pickle/joblib. Only load trusted artifacts; filesystem
-  permissions and a trusted verification scheme still require integration.
+- The classical ML artifacts are pinned to a reviewed SHA-256 baseline, checked
+  before either joblib load. This detects artifact modification when reviewed
+  source remains trusted; protect source/baseline and deployment write access.
+  Dataset/QML remain outside the current pinned pair.
+
+## Role credentials and API contract
+
+In root .env, generate separate random Student/Admin API tokens with
+`python -c "import secrets; print(secrets.token_urlsafe(32))"` (twice).
+Never copy actual values into the repository or frontend. Both roles use
+`Authorization: Bearer <role-token>`. GET /events allows Student/Admin,
+POST /events requires Admin. Device and backend service tokens do not grant
+these role permissions. The CORS read policy accepts Authorization but
+still does not expose browser administrative writes.
+
+## ML artifact updates
+
+The predictor now verifies the exact same bounded bytes it hands to joblib,
+and verifies both artifacts before either deserialization. Reviewed artifact
+SHA-256 and sizes live in backend/app/ai/artifact_integrity.py. When Zaid
+re-trains a model, compare the new artifact provenance and update the two
+pinned digests only through a reviewed change, with the new model and its
+matching preprocessor. No automatic baseline reset is allowed. Protect the
+repository and deployed source/artifact directories against unauthorized
+writes. Never treat a matching digest as proof an originally untrusted
+pickle is safe.
+
+## PostgreSQL least-privilege validation
+
+The proposed policy is backend/security/telemetry_privileges.sql. Do not
+apply it without the database owner's review. Use a dedicated service
+login that is not the database/table owner or a superuser, and assign the
+NOLOGIN qiot_telemetry_service group. The policy allows required SELECT,
+telemetry INSERT, device last_seen UPDATE, and sequence USAGE; it does not
+grant telemetry modification/deletion or schema creation. Actual PostgreSQL
+role membership, binding and configuration must be reviewed at deployment.
+
+For TC-07, the security-validation workflow provisions an isolated service
+database, runs the original Alembic migration, and tests eight positive and
+negative permissions. Alternatively, Qusai can run tests/integration/
+test_postgres_security.py with a fresh disposable loopback PostgreSQL
+database named qiot_security_test and the DB_* environment variables plus
+QIOT_ALLOW_DISPOSABLE_DB_TEST=1. The fixture creates temporary test roles
+and data: discard the instance afterward, never run against the team DB.
+The local review run was skipped (no DB), but the subsequent [GitHub Actions run](https://github.com/Q-iot-project/Q-IoT-Sentinel/actions/runs/51796614558) completed successfully: 94 pytest cases and 8 real PostgreSQL permission tests passed. See [TC-07 evidence](test-evidence/database/tc-07-postgres-ci-2026-12-25.txt). The tested code was commit 05696512e3001399f8d59b2a3b152d6aa65b97cc; this evidence update only changes documentation.
 
 ## References
 

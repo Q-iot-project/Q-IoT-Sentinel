@@ -4,6 +4,8 @@ from pathlib import Path
 import joblib
 import pandas as pd
 
+from .artifact_integrity import load_approved_pair
+
 
 # Paths to the trained model and preprocessor
 AI_DIR = Path(__file__).resolve().parent
@@ -25,8 +27,9 @@ class IoTAttackPredictor:
                 f"Preprocessor not found: {PREPROCESSOR_PATH}"
             )
 
-        self.model = joblib.load(MODEL_PATH)
-        self.preprocessor = joblib.load(PREPROCESSOR_PATH)
+        self.model, self.preprocessor = load_approved_pair(
+            MODEL_PATH, PREPROCESSOR_PATH, joblib.load
+        )
 
         self.feature_names = list(self.preprocessor.feature_names_in_)
 

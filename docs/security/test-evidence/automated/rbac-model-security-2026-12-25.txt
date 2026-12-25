@@ -1,0 +1,95 @@
+Q-IoT Sentinel - second security regression execution
+Execution date: 2026-12-25
+Base GitHub commit: 4421982b1d8e72fb0b9113179288fe75e91c5336
+Environment: isolated Linux workspace; Python 3.12.16, FastAPI 0.141.1,
+Pydantic 2.13.4. Command:
+python -m unittest discover -s tests/security -p 'test_*.py' -v
+
+Result: 47 passed (27 re-run from earlier security contribution and 20 new
+checks: 12 tests of role-based authorization on the actual events router,
+8 model artifact integrity tests). The production app's router registration
+and predictor's verified loader registration were checked in source.
+A TestClient dependency deprecation warning was emitted; host path omitted.
+
+TC-06: credential-bound Student/Admin roles; student denied POST /events
+(403) while admin succeeded (201); no token / invalid role denied (401);
+student/admin allowed read; spoofed role header did not grant privilege;
+missing or reused role configuration fails closed. The test app uses the
+actual events router, not the full DB-dependent application.
+
+TC-11: the supplied model and preprocessor match the Git blob identifiers
+from the reviewed GitHub directory, and their SHA-256 digests are pinned.
+Same-size modifications to temporary copies, truncation, appended bytes,
+swapped and unapproved artifacts were rejected before the mocked loader
+was called. The approved pair reached the mock loader. Both files are
+validated before either is deserialized. No original artifact was modified;
+no pickle was deserialized during these security tests. Dataset and QML
+artifact protection and deployed write permissions remain unverified.
+
+Reviewed Git blob identifiers (matches contributor ZIP):
+random_forest_model.pkl: 6ccafbbb1a0e7732c462925359499062298055b6
+preprocessor.pkl: 3bff62e0eabc2a059acffe996e9972221c5d853f
+
+Raw runner output:
+test_cross_device_token (test_backend_security.TestBackendSecurity.test_cross_device_token) ... ok
+test_invalid_backend_token (test_backend_security.TestBackendSecurity.test_invalid_backend_token) ... ok
+test_invalid_key_configuration (test_backend_security.TestBackendSecurity.test_invalid_key_configuration) ... ok
+test_invalid_schema (test_backend_security.TestBackendSecurity.test_invalid_schema) ... ok
+test_invalid_signature (test_backend_security.TestBackendSecurity.test_invalid_signature) ... ok
+test_missing_device_token (test_backend_security.TestBackendSecurity.test_missing_device_token) ... ok
+test_missing_key (test_backend_security.TestBackendSecurity.test_missing_key) ... ok
+test_registered_devices (test_backend_security.TestBackendSecurity.test_registered_devices) ... ok
+test_tampered_sensor (test_backend_security.TestBackendSecurity.test_tampered_sensor) ... ok
+test_tampered_timestamp (test_backend_security.TestBackendSecurity.test_tampered_timestamp) ... ok
+test_tampered_value (test_backend_security.TestBackendSecurity.test_tampered_value) ... ok
+test_unconfigured_backend_token (test_backend_security.TestBackendSecurity.test_unconfigured_backend_token) ... ok
+test_unconfigured_device_token (test_backend_security.TestBackendSecurity.test_unconfigured_device_token) ... ok
+test_unknown_device (test_backend_security.TestBackendSecurity.test_unknown_device) ... ok
+test_valid_backend_token (test_backend_security.TestBackendSecurity.test_valid_backend_token) ... ok
+test_valid_hmac (test_backend_security.TestBackendSecurity.test_valid_hmac) ... ok
+test_valid_schema (test_backend_security.TestBackendSecurity.test_valid_schema) ... ok
+test_wrong_device_token (test_backend_security.TestBackendSecurity.test_wrong_device_token) ... ok
+test_approved_pair_matches_baseline (test_model_integrity.TestModelIntegrity.test_approved_pair_matches_baseline) ... ok
+test_extra_bytes_rejected (test_model_integrity.TestModelIntegrity.test_extra_bytes_rejected) ... ok
+test_modified_model_rejected_before_loader (test_model_integrity.TestModelIntegrity.test_modified_model_rejected_before_loader) ... ok
+test_modified_preprocessor_rejected_before_either_loader (test_model_integrity.TestModelIntegrity.test_modified_preprocessor_rejected_before_either_loader) ... ok
+test_predictor_uses_verified_loader (test_model_integrity.TestModelIntegrity.test_predictor_uses_verified_loader) ... ok
+test_swapped_artifact_roles_rejected (test_model_integrity.TestModelIntegrity.test_swapped_artifact_roles_rejected) ... ok
+test_truncated_artifact_rejected (test_model_integrity.TestModelIntegrity.test_truncated_artifact_rejected) ... ok
+test_unknown_artifact_rejected (test_model_integrity.TestModelIntegrity.test_unknown_artifact_rejected) ... ok
+test_correct_topic_passes_expected_token (test_mqtt_bridge.TestMQTTBridge.test_correct_topic_passes_expected_token) ... ok
+test_invalid_device_and_mismatched_topic (test_mqtt_bridge.TestMQTTBridge.test_invalid_device_and_mismatched_topic) ... ok
+test_invalid_json_logged_without_payload (test_mqtt_bridge.TestMQTTBridge.test_invalid_json_logged_without_payload) ... ok
+test_oversized_payload_rejected (test_mqtt_bridge.TestMQTTBridge.test_oversized_payload_rejected) ... ok
+test_bounded_clients (test_rate_limit.TestRateLimit.test_bounded_clients) ... ok
+test_default_simulation_budget (test_rate_limit.TestRateLimit.test_default_simulation_budget) ... ok
+test_http_429_and_untrusted_forwarding_header (test_rate_limit.TestRateLimit.test_http_429_and_untrusted_forwarding_header) ... ok
+test_limit_and_reset (test_rate_limit.TestRateLimit.test_limit_and_reset) ... ok
+test_production_app_wires_middleware (test_rate_limit.TestRateLimit.test_production_app_wires_middleware) ... ok
+test_admin_can_create_event (test_rbac.TestRoleBasedAccess.test_admin_can_create_event) ... ok
+test_backend_token_not_an_admin_token (test_rbac.TestRoleBasedAccess.test_backend_token_not_an_admin_token) ... Role authentication rejected
+ok
+test_invalid_token_denied (test_rbac.TestRoleBasedAccess.test_invalid_token_denied) ... Role authentication rejected
+ok
+test_main_wires_actual_router (test_rbac.TestRoleBasedAccess.test_main_wires_actual_router) ... ok
+test_no_token_denied (test_rbac.TestRoleBasedAccess.test_no_token_denied) ... Role authentication rejected
+Role authentication rejected
+ok
+test_role_header_cannot_elevate_student (test_rbac.TestRoleBasedAccess.test_role_header_cannot_elevate_student) ... Administrative action denied
+ok
+test_role_logs_do_not_expose_credentials (test_rbac.TestRoleBasedAccess.test_role_logs_do_not_expose_credentials) ... ok
+test_role_token_reuse_fails_closed (test_rbac.TestRoleBasedAccess.test_role_token_reuse_fails_closed) ... Role credentials are missing, invalid, or not distinct
+ok
+test_service_token_reuse_fails_closed (test_rbac.TestRoleBasedAccess.test_service_token_reuse_fails_closed) ... Role credentials are missing, invalid, or not distinct
+ok
+test_student_and_admin_can_read (test_rbac.TestRoleBasedAccess.test_student_and_admin_can_read) ... ok
+test_student_cannot_create_event (test_rbac.TestRoleBasedAccess.test_student_cannot_create_event) ... Administrative action denied
+ok
+test_unconfigured_or_placeholder_fails_closed (test_rbac.TestRoleBasedAccess.test_unconfigured_or_placeholder_fails_closed) ... Role credentials are missing, invalid, or not distinct
+Role credentials are missing, invalid, or not distinct
+ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 0.263s
+
+OK

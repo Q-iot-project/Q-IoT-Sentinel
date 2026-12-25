@@ -1,0 +1,48 @@
+Q-IoT Sentinel - TC-07 PostgreSQL authorization evidence
+Execution date: 2026-12-25 (GitHub timestamps UTC)
+Workflow: Security validation
+Run: https://github.com/Q-iot-project/Q-IoT-Sentinel/actions/runs/51796614558
+Job: https://github.com/Q-iot-project/Q-IoT-Sentinel/actions/runs/51796614558/job/160129991055
+Tested commit: 05696512e3001399f8d59b2a3b152d6aa65b97cc
+Observed workflow/job conclusion: success
+
+Environment: GitHub Actions ephemeral Ubuntu runner, Python 3.14.11,
+PostgreSQL 16 service container, dedicated qiot_security_test database,
+original Alembic migration a661657ab1c0. The policy was applied only in
+the disposable fixture. Synthetic service and restricted accounts
+connected to the real local PostgreSQL instance.
+
+Expected: service can read/insert telemetry and update device last_seen;
+restricted role cannot read devices/telemetry or insert telemetry;
+service cannot delete/change telemetry, alter device identity, or create
+schema objects. Each denied operation asserts InsufficientPrivilege
+(SQLSTATE 42501).
+
+Actual: all eight PostgreSQL checks passed. Separate project pytest
+command recorded 94 passed, 1 Starlette TestClient deprecation warning,
+23 subtests passed. No failures reported.
+
+Result: PASS (TC-07, isolated migrated PostgreSQL and proposed privilege policy).
+This is not verification that the policy has been applied on the team's
+shared PostgreSQL instance. DBA must configure and verify deployment role
+membership, connection policy and non-public binding; production/shared
+database access is not part of this test.
+
+Evidence type: selected direct GitHub Actions log lines (timestamps retained;
+other logs omitted to avoid unnecessary details and credential exposure).
+Full original run available at the link above.
+
+2026-12-25T14:04:20.6372208Z INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+2026-12-25T14:04:20.6372859Z INFO  [alembic.runtime.migration] Will assume transactional DDL.
+2026-12-25T14:04:20.6449975Z INFO  [alembic.runtime.migration] Running upgrade  -> a661657ab1c0, Create devices and telemetry tables
+2026-12-25T14:04:23.8488143Z 94 passed, 1 warning, 23 subtests passed in 1.96s
+2026-12-25T14:04:24.2776970Z test_restricted_account_cannot_insert_telemetry (test_postgres_security.TestPostgresSecurity.test_restricted_account_cannot_insert_telemetry) ... ok
+2026-12-25T14:04:24.2833403Z test_restricted_account_cannot_read_devices (test_postgres_security.TestPostgresSecurity.test_restricted_account_cannot_read_devices) ... ok
+2026-12-25T14:04:24.2888459Z test_restricted_account_cannot_read_telemetry (test_postgres_security.TestPostgresSecurity.test_restricted_account_cannot_read_telemetry) ... ok
+2026-12-25T14:04:24.2962740Z test_service_can_read_insert_and_update_last_seen (test_postgres_security.TestPostgresSecurity.test_service_can_read_insert_and_update_last_seen) ... ok
+2026-12-25T14:04:24.3018430Z test_service_cannot_change_device_identity (test_postgres_security.TestPostgresSecurity.test_service_cannot_change_device_identity) ... ok
+2026-12-25T14:04:24.3068266Z test_service_cannot_create_schema_objects (test_postgres_security.TestPostgresSecurity.test_service_cannot_create_schema_objects) ... ok
+2026-12-25T14:04:24.3126343Z test_service_cannot_delete_telemetry (test_postgres_security.TestPostgresSecurity.test_service_cannot_delete_telemetry) ... ok
+2026-12-25T14:04:24.3179543Z test_service_cannot_modify_telemetry (test_postgres_security.TestPostgresSecurity.test_service_cannot_modify_telemetry) ... ok
+2026-12-25T14:04:24.3181320Z Ran 8 tests in 0.133s
+2026-12-25T14:04:24.3181915Z OK
