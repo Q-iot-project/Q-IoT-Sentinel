@@ -24,3 +24,15 @@ test_labeled_frames_are_qos1_mqtt_publish_and_intervals (network_simulation.test
 Ran 14 tests in 0.017s
 
 OK (skipped=1)
+
+GitHub Actions follow-up (2026-12-26)
+Source commit: 5ae3c6b1830f453ba64395e134a76b3a658b76d9
+Run: https://github.com/Q-iot-project/Q-IoT-Sentinel/actions/runs/51959704624
+Job: offline-network (success), ID 160649936991
+CPython 3.12.16; TShark (Wireshark) 4.2.2 (4.2.2-1.1build3)
+Real TShark PUBLISH extraction test: passed
+Ran 14 tests in 1.284s — OK (no skips)
+Normal: 15 raw labeled observations extracted
+Abnormal message rate: 15 raw labeled observations extracted
+Both fixture hashes matched local generation above.
+Scope: actual offline packet dissection, not proof of full Edge-IIoTset encoding parity or model prediction accuracy.

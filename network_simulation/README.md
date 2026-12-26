@@ -35,7 +35,7 @@ python -m network_simulation.generate_trace --output network_simulation/samples
 python -m unittest network_simulation.test_network_simulation -v
 ```
 
-For raw packet feature observations, install the Wireshark command-line TShark tool from the official distribution. Record `tshark --version`; the target version and Edge-IIoTset capture settings are not yet certified. No packet capture privileges are needed. The optional real extraction test runs only if `tshark` is on PATH. The isolated CI workflow installs the runner's current exact package candidate, logs its version, and runs real extraction when GitHub Actions is enabled; the local environment did not have TShark. No new Python packages are required.
+For raw packet feature observations, install the Wireshark command-line TShark tool from the official distribution. Record `tshark --version`; the target version and Edge-IIoTset capture settings are not yet certified. No packet capture privileges are needed. The optional real extraction test runs only if `tshark` is on PATH. The isolated CI workflow pins CPython 3.12.16 and Ubuntu TShark package `4.2.2-1.1build3` (TShark 4.2.2), which passed the first real-extraction run. It uploads sanitized observations for review. The original local environment did not have TShark. No new Python packages are required.
 
 ```powershell
 python -m network_simulation.extract_features --capture network_simulation/samples/normal.pcap --manifest network_simulation/samples/normal.json --output results/normal-network-observations.json
@@ -67,7 +67,7 @@ On Windows PowerShell, set `$env:PYTHONPATH = "backend;."` first and use the bac
 ## Status and limitations
 
 - Implemented: deterministic offline packet fixtures and manifest, packet checksums, strict input contract, offline extraction adapter, source-dataset sample selection, mock predictor boundary tests.
-- Local validation: 13 tests passed; one real-TShark test skipped (executable unavailable). Both fixture files were regenerated and byte-compared. See the evidence file; no live MQTT, HTTP, real packet extraction or trained-model inference was executed locally for this component.
+- Local validation: 13 tests passed; one real-TShark test skipped (executable unavailable). Both fixture files were regenerated and byte-compared. [GitHub Actions run 51959704624](https://github.com/Q-iot-project/Q-IoT-Sentinel/actions/runs/51959704624) subsequently passed all 14 tests, including real TShark 4.2.2 extraction of 15 PUBLISH observations per capture (30 total). No live MQTT, HTTP or trained-model inference was executed for this network component.
 - Required for final live network model acceptance: confirm the version and settings used to produce Edge-IIoTset, how absent protocol fields and categorical fields were encoded, multi-occurrence handling, and check observed feature values against matched raw/processed reference data. Validate a genuine labeled attack sample from Zaid's local raw dataset; the all-zero smoke sample does not satisfy this. Run the real extractor with TShark and review the observations; do not change the live telemetry contract.
 - This is an offline simulation-first MVP, not a production traffic capture or intrusion detection system.
 
