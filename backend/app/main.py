@@ -1,3 +1,4 @@
+from .api.predictions import router as predictions_router
 from .api.dashboard import router as dashboard_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -27,3 +28,4 @@ def health():
 app.include_router(events_router)
 app.include_router(telemetry_router)
 app.include_router(dashboard_router)
+app.include_router(predictions_router)

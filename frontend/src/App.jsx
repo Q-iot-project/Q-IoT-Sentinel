@@ -249,6 +249,8 @@ const alertColumns = [
 
 const predictionColumns = [
   { key: 'prediction_id', label: 'Prediction ID' },
+  { key: 'source', label: 'Source' },
+  { key: 'telemetry_id', label: 'Reading ID' },
   { key: 'device_id', label: 'Device' },
   { key: 'input_event_id', label: 'Input Event' },
   { key: 'model_type', label: 'Model' },
@@ -1106,7 +1108,7 @@ function App() {
             <Filter
               label="Prediction"
               value={prediction}
-              options={['All', 'Normal', 'Suspicious']}
+              options={['All', 'Normal', 'Attack', 'Suspicious']}
               onChange={setPrediction}
             />
             <button
