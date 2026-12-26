@@ -102,8 +102,11 @@ def main():
         names = {"backend": env["MQTT_PASSWORD"], **{d: env[d.upper() + "_MQTT_PASSWORD"] for d in SPECS}}
         for i, (account, password) in enumerate(names.items()):
             flags = ["-c", "-b"] if i == 0 else ["-b"]
-            subprocess.run(["mosquitto_passwd", *flags, str(passwd), account, password],
-                           check=True, capture_output=True)
+            try:
+                subprocess.run(["mosquitto_passwd", *flags, str(passwd), account, password],
+                               check=True, capture_output=True)
+            except subprocess.CalledProcessError:
+                raise RuntimeError("Could not configure disposable MQTT account") from None
         config = folder / "mosquitto.conf"
         config.write_text("listener 1883 127.0.0.1\nallow_anonymous false\n"
                           f"password_file {passwd}\nacl_file {ROOT / 'mqtt/config/acl'}\n"

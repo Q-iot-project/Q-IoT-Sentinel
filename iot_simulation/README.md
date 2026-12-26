@@ -95,6 +95,8 @@ The simulator includes tests for:
 - Simulator launcher behavior using mocks.
 - Environment variable loading.
 
+The dataset regression tests can also be run with `python iot_simulation/dataset/test_dataset_validation.py -v`. The dedicated `.github/workflows/iot-simulation-validation.yml` workflow runs the ten simulator scripts and the dataset tests, then the guarded `ci_e2e_disposable.py` integration smoke test on an isolated GitHub runner. Do not run the CI-only harness against an existing database or broker.
+
 ## Current Status
 
 The simulator was implemented on `feature/iot-simulation` and is included in [PR #10](https://github.com/Q-iot-project/Q-IoT-Sentinel/pull/10).
@@ -102,7 +104,8 @@ The simulator was implemented on `feature/iot-simulation` and is included in [PR
 - The historical [end-to-end integration evidence](https://github.com/Q-iot-project/Q-IoT-Sentinel/blob/main/docs/security/test-evidence/api/tc-13-e2e-iot-integration.txt) reports 51 accepted records (17 per device) via MQTT and FastAPI. ACL checks were reported separately by the security owner. This is not a fresh full-stack test.
 - Current backend [dashboard implementation](https://github.com/Q-iot-project/Q-IoT-Sentinel/blob/2890e91b7912a41a3e3b329332ed60ca47af9f53/backend/app/api/dashboard.py) infers online status from database `last_seen` with a 60-second timeout; the simulator does not publish a separate online/offline flag or Last Will. The v0.2 fields and HMAC format remain unchanged.
 - On December 26, 2026, nine existing simulator test scripts passed again without changing simulator source; `test_secure_mqtt_publisher.py` was not re-run because the local Paho dependency was unavailable. Dataset generation and validation also passed. See `dataset/review_validation_2026-12-26.txt`.
-- Full current MQTT-to-PostgreSQL-to-dashboard acceptance still requires a coordinated, authenticated local run by the team. No real secrets are needed or shared in this PR. `message_id`/receiver-side replay protection and live PQC remain pending approved integration decisions.
+- [Disposable GitHub Actions integration run 51960391068](https://github.com/Q-iot-project/Q-IoT-Sentinel/actions/runs/51960391068) succeeded on December 26, 2026. All ten original simulator test scripts and two dataset regression tests passed. The actual existing broker ACL, authenticated MQTT bridge, FastAPI, PostgreSQL migration and seeding, three-device launcher, and dashboard read endpoints were exercised together. Nine readings were verified, persisted, and retrieved (three per device); API and database counts matched, device mapping and online status checks passed, and the launcher stopped cleanly. See `dataset/ci_e2e_results_2026-12-26.txt`.
+- The CI smoke test is intentionally disposable and uses only generated credentials, a loopback broker, and a fresh PostgreSQL service. Its result does not certify the team's separate deployed stack, browser frontend, live PQC, or replay prevention. `message_id`/receiver-side replay protection remain pending approved integration decisions.
 
 ## Security Limitations
 
