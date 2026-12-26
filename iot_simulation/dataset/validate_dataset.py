@@ -155,10 +155,14 @@ for run_id in sorted(simulation_run_ids):
                 for row in period
             )
 
+            assert 0 < attacks < len(period), (
+                f"Temporal period lacks one class: {run_id}/{device}/{i + 1}"
+            )
             ratio = attacks / len(period) * 100
 
             print(f"Period {i + 1}: {ratio:.1f}% attacks")
-            print("\nPer-run anomaly coverage:")
+
+print("\nPer-run anomaly coverage:")
 
 missing_coverage = []
 
@@ -189,6 +193,10 @@ print("\nMissing coverage:", len(missing_coverage))
 
 for item in missing_coverage:
     print(item)
+
+assert not missing_coverage, (
+    f"Missing anomaly coverage for {len(missing_coverage)} run/device combinations"
+)
 
 short_sequences = 0
 

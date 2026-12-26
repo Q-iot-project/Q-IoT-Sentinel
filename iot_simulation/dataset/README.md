@@ -162,7 +162,7 @@ Anomaly parameters, operating ranges, class balance, and scenario scheduling are
 
 Distinct random seeds and reset sensor states do not establish complete statistical independence or represent different industrial environments.
 
-Reproducibility has been verified in the current environment. Cross-version reproducibility has not been tested.
+Reproducibility was verified on Windows with Python 3.13.9, independently by the ML team with Python 3.13.5, and in the local review environment with Python 3.12.16. Other platforms and versions are not implied.
 
 The five-run configuration was approved by the ML team
 on December 24, 2026.
@@ -170,8 +170,7 @@ on December 24, 2026.
 Ten or more simulation runs may provide greater flexibility
 for future evaluation.
 
-Independent ML dataset validation and model training
-remain pending.
+Independent ML dataset validation and model training are reported complete in the ML owner’s December 25–26 evaluation report, linked below. Live integration remains separate.
 ## ML Integration Agreement
 
 Agreement date: December 24, 2026.
@@ -201,11 +200,17 @@ Pipeline commit: 059f4c8.
 - Identical feature-vector groups: 0.
 - Process exit code: 0.
 
-No model training was performed.
+No model training was performed in this historical simulator-side test.
 
-Independent ML validation, model training, and final
-performance evaluation remain the responsibility
-of the ML team.
+### Independent ML handoff (December 26, 2026)
+
+[Zaid’s evaluation report at commit `494e34c`](https://github.com/Q-iot-project/Q-IoT-Sentinel/blob/494e34c1cba922f6531b17336113d1b0e91a8a13/docs/ai/sensor_ml_evaluation_report.md) records independent validation of the exact dataset blob, including 90/90 coverage, 317 sequences (observed lengths 11–80), and five independent-seed runs. The report includes holdout results and leave-one-run-out evaluation; these are the ML owner’s measured results, not additional experiments run by the simulator team.
+
+The original CRLF file checksum is above. Git may normalize line endings to LF; Zaid verified the Git-extracted LF checksum `bffaeb20c5f857462fff742c49af717b5f190bfbc1ad560a3b1efcdc383567a6`. Regenerate using the script to obtain the canonical CRLF CSV. No dataset records changed in the validator follow-up.
+
+For an anomaly event, the start and end timestamps are respectively the minimum and maximum timestamps grouped by `(simulation_run_id, device_id, sequence_id)` for attack rows. The duration in readings is the number of rows; elapsed seconds is end minus start. This avoids changing the agreed 10-column CSV schema.
+
+The validator now fails on missing run/device anomaly coverage or a temporal bin lacking either class. See `review_validation_2026-12-26.txt` for the rerun and negative test.
 ## Compatibility
 
 The existing v0.2 MQTT telemetry implementation remains unchanged.
