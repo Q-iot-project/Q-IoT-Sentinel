@@ -1,0 +1,10 @@
+FROM node:24-alpine
+WORKDIR /ui
+COPY package.json package-lock.json ./
+RUN npm ci --ignore-scripts
+RUN chown -R node:node /ui/node_modules
+COPY src/ src/
+COPY public/ public/
+COPY vite.config.js index.html ./
+USER node
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
