@@ -70,7 +70,7 @@ def main(sim):
               options=shared)
     wait(api, "python", "-c", "import socket; socket.create_connection(('127.0.0.1',8000),2)")
     # Build an ephemeral broker password file, never touching the user's config.
-    broker = run("mqtt", "eclipse-mosquitto:2.1.4", "-ec",
+    broker = run("mqtt", "eclipse-mosquitto:2.0.22", "-ec",
                  "until test -e /tmp/ready; do sleep 1; done; exec mosquitto -c /tmp/lab.conf",
                  options=(*shared, "--user", "mosquitto", "--entrypoint", "/bin/sh"))
     docker("exec", "-i", broker, "sh", "-ec",
