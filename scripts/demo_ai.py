@@ -26,18 +26,18 @@ def docker(*args, env=None, stdin=None, quiet=False):
 def run(role, image, *args, env=None, options=()):
     name = PREFIX + "-" + role
     flags = [flag for key in env or {} for flag in ("-e", key)]
-    docker("run", "--rm", "-d", "--name", name, *options, *flags, image, *args, env=env)
+    docker("run", "-d", "--name", name, *options, *flags, image, *args, env=env)
     containers.append(name)
     return name
 
 
 def wait(name, *cmd):
-    for _ in range(90):
+    for _ in range(35):
         try:
             docker("exec", name, *cmd, quiet=True)
             return
         except subprocess.CalledProcessError:
-            if docker("inspect", "-f", "{{.State.Running}}", name, quiet=True).strip() != "true":
+            if any(docker("inspect", "-f", "{{.State.Running}}", c, quiet=True).strip() != "true" for c in containers):
                 raise
             time.sleep(1)
     raise RuntimeError(f"Startup timed out for {name}")
@@ -70,15 +70,15 @@ def main(sim):
               options=shared)
     wait(api, "python", "-c", "import socket; socket.create_connection(('127.0.0.1',8000),2)")
     # Build an ephemeral broker password file, never touching the user's config.
-    broker = run("mqtt", "eclipse-mosquitto:2", "-ec",
+    broker = run("mqtt", "eclipse-mosquitto:2.0.22", "-ec",
                  "until test -e /tmp/ready; do sleep 1; done; exec mosquitto -c /tmp/lab.conf",
                  options=(*shared, "--user", "mosquitto", "--entrypoint", "/bin/sh"))
     docker("exec", "-i", broker, "sh", "-ec",
            "umask 077; cat > /tmp/passwd; mosquitto_passwd -U /tmp/passwd",
            stdin="".join(f"{k}:{v}\\n" for k, v in passwords.items()))
-    docker("exec", "-i", broker, "sh", "-ec", "cat > /tmp/acl",
+    docker("exec", "-i", broker, "sh", "-ec", "umask 077; cat > /tmp/acl",
            stdin=(ROOT / "mqtt/config/acl").read_text())
-    docker("exec", "-i", broker, "sh", "-ec", "cat > /tmp/lab.conf; touch /tmp/ready",
+    docker("exec", "-i", broker, "sh", "-ec", "umask 077; cat > /tmp/lab.conf; touch /tmp/ready",
            stdin="listener 1883 127.0.0.1\\nallow_anonymous false\\npassword_file /tmp/passwd\\nacl_file /tmp/acl\\n")
     wait(api, "python", "-c", "import socket; socket.create_connection(('127.0.0.1',1883),2)")
     run("bridge", "qiot-api:lab", "python", "-m", "app.services.mqtt_consumer",
@@ -122,7 +122,8 @@ with httpx.Client(base_url='http://127.0.0.1:5173', trust_env=False) as client:
     while True:
         time.sleep(5)
         for name in containers:
-            docker("inspect", name, quiet=True)
+            if docker("inspect", "-f", "{{.State.Running}}", name, quiet=True).strip() != "true":
+                raise RuntimeError(f"{name} stopped")
 
 
 if __name__ == "__main__":
