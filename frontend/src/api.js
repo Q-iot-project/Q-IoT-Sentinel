@@ -131,8 +131,11 @@ export function normalizeSection(section, payload) {
   })
 }
 
-export async function fetchSection(section, signal) {
-  const url = endpoints[section]
+export async function fetchSection(section, signal, stream = 'All') {
+  let url = endpoints[section]
+  if (section === 'detections' && url === '/api/detections' && stream !== 'All') {
+    url += '?source=' + encodeURIComponent(stream)
+  }
 
   if (!url) {
     throw new Error('Endpoint not configured')

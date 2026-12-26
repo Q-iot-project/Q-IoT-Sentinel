@@ -424,6 +424,7 @@ function App() {
   const [severity, setSeverity] = useState('All')
   const [alertStatus, setAlertStatus] = useState('All')
   const [model, setModel] = useState('All')
+  const [stream, setStream] = useState('All')
   const [prediction, setPrediction] = useState('All')
   const [search, setSearch] = useState('')
   const [previewV03, setPreviewV03] = useState(false)
@@ -455,7 +456,8 @@ function App() {
           try {
             const records = await fetchSection(
               key,
-              controller.signal
+              controller.signal,
+              stream
             )
 
             if (controller.signal.aborted) return
@@ -493,7 +495,7 @@ function App() {
     load()
 
     return () => controller.abort()
-  }, [source, refresh])
+  }, [source, refresh, stream])
 
   useEffect(() => {
     if (!autoRefresh || source !== 'api') return
@@ -1105,6 +1107,14 @@ function App() {
               options={['All', 'Classical ML', 'Quantum ML']}
               onChange={setModel}
             />
+            {!isDemo && endpoints.detections === '/api/detections' && (
+              <Filter
+                label="Source"
+                value={stream}
+                options={['All', 'sensor', 'network']}
+                onChange={setStream}
+              />
+            )}
             <Filter
               label="Prediction"
               value={prediction}
@@ -1115,6 +1125,7 @@ function App() {
               className="button subtle"
               onClick={() => {
                 setModel('All')
+                setStream('All')
                 setPrediction('All')
               }}
             >

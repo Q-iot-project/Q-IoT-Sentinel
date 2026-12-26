@@ -1,4 +1,5 @@
 import logging
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
@@ -41,9 +42,16 @@ def network(data: NetworkInput, db: Session = Depends(get_db)):
 
 
 @router.get("/detections", dependencies=[Depends(verify_backend_token)])
-def detections(limit: int = Query(50, ge=1, le=500), db: Session = Depends(get_db)):
+def detections(
+    limit: int = Query(50, ge=1, le=500),
+    source: Literal["sensor", "network"] | None = None,
+    db: Session = Depends(get_db),
+):
     try:
-        rows = db.scalars(select(Prediction).order_by(
+        query = select(Prediction)
+        if source:
+            query = query.where(Prediction.source == source)
+        rows = db.scalars(query.order_by(
             Prediction.created_at.desc(), Prediction.prediction_id.desc()
         ).limit(limit))
         items = [predictions.serialize(row) for row in rows]

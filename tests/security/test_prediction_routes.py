@@ -99,6 +99,9 @@ def test_network(client, monkeypatch):
     response = client.post(url, json=data, headers=ADMIN)
     assert response.json()["prediction"] == "Normal"
     assert client.get("/api/detections", headers=READ).json()["detections"] == [response.json()]
+    assert client.get("/api/detections?source=sensor", headers=READ).json()["count"] == 0
+    assert client.get("/api/detections?source=network", headers=READ).json()["count"] == 1
+    assert client.get("/api/detections?source=other", headers=READ).status_code == 422
     data["features"]["unknown"] = data["features"].pop("tcp.len")
     assert client.post(url, json=data, headers=ADMIN).status_code == 422
     model.predict.assert_called_once()
