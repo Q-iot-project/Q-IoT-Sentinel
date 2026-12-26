@@ -43,6 +43,8 @@ jobs:
               print("OBSERVATION_COUNTS", name, json.dumps(counts))
               print("REPRESENTATIVE_OBSERVATION", name, json.dumps(data["observations"][0], separators=(",", ":")))
           PYTHON
+      - name: Collect raw field values and multi-protocol review samples
+        run: python -m network_simulation.collect_review_samples --directory "$RUNNER_TEMP/qiot-network-review" --output "$RUNNER_TEMP/qiot-network/review-observations.json"
       - name: Upload sanitized offline observations
         uses: actions/upload-artifact@v4
         with:
