@@ -17,10 +17,10 @@ containers = []
 
 def docker(*args, env=None, stdin=None, quiet=False):
     result = subprocess.run(
-        ["docker", *args], cwd=ROOT, input=stdin, text=True,
+        ["docker", *args], cwd=ROOT, input=stdin.encode('utf-8') if stdin is not None else None,
         env={**os.environ, **(env or {})}, check=True,
         stdout=subprocess.PIPE if quiet else None)
-    return result.stdout
+    return result.stdout.decode('utf-8') if quiet else None
 
 
 def run(role, image, *args, env=None, options=()):
@@ -70,16 +70,16 @@ def main(sim):
               options=shared)
     wait(api, "python", "-c", "import socket; socket.create_connection(('127.0.0.1',8000),2)")
     # Build an ephemeral broker password file, never touching the user's config.
-    broker = run("mqtt", "eclipse-mosquitto:2.0.22", "-ec",
+    broker = run("mqtt", "eclipse-mosquitto:2.1.4", "-ec",
                  "until test -e /tmp/ready; do sleep 1; done; exec mosquitto -c /tmp/lab.conf",
                  options=(*shared, "--user", "mosquitto", "--entrypoint", "/bin/sh"))
     docker("exec", "-i", broker, "sh", "-ec",
            "umask 077; cat > /tmp/passwd; mosquitto_passwd -U /tmp/passwd",
-           stdin="".join(f"{k}:{v}\\n" for k, v in passwords.items()))
+           stdin="".join(f"{k}:{v}\n" for k, v in passwords.items()))
     docker("exec", "-i", broker, "sh", "-ec", "umask 077; cat > /tmp/acl",
            stdin=(ROOT / "mqtt/config/acl").read_text())
     docker("exec", "-i", broker, "sh", "-ec", "umask 077; cat > /tmp/lab.conf; touch /tmp/ready",
-           stdin="listener 1883 127.0.0.1\\nallow_anonymous false\\npassword_file /tmp/passwd\\nacl_file /tmp/acl\\n")
+           stdin="listener 1883 127.0.0.1\nallow_anonymous false\npassword_file /tmp/passwd\nacl_file /tmp/acl\n")
     wait(api, "python", "-c", "import socket; socket.create_connection(('127.0.0.1',1883),2)")
     run("bridge", "qiot-api:lab", "python", "-m", "app.services.mqtt_consumer",
         env={**tokens, "MQTT_USERNAME": "backend", "MQTT_PASSWORD": passwords["backend"]},
