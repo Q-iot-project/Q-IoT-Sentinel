@@ -64,6 +64,14 @@ print(predict_samples(source["samples"], predictor))
 
 On Windows PowerShell, set `$env:PYTHONPATH = "backend;."` first and use the backend's verified dependency environment. The predictor receives only the ordered 42 finite numbers. Any backend endpoint or live MQTT-to-model route requires coordination with Qusai and Zaid; none is introduced here.
 
+## Actual observation handoff
+
+The [second CI run](https://github.com/Q-iot-project/Q-IoT-Sentinel/actions/runs/51960369077) passed all 14 tests with the pinned TShark package and uploaded both [complete observation files](https://github.com/Q-iot-project/Q-IoT-Sentinel/actions/runs/51960369077/artifacts/17916429460) (artifact retention 30 days). Two actual examples plus per-field statuses are permanently recorded in `samples/tshark_observations.json`.
+
+Each 15-row capture has 165 numeric observations (11 per PUBLISH row), 450 missing values (30 per row), and 15 nonnumeric representations (one per row). These 42-key observations are intentionally not model-ready vectors. The first example from each scenario has identical numerical features; the difference lies in the event schedule. The 42-feature network model does not directly include MQTT publish frequency, so a separate temporal detection method or approved feature contract would be required to test this scenario as a network-rate attack. We have not modified the model or substituted zeros.
+
+The CI workflow also defines an isolated model-reference smoke job using the existing backend predictor with the documented source-dataset inputs, not the incomplete packet observations. Results should be reported only after that job runs.
+
 ## Status and limitations
 
 - Implemented: deterministic offline packet fixtures and manifest, packet checksums, strict input contract, offline extraction adapter, source-dataset sample selection, mock predictor boundary tests.

@@ -49,3 +49,31 @@ jobs:
           name: offline-network-observations
           path: ${{ runner.temp }}/qiot-network/*-observations.json
           retention-days: 30
+  model-reference-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+      - name: Install existing backend dependencies
+        run: python -m pip install -r backend/requirements.txt
+      - name: Smoke-test the original documented reference inputs
+        env:
+          PYTHONPATH: ${{ github.workspace }}/backend:${{ github.workspace }}
+        run: |
+          python - <<'PYTHON'
+          import json
+          from app.ai.predictor import predictor
+          from network_simulation.dataset_samples import predict_samples
+          with open('network_simulation/samples/reference_inputs.json', encoding='utf-8') as stream:
+              fixtures = json.load(stream)['samples']
+          results = predict_samples(fixtures, predictor)
+          for result in results:
+              print('REFERENCE_SMOKE', json.dumps(result))
+          assert [x['prediction']['prediction'] for x in results] == [0, 1]
+          print('Reference input smoke check: PASS (not independent evaluation)')
+          PYTHON

@@ -36,3 +36,14 @@ Normal: 15 raw labeled observations extracted
 Abnormal message rate: 15 raw labeled observations extracted
 Both fixture hashes matched local generation above.
 Scope: actual offline packet dissection, not proof of full Edge-IIoTset encoding parity or model prediction accuracy.
+
+Pinned-package CI re-run: https://github.com/Q-iot-project/Q-IoT-Sentinel/actions/runs/51960369077
+Source commit: 99b54b9d0fe1cc9ab237810c3d0c1312c5fedade
+All 14 tests passed again (1.506s), both extracts passed, artifact uploaded.
+Per capture (15 frames × 42 requested fields): 165 observed numerical values,
+450 missing values, 15 nonnumeric representations. No absent-value guesses.
+The first normal and first abnormal-rate observation have identical numerical
+features despite different scenario labels. The current model has no direct
+MQTT publish-interval feature. This illustrates a feature-coverage limitation,
+not a measured classifier failure. See samples/tshark_observations.json.
+Full raw observations artifact: https://github.com/Q-iot-project/Q-IoT-Sentinel/actions/runs/51960369077/artifacts/17916429460
