@@ -1,0 +1,26 @@
+Q-IoT Sentinel — Offline network simulation local test evidence
+Test date: 2026-12-26
+Python 3.12.16
+
+normal: 78 frames, 15 labeled PUBLISH events, SHA-256 946c416c84384b301e943f4b2f3af9192c1226eea857fa5719d25593707fe792
+abnormal_message_rate: 78 frames, 15 labeled PUBLISH events, SHA-256 a41629c1eb232d69e89610375ccb04b105a6d31e94ea58a9598f5f4deab6c55c
+
+test_exact_feature_order_matches_documented_example (network_simulation.test_network_simulation.ContractTests.test_exact_feature_order_matches_documented_example) ... ok
+test_internal_predictor_boundary_excludes_metadata (network_simulation.test_network_simulation.ContractTests.test_internal_predictor_boundary_excludes_metadata) ... ok
+test_reject_invalid_values (network_simulation.test_network_simulation.ContractTests.test_reject_invalid_values) ... ok
+test_reject_missing_and_extra_keys (network_simulation.test_network_simulation.ContractTests.test_reject_missing_and_extra_keys) ... ok
+test_field_status (network_simulation.test_network_simulation.ExtractionTests.test_field_status) ... ok
+test_mismatched_manifest_frame_rejected (network_simulation.test_network_simulation.ExtractionTests.test_mismatched_manifest_frame_rejected) ... ok
+test_parse_labeled_frames_without_inventing_missing_fields (network_simulation.test_network_simulation.ExtractionTests.test_parse_labeled_frames_without_inventing_missing_fields) ... ok
+test_real_tshark_extracts_publish_fields (network_simulation.test_network_simulation.ExtractionTests.test_real_tshark_extracts_publish_fields) ... skipped 'TShark executable not installed'
+test_tampered_capture_refused_before_subprocess (network_simulation.test_network_simulation.ExtractionTests.test_tampered_capture_refused_before_subprocess) ... ok
+test_missing_schema_fails (network_simulation.test_network_simulation.SourceSampleTests.test_missing_schema_fails) ... ok
+test_source_samples_raw_features_and_labels (network_simulation.test_network_simulation.SourceSampleTests.test_source_samples_raw_features_and_labels) ... ok
+test_fixture_reproducibility_and_committed_hashes (network_simulation.test_network_simulation.TraceTests.test_fixture_reproducibility_and_committed_hashes) ... ok
+test_frame_lengths_ip_and_tcp_checksums (network_simulation.test_network_simulation.TraceTests.test_frame_lengths_ip_and_tcp_checksums) ... ok
+test_labeled_frames_are_qos1_mqtt_publish_and_intervals (network_simulation.test_network_simulation.TraceTests.test_labeled_frames_are_qos1_mqtt_publish_and_intervals) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.017s
+
+OK (skipped=1)

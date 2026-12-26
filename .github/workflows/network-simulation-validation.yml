@@ -1,0 +1,36 @@
+name: Offline network simulation validation
+on:
+  pull_request:
+    paths:
+      - 'network_simulation/**'
+      - '.github/workflows/network-simulation-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-network:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install local capture dissector (no capture privileges required)
+        run: |
+          sudo apt-get update
+          candidate=$(apt-cache policy tshark | awk '/Candidate:/{print $2}')
+          test -n "$candidate" && test "$candidate" != '(none)'
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y "tshark=$candidate"
+          tshark --version
+      - name: Validate offline fixtures and feature extraction
+        run: |
+          command -v tshark
+          python -m unittest network_simulation.test_network_simulation -v
+          python -m network_simulation.generate_trace --output "$RUNNER_TEMP/qiot-network"
+          python -m network_simulation.extract_features --capture "$RUNNER_TEMP/qiot-network/normal.pcap" --manifest "$RUNNER_TEMP/qiot-network/normal.json" --output "$RUNNER_TEMP/qiot-network/normal-observations.json"
+          python -m network_simulation.extract_features --capture "$RUNNER_TEMP/qiot-network/abnormal_message_rate.pcap" --manifest "$RUNNER_TEMP/qiot-network/abnormal_message_rate.json" --output "$RUNNER_TEMP/qiot-network/anomaly-observations.json"

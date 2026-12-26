@@ -1,0 +1,130 @@
+{
+  "source": "synthetic_offline_mqtt",
+  "scenario": "abnormal_message_rate",
+  "capture": "abnormal_message_rate.pcap",
+  "sha256": "a41629c1eb232d69e89610375ccb04b105a6d31e94ea58a9598f5f4deab6c55c",
+  "frame_count": 78,
+  "events": [
+    {
+      "device_id": "device01",
+      "scenario": "abnormal_message_rate",
+      "ground_truth_label": "attack",
+      "timestamp_us": 1795737600200000,
+      "event_index": 1,
+      "frame_number": 7
+    },
+    {
+      "device_id": "device02",
+      "scenario": "abnormal_message_rate",
+      "ground_truth_label": "attack",
+      "timestamp_us": 1795737600300000,
+      "event_index": 1,
+      "frame_number": 16
+    },
+    {
+      "device_id": "device01",
+      "scenario": "abnormal_message_rate",
+      "ground_truth_label": "attack",
+      "timestamp_us": 1795737600400000,
+      "event_index": 2,
+      "frame_number": 25
+    },
+    {
+      "device_id": "device03",
+      "scenario": "abnormal_message_rate",
+      "ground_truth_label": "attack",
+      "timestamp_us": 1795737600400000,
+      "event_index": 1,
+      "frame_number": 26
+    },
+    {
+      "device_id": "device02",
+      "scenario": "abnormal_message_rate",
+      "ground_truth_label": "attack",
+      "timestamp_us": 1795737600500000,
+      "event_index": 2,
+      "frame_number": 31
+    },
+    {
+      "device_id": "device01",
+      "scenario": "abnormal_message_rate",
+      "ground_truth_label": "attack",
+      "timestamp_us": 1795737600600000,
+      "event_index": 3,
+      "frame_number": 34
+    },
+    {
+      "device_id": "device03",
+      "scenario": "abnormal_message_rate",
+      "ground_truth_label": "attack",
+      "timestamp_us": 1795737600600000,
+      "event_index": 2,
+      "frame_number": 35
+    },
+    {
+      "device_id": "device02",
+      "scenario": "abnormal_message_rate",
+      "ground_truth_label": "attack",
+      "timestamp_us": 1795737600700000,
+      "event_index": 3,
+      "frame_number": 40
+    },
+    {
+      "device_id": "device01",
+      "scenario": "abnormal_message_rate",
+      "ground_truth_label": "attack",
+      "timestamp_us": 1795737600800000,
+      "event_index": 4,
+      "frame_number": 43
+    },
+    {
+      "device_id": "device03",
+      "scenario": "abnormal_message_rate",
+      "ground_truth_label": "attack",
+      "timestamp_us": 1795737600800000,
+      "event_index": 3,
+      "frame_number": 44
+    },
+    {
+      "device_id": "device02",
+      "scenario": "abnormal_message_rate",
+      "ground_truth_label": "attack",
+      "timestamp_us": 1795737600900000,
+      "event_index": 4,
+      "frame_number": 49
+    },
+    {
+      "device_id": "device01",
+      "scenario": "abnormal_message_rate",
+      "ground_truth_label": "attack",
+      "timestamp_us": 1795737601000000,
+      "event_index": 5,
+      "frame_number": 52
+    },
+    {
+      "device_id": "device03",
+      "scenario": "abnormal_message_rate",
+      "ground_truth_label": "attack",
+      "timestamp_us": 1795737601000000,
+      "event_index": 4,
+      "frame_number": 53
+    },
+    {
+      "device_id": "device02",
+      "scenario": "abnormal_message_rate",
+      "ground_truth_label": "attack",
+      "timestamp_us": 1795737601100000,
+      "event_index": 5,
+      "frame_number": 63
+    },
+    {
+      "device_id": "device03",
+      "scenario": "abnormal_message_rate",
+      "ground_truth_label": "attack",
+      "timestamp_us": 1795737601200000,
+      "event_index": 5,
+      "frame_number": 71
+    }
+  ],
+  "note": "Synthetic labels describe schedule only; not model predictions or live traffic."
+}
