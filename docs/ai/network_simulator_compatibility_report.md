@@ -5,7 +5,7 @@
 **Date:** December 26, 2026
 **Branch:** feature/zaid-ai-qml
 **Network Simulator Reference:** 3e77908
-**Status:** Preliminary compatibility verified; final live integration pending.
+**Status:** Extended offline evaluation completed; live network detection not approved.
 
 ## 1. Objective
 
@@ -222,3 +222,142 @@ Proceed with team coordination, implementation review and joint end-to-end testi
 - Network simulator PR: #11
 
 **Conclusion:** Preliminary predictor compatibility has been demonstrated. Final live network detection acceptance remains pending further validation.
+
+
+## 15. Extended Multi-Protocol Compatibility Evaluation
+
+**Date:** December 26, 2026
+
+### 15.1 Objective
+
+Extend the preliminary compatibility evaluation to additional network protocols using eight actual TShark 4.2.2 observations provided by the network simulation team.
+
+### 15.2 Sample Coverage
+
+The reviewed file is:
+
+`network_simulation/samples/network_feature_review.json`
+
+The eight observations include:
+
+- Two normal MQTT PUBLISH samples.
+- Two abnormal-message-rate MQTT PUBLISH samples.
+- One unlabeled TCP SYN context frame.
+- One benign ARP request.
+- One benign ICMP echo request.
+- One benign DNS query.
+
+All observations contain the expected 42 feature keys, with raw TShark values and field availability information preserved.
+
+### 15.3 Dataset Compatibility Analysis
+
+The original Edge-IIoTset dataset was examined using protocol-related feature filters.
+
+| Protocol | Dataset Records | Missing-Field Analysis |
+|---|---:|---|
+| MQTT PUBLISH | 1,246 | All 30 identified missing fields are zero |
+| TCP SYN | 20,175 | All identified missing fields are zero |
+| ARP Request | 908 | All identified missing fields are zero |
+| ICMP | 14,670 | icmp.transmit_timestamp is nonzero in 0.566% of records |
+
+These results provide statistical support for restricted zero filling in the reviewed protocol contexts.
+
+However, they do not establish complete feature extraction or encoding parity.
+
+The protocol subsets were identified using feature-based filters rather than independently verified packet-level protocol metadata.
+
+### 15.4 DNS Encoding Incompatibility
+
+The following unresolved differences were identified:
+
+- udp.port contains multiple extracted values: 40001 and 53.
+- dns.qry.name contains the textual value sensor.test, whereas the dataset contains numerical values.
+- dns.qry.type is 1 in the simulator observation but is zero across all 157,800 original dataset records.
+- dns.qry.qu contains 66 distinct numerical values in the original dataset.
+
+No arbitrary port selection, domain-name encoding, or replacement of observed values was approved.
+
+The DNS observation was excluded from predictor execution pending encoding verification.
+
+### 15.5 Actual Predictor Results
+
+Seven observations were processed and evaluated using the existing Random Forest predictor and fitted preprocessing artifact.
+
+Zero filling and TCP ACK derivation were applied for exploratory testing only.
+
+| Sample | Scenario | Expected | Prediction | Confidence |
+|---|---|---|---|---:|
+| 1 | MQTT Normal | Normal | Normal | 0.8800 |
+| 2 | MQTT Normal | Normal | Normal | 0.7700 |
+| 3 | TCP SYN | Unlabeled | Normal | 0.9970 |
+| 4 | MQTT Abnormal Rate | Attack | Normal | 0.8800 |
+| 5 | MQTT Abnormal Rate | Attack | Normal | 0.7700 |
+| 6 | ARP Request | Normal | Attack | 0.8075 |
+| 7 | ICMP Echo Request | Normal | Attack | 1.0000 |
+| 8 | DNS Query | Normal | Not evaluated | N/A |
+
+### 15.6 Descriptive Results
+
+Among the six evaluated observations with available ground-truth labels:
+
+- True Positives: 0
+- True Negatives: 2
+- False Positives: 2
+- False Negatives: 2
+- Correct predictions: 2 out of 6
+- Incorrect predictions: 4 out of 6
+
+The unlabeled TCP SYN observation and unevaluated DNS observation were excluded from these counts.
+
+These results describe a small compatibility smoke test only. They must not be interpreted as an independent estimate of model accuracy or generalization performance.
+
+Model confidence outputs are not established calibrated probabilities.
+
+### 15.7 Identified Limitations
+
+The extended evaluation identified the following concerns:
+
+- Both abnormal-message-rate observations were classified as Normal.
+- Benign ARP and ICMP observations were incorrectly classified as Attack.
+- DNS feature encoding remains unresolved.
+- Statistical zero-value compatibility does not guarantee reliable predictions.
+- Distribution differences between simulated observations and the original dataset may affect model behavior.
+- The precise causes of the ARP and ICMP misclassifications remain unverified.
+- The existing classifier does not directly incorporate message transmission frequency or inter-message intervals.
+- Live end-to-end network detection has not been validated.
+
+### 15.8 Updated Processing Policy
+
+1. Preserve all original measured numerical values.
+2. Derive tcp.flags.ack from valid observed TCP flags.
+3. Apply zero filling only within explicitly reviewed protocol and field contexts for controlled testing.
+4. Do not silently replace unexpected missing, ambiguous, nonnumeric, or invalid values.
+5. Exclude unresolved DNS observations from model inference.
+6. Preserve raw observations and field-status metadata for traceability.
+7. Use the existing fitted preprocessing artifact without refitting.
+8. Keep ground-truth labels and scenario metadata outside the model input.
+9. Treat unsupported observations as unavailable for reliable classification rather than automatically labeling them Normal or Attack.
+
+### 15.9 Proposed Next Steps
+
+- Coordinate with the network simulation team to investigate original feature extraction and encoding parity.
+- Coordinate with the backend team to implement strict input validation.
+- Investigate the ARP and ICMP false-positive results.
+- Resolve DNS numerical encoding and multiple-port handling.
+- Propose a separate temporal detection mechanism for abnormal message rates.
+- Perform additional representative offline and end-to-end integration tests.
+- Obtain team approval before modifying the existing feature contract or retraining the classifier.
+
+### 15.10 Updated Technical Decision
+
+This section supersedes the earlier preliminary acceptance decision wherever applicable.
+
+The existing Random Forest model and fitted preprocessing pipeline will be retained without modification.
+
+Controlled predictor integration testing may proceed, but general live network detection compatibility is not approved.
+
+The observed false positives, false negatives, and unresolved DNS encoding must be addressed before final acceptance.
+
+The separate Sensor ML pipeline is unaffected by these network compatibility findings.
+
+**Final status:** Extended offline compatibility evaluation completed. Feature extraction parity, temporal detection, and final live integration validation remain pending.
