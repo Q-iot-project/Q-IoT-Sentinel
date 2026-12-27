@@ -1,0 +1,81 @@
+name: Offline network simulation validation
+on:
+  pull_request:
+    paths:
+      - 'network_simulation/**'
+      - '.github/workflows/network-simulation-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-network:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - name: Install local capture dissector (no capture privileges required)
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y tshark=4.2.2-1.1build3
+          tshark --version
+      - name: Validate offline fixtures and feature extraction
+        run: |
+          command -v tshark
+          python -m unittest network_simulation.test_network_simulation -v
+          python -m network_simulation.generate_trace --output "$RUNNER_TEMP/qiot-network"
+          python -m network_simulation.extract_features --capture "$RUNNER_TEMP/qiot-network/normal.pcap" --manifest "$RUNNER_TEMP/qiot-network/normal.json" --output "$RUNNER_TEMP/qiot-network/normal-observations.json"
+          python -m network_simulation.extract_features --capture "$RUNNER_TEMP/qiot-network/abnormal_message_rate.pcap" --manifest "$RUNNER_TEMP/qiot-network/abnormal_message_rate.json" --output "$RUNNER_TEMP/qiot-network/anomaly-observations.json"
+          python - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          from collections import Counter
+          root = Path(os.environ["RUNNER_TEMP"]) / "qiot-network"
+          for name in ("normal", "anomaly"):
+              data = json.loads((root / f"{name}-observations.json").read_text())
+              counts = Counter(status for row in data["observations"] for status in row["field_status"].values())
+              print("OBSERVATION_COUNTS", name, json.dumps(counts))
+              print("REPRESENTATIVE_OBSERVATION", name, json.dumps(data["observations"][0], separators=(",", ":")))
+          PYTHON
+      - name: Collect raw field values and multi-protocol review samples
+        run: python -m network_simulation.collect_review_samples --directory "$RUNNER_TEMP/qiot-network-review" --output "$RUNNER_TEMP/qiot-network/review-observations.json"
+      - name: Upload sanitized offline observations
+        uses: actions/upload-artifact@v4
+        with:
+          name: offline-network-observations
+          path: ${{ runner.temp }}/qiot-network/*-observations.json
+          retention-days: 30
+  model-reference-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+      - name: Install existing backend dependencies
+        run: python -m pip install -r backend/requirements.txt
+      - name: Smoke-test the original documented reference inputs
+        env:
+          PYTHONPATH: ${{ github.workspace }}/backend:${{ github.workspace }}
+        run: |
+          python - <<'PYTHON'
+          import json
+          from app.ai.predictor import predictor
+          from network_simulation.dataset_samples import predict_samples
+          with open('network_simulation/samples/reference_inputs.json', encoding='utf-8') as stream:
+              fixtures = json.load(stream)['samples']
+          results = predict_samples(fixtures, predictor)
+          for result in results:
+              print('REFERENCE_SMOKE', json.dumps(result))
+          assert [x['prediction']['prediction'] for x in results] == [0, 1]
+          print('Reference input smoke check: PASS (not independent evaluation)')
+          PYTHON
