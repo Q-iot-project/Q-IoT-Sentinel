@@ -14,7 +14,7 @@ export const API_SECTIONS = Object.keys(endpointKeys)
 export const endpoints = Object.fromEntries(
   Object.entries(endpointKeys).map(([key, envKey]) => [
     key,
-    import.meta.env[envKey] || ''
+    import.meta.env[envKey] ?? (import.meta.env.DEV && ['devices', 'readings', 'detections'].includes(key) ? '/api/' + key : '')
   ])
 )
 
@@ -37,7 +37,7 @@ const allowedFields = {
     'severity', 'status', 'timestamp', 'source'
   ],
   detections: [
-    'prediction_id', 'device_id', 'input_event_id',
+    'prediction_id', 'device_id', 'input_event_id', 'telemetry_id', 'source',
     'model_type', 'model_version', 'prediction',
     'score', 'score_type', 'timestamp'
   ],
@@ -131,8 +131,11 @@ export function normalizeSection(section, payload) {
   })
 }
 
-export async function fetchSection(section, signal) {
-  const url = endpoints[section]
+export async function fetchSection(section, signal, stream = 'All') {
+  let url = endpoints[section]
+  if (section === 'detections' && url === '/api/detections' && stream !== 'All') {
+    url += '?source=' + encodeURIComponent(stream)
+  }
 
   if (!url) {
     throw new Error('Endpoint not configured')

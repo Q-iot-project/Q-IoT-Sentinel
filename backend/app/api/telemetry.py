@@ -1,5 +1,6 @@
 
 import time
+from app.services.predictions import predict_sensor
 import logging
 
 from fastapi import (
@@ -121,10 +122,22 @@ def receive_telemetry(
             detail="Database operation failed"
         )
 
+    # Telemetry is already committed. An unavailable model must not trigger
+    # an MQTT retry, erase the reading or fabricate a normal prediction.
+    stored = serialize_record(record)
+    try:
+        prediction = predict_sensor(db, record)
+        state = "stored" if prediction else "waiting_for_window"
+    except Exception:
+        db.rollback()
+        logger.error("Sensor prediction failed for telemetry id=%s", stored["id"])
+        state = "unavailable"
+
     return {
+        "prediction_status": state,
         "status": "accepted",
         "message": "Telemetry verified and stored",
-        "data": serialize_record(record)
+        "data": stored
     }
 
 

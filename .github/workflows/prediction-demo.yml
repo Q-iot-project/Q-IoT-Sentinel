@@ -1,0 +1,21 @@
+name: Isolated prediction demo
+on:
+  pull_request:
+    paths:
+      - 'backend/**'
+      - 'frontend/**'
+      - 'mqtt/config/acl'
+      - 'iot_simulation/*.py'
+      - 'scripts/demo_ai.py'
+      - '.github/workflows/prediction-demo.yml'
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/demo_ai.py --check

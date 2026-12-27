@@ -1,0 +1,11 @@
+FROM python:3.13.5-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY requirements-ai.txt .
+RUN python -m pip install --no-cache-dir -r requirements-ai.txt
+COPY app/__init__.py ./app/__init__.py
+COPY app/ai/ ./app/ai/
+COPY tests/ai/ ./tests/ai/
+RUN useradd --create-home aiuser
+USER aiuser
+CMD ["python", "-m", "pytest", "-p", "no:cacheprovider", "tests/ai", "-v"]

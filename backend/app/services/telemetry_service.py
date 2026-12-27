@@ -16,7 +16,7 @@ def save_telemetry(
     timestamp: int
 ) -> Telemetry:
 
-    device = db.get(Device, device_id)
+    device = db.get(Device, device_id, with_for_update=True)
 
     if device is None:
         raise ValueError("Device not registered")

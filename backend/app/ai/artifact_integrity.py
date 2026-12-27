@@ -17,6 +17,9 @@ class ArtifactIntegrityError(RuntimeError):
 # GitHub main 4421982b1d8e72fb0b9113179288fe75e91c5336:
 # model/preprocessor Git blob SHAs matched the contributor's supplied files.
 APPROVED_ARTIFACTS = MappingProxyType({
+    "random_forest_sensor_model.pkl": (
+        11847545, "e12a9cf2bbc62114061f24d158aee00f41601fb6e0f8ec3f8ed81de3d13ee9b3"
+    ),
     "random_forest_model.pkl": (
         9612089, "fe5ac24702d7bae3a8977d618e02e18a4391643181e522b493b3f43eb1039460"
     ),

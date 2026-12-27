@@ -249,6 +249,8 @@ const alertColumns = [
 
 const predictionColumns = [
   { key: 'prediction_id', label: 'Prediction ID' },
+  { key: 'source', label: 'Source' },
+  { key: 'telemetry_id', label: 'Reading ID' },
   { key: 'device_id', label: 'Device' },
   { key: 'input_event_id', label: 'Input Event' },
   { key: 'model_type', label: 'Model' },
@@ -422,6 +424,7 @@ function App() {
   const [severity, setSeverity] = useState('All')
   const [alertStatus, setAlertStatus] = useState('All')
   const [model, setModel] = useState('All')
+  const [stream, setStream] = useState('All')
   const [prediction, setPrediction] = useState('All')
   const [search, setSearch] = useState('')
   const [previewV03, setPreviewV03] = useState(false)
@@ -453,7 +456,8 @@ function App() {
           try {
             const records = await fetchSection(
               key,
-              controller.signal
+              controller.signal,
+              stream
             )
 
             if (controller.signal.aborted) return
@@ -491,7 +495,7 @@ function App() {
     load()
 
     return () => controller.abort()
-  }, [source, refresh])
+  }, [source, refresh, stream])
 
   useEffect(() => {
     if (!autoRefresh || source !== 'api') return
@@ -1103,16 +1107,25 @@ function App() {
               options={['All', 'Classical ML', 'Quantum ML']}
               onChange={setModel}
             />
+            {!isDemo && endpoints.detections === '/api/detections' && (
+              <Filter
+                label="Source"
+                value={stream}
+                options={['All', 'sensor', 'network']}
+                onChange={setStream}
+              />
+            )}
             <Filter
               label="Prediction"
               value={prediction}
-              options={['All', 'Normal', 'Suspicious']}
+              options={['All', 'Normal', 'Attack', 'Suspicious']}
               onChange={setPrediction}
             />
             <button
               className="button subtle"
               onClick={() => {
                 setModel('All')
+                setStream('All')
                 setPrediction('All')
               }}
             >

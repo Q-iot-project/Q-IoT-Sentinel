@@ -1,0 +1,130 @@
+{
+  "source": "synthetic_offline_mqtt",
+  "scenario": "normal",
+  "capture": "normal.pcap",
+  "sha256": "946c416c84384b301e943f4b2f3af9192c1226eea857fa5719d25593707fe792",
+  "frame_count": 78,
+  "events": [
+    {
+      "device_id": "device01",
+      "scenario": "normal",
+      "ground_truth_label": "normal",
+      "timestamp_us": 1795737600200000,
+      "event_index": 1,
+      "frame_number": 7
+    },
+    {
+      "device_id": "device02",
+      "scenario": "normal",
+      "ground_truth_label": "normal",
+      "timestamp_us": 1795737600300000,
+      "event_index": 1,
+      "frame_number": 16
+    },
+    {
+      "device_id": "device03",
+      "scenario": "normal",
+      "ground_truth_label": "normal",
+      "timestamp_us": 1795737600400000,
+      "event_index": 1,
+      "frame_number": 25
+    },
+    {
+      "device_id": "device01",
+      "scenario": "normal",
+      "ground_truth_label": "normal",
+      "timestamp_us": 1795737601200000,
+      "event_index": 2,
+      "frame_number": 28
+    },
+    {
+      "device_id": "device02",
+      "scenario": "normal",
+      "ground_truth_label": "normal",
+      "timestamp_us": 1795737601300000,
+      "event_index": 2,
+      "frame_number": 31
+    },
+    {
+      "device_id": "device03",
+      "scenario": "normal",
+      "ground_truth_label": "normal",
+      "timestamp_us": 1795737601400000,
+      "event_index": 2,
+      "frame_number": 34
+    },
+    {
+      "device_id": "device01",
+      "scenario": "normal",
+      "ground_truth_label": "normal",
+      "timestamp_us": 1795737602200000,
+      "event_index": 3,
+      "frame_number": 37
+    },
+    {
+      "device_id": "device02",
+      "scenario": "normal",
+      "ground_truth_label": "normal",
+      "timestamp_us": 1795737602300000,
+      "event_index": 3,
+      "frame_number": 40
+    },
+    {
+      "device_id": "device03",
+      "scenario": "normal",
+      "ground_truth_label": "normal",
+      "timestamp_us": 1795737602400000,
+      "event_index": 3,
+      "frame_number": 43
+    },
+    {
+      "device_id": "device01",
+      "scenario": "normal",
+      "ground_truth_label": "normal",
+      "timestamp_us": 1795737603200000,
+      "event_index": 4,
+      "frame_number": 46
+    },
+    {
+      "device_id": "device02",
+      "scenario": "normal",
+      "ground_truth_label": "normal",
+      "timestamp_us": 1795737603300000,
+      "event_index": 4,
+      "frame_number": 49
+    },
+    {
+      "device_id": "device03",
+      "scenario": "normal",
+      "ground_truth_label": "normal",
+      "timestamp_us": 1795737603400000,
+      "event_index": 4,
+      "frame_number": 52
+    },
+    {
+      "device_id": "device01",
+      "scenario": "normal",
+      "ground_truth_label": "normal",
+      "timestamp_us": 1795737604200000,
+      "event_index": 5,
+      "frame_number": 55
+    },
+    {
+      "device_id": "device02",
+      "scenario": "normal",
+      "ground_truth_label": "normal",
+      "timestamp_us": 1795737604300000,
+      "event_index": 5,
+      "frame_number": 63
+    },
+    {
+      "device_id": "device03",
+      "scenario": "normal",
+      "ground_truth_label": "normal",
+      "timestamp_us": 1795737604400000,
+      "event_index": 5,
+      "frame_number": 71
+    }
+  ],
+  "note": "Synthetic labels describe schedule only; not model predictions or live traffic."
+}

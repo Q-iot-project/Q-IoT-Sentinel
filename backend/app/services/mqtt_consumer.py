@@ -41,8 +41,8 @@ class MQTTConsumer:
         self.mqtt = mqtt
         self.host = os.getenv("MQTT_HOST", "127.0.0.1")
         self.port = int(os.getenv("MQTT_PORT", "1883"))
-        self.username = os.getenv("MQTT_USERNAME")
-        self.password = os.getenv("MQTT_PASSWORD")
+        self.username = os.getenv("MQTT_USERNAME") or os.getenv("MQTT_BACKEND_USERNAME", "backend")
+        self.password = os.getenv("MQTT_PASSWORD") or os.getenv("MQTT_BACKEND_PASSWORD")
 
         self.api_url = os.getenv(
             "TELEMETRY_API_URL",

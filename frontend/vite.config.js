@@ -21,7 +21,7 @@ export default defineConfig(({ mode }) => {
 
       proxy: backendToken
         ? {
-            '^/api/(devices|readings)(\\?.*)?$': {
+            '^/api/(devices|readings|detections)(\\?.*)?$': {
               target: 'http://127.0.0.1:8000',
               changeOrigin: true,
               headers: {

@@ -1,0 +1,16 @@
+**
+!Dockerfile.ai
+!requirements-ai.txt
+!app/
+app/**
+!app/__init__.py
+!app/ai/
+!app/ai/**
+!tests/
+tests/**
+!tests/ai/
+!tests/ai/**
+**/.env
+**/.env.*
+**/__pycache__
+**/*.pyc

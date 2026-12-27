@@ -6,6 +6,7 @@ from sqlalchemy import (
     BigInteger,
     DateTime,
     ForeignKey,
+    Index,
     func
 )
 
@@ -52,6 +53,7 @@ class Device(Base):
 
 # Telemetry Table
 class Telemetry(Base):
+    __table_args__ = (Index("ix_telemetry_window", "device_id", "sensor_id", "id"),)
     __tablename__ = "telemetry"
 
     id: Mapped[int] = mapped_column(
@@ -96,4 +98,17 @@ class Telemetry(Base):
         DateTime(timezone=True),
         server_default=func.now(),
         nullable=False
+    )
+
+class Prediction(Base):
+    __tablename__ = "predictions"
+
+    prediction_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    device_id: Mapped[str] = mapped_column(ForeignKey("devices.device_id"))
+    telemetry_id: Mapped[int | None] = mapped_column(ForeignKey("telemetry.id"), unique=True)
+    source: Mapped[str] = mapped_column(String(12))
+    label: Mapped[str] = mapped_column(String(12))
+    score: Mapped[float] = mapped_column(Float)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), index=True
     )
