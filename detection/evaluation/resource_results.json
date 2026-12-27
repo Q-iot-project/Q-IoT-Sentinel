@@ -1,0 +1,40 @@
+{
+    "environment": {
+        "platform": "Windows-10-10.0.19045-SP0",
+        "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+        "logical_cpu_cores": 4,
+        "physical_cpu_cores": 2,
+        "total_ram_mb": 16259.20703125,
+        "psutil_version": "7.2.2"
+    },
+    "test_samples": 31560,
+    "features": 42,
+    "models": {
+        "Random Forest": {
+            "benchmark_duration_seconds": 5.025628099999722,
+            "completed_batches": 51,
+            "total_predictions": 1609560,
+            "average_process_cpu_percent": 306.2428156990139,
+            "normalized_cpu_percent": 76.56070392475347,
+            "cpu_time_seconds": 15.390625,
+            "baseline_process_ram_mb": 454.7578125,
+            "observed_peak_process_ram_mb": 463.9609375,
+            "observed_additional_ram_mb": 9.203125,
+            "throughput_samples_per_second": 320270.41555265285,
+            "average_batch_time_ms": 98.54172745097493
+        },
+        "Linear SVM": {
+            "benchmark_duration_seconds": 5.000666700000238,
+            "completed_batches": 1791,
+            "total_predictions": 56523960,
+            "average_process_cpu_percent": 179.35108532627407,
+            "normalized_cpu_percent": 44.83777133156852,
+            "cpu_time_seconds": 8.96875,
+            "baseline_process_ram_mb": 444.57421875,
+            "observed_peak_process_ram_mb": 445.21484375,
+            "observed_additional_ram_mb": 0.640625,
+            "throughput_samples_per_second": 11303284.820001563,
+            "average_batch_time_ms": 2.7921087102178883
+        }
+    }
+}

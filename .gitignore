@@ -237,3 +237,7 @@ mqtt/logs/
 *.key
 # Q-IoT Sentinel - Simulation Results
 results/*.json
+# AI/ML local research artifacts
+/data/raw/
+/detection/classical_ml/*.pkl
+/.venv-qml/

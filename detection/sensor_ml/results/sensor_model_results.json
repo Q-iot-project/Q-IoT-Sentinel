@@ -1,0 +1,974 @@
+{
+    "experiment": "Sensor Anomaly Detection",
+    "evaluation_method": "Group-based holdout",
+    "dataset": {
+        "filename": "sensor_dataset_v2.csv",
+        "sha256": "0cc86cd3f0ec78f2f2713dee06de1638993f3aa789600e1df235cbcc188d771e",
+        "total_records": 30000
+    },
+    "random_state": 42,
+    "environment": {
+        "python": "3.13.5",
+        "platform": "Windows-10-10.0.19045-SP0",
+        "pandas": "3.1.1",
+        "numpy": "2.5.5",
+        "scikit_learn": "1.9.1",
+        "joblib": "1.6.0"
+    },
+    "features": [
+        "current_value",
+        "previous_value",
+        "value_difference",
+        "absolute_difference",
+        "rolling_mean_5",
+        "rolling_std_5",
+        "rolling_min_5",
+        "rolling_max_5",
+        "rolling_range_5",
+        "rolling_mean_10",
+        "rolling_std_10",
+        "rolling_min_10",
+        "rolling_max_10",
+        "rolling_range_10",
+        "rolling_mean_20",
+        "rolling_std_20",
+        "rolling_min_20",
+        "rolling_max_20",
+        "rolling_range_20",
+        "sensor_temperature",
+        "sensor_pressure",
+        "sensor_water_flow"
+    ],
+    "split": {
+        "training_runs": [
+            "31f05413-aba7-5b76-949a-ffb57a7df85d",
+            "5b82b1e2-6715-59a2-b478-732c2a13c254",
+            "be8a69cb-a3e1-5bce-9179-f592d324bb36",
+            "d7e810dd-78b3-5287-b8f6-249685546d29"
+        ],
+        "testing_runs": [
+            "406761c2-c84d-5d28-ad3a-2b0085e297ec"
+        ],
+        "training_samples": 23772,
+        "testing_samples": 5943,
+        "run_overlap": 0,
+        "sequence_overlap": 0,
+        "feature_overlap": 0
+    },
+    "models": {
+        "Random Forest": {
+            "accuracy": 0.9515396264512872,
+            "balanced_accuracy": 0.951609412164458,
+            "precision": 0.9590385917400135,
+            "recall": 0.9443333333333334,
+            "f1_score": 0.9516291568693316,
+            "false_positive_rate": 0.04111450900441726,
+            "confusion_matrix": [
+                [
+                    2822,
+                    121
+                ],
+                [
+                    167,
+                    2833
+                ]
+            ],
+            "classification_report": {
+                "Normal": {
+                    "precision": 0.9441284710605554,
+                    "recall": 0.9588854909955827,
+                    "f1-score": 0.9514497639919083,
+                    "support": 2943.0
+                },
+                "Attack": {
+                    "precision": 0.9590385917400135,
+                    "recall": 0.9443333333333334,
+                    "f1-score": 0.9516291568693316,
+                    "support": 3000.0
+                },
+                "accuracy": 0.9515396264512872,
+                "macro avg": {
+                    "precision": 0.9515835314002845,
+                    "recall": 0.951609412164458,
+                    "f1-score": 0.95153946043062,
+                    "support": 5943.0
+                },
+                "weighted avg": {
+                    "precision": 0.9516550337457942,
+                    "recall": 0.9515396264512872,
+                    "f1-score": 0.9515403207195324,
+                    "support": 5943.0
+                }
+            },
+            "detailed_evaluation": {
+                "overall": {
+                    "accuracy": 0.9515396264512872,
+                    "balanced_accuracy": 0.951609412164458,
+                    "precision": 0.9590385917400135,
+                    "recall": 0.9443333333333334,
+                    "f1_score": 0.9516291568693316,
+                    "false_positive_rate": 0.04111450900441726,
+                    "confusion_matrix": [
+                        [
+                            2822,
+                            121
+                        ],
+                        [
+                            167,
+                            2833
+                        ]
+                    ],
+                    "classification_report": {
+                        "Normal": {
+                            "precision": 0.9441284710605554,
+                            "recall": 0.9588854909955827,
+                            "f1-score": 0.9514497639919083,
+                            "support": 2943.0
+                        },
+                        "Attack": {
+                            "precision": 0.9590385917400135,
+                            "recall": 0.9443333333333334,
+                            "f1-score": 0.9516291568693316,
+                            "support": 3000.0
+                        },
+                        "accuracy": 0.9515396264512872,
+                        "macro avg": {
+                            "precision": 0.9515835314002845,
+                            "recall": 0.951609412164458,
+                            "f1-score": 0.95153946043062,
+                            "support": 5943.0
+                        },
+                        "weighted avg": {
+                            "precision": 0.9516550337457942,
+                            "recall": 0.9515396264512872,
+                            "f1-score": 0.9515403207195324,
+                            "support": 5943.0
+                        }
+                    }
+                },
+                "per_sensor": {
+                    "temperature": {
+                        "accuracy": 0.933871781928319,
+                        "balanced_accuracy": 0.934170744138634,
+                        "precision": 0.9637139807897546,
+                        "recall": 0.903,
+                        "f1_score": 0.9323696437790397,
+                        "false_positive_rate": 0.034658511722731905,
+                        "confusion_matrix": [
+                            [
+                                947,
+                                34
+                            ],
+                            [
+                                97,
+                                903
+                            ]
+                        ],
+                        "classification_report": {
+                            "Normal": {
+                                "precision": 0.907088122605364,
+                                "recall": 0.9653414882772681,
+                                "f1-score": 0.9353086419753086,
+                                "support": 981.0
+                            },
+                            "Attack": {
+                                "precision": 0.9637139807897546,
+                                "recall": 0.903,
+                                "f1-score": 0.9323696437790397,
+                                "support": 1000.0
+                            },
+                            "accuracy": 0.933871781928319,
+                            "macro avg": {
+                                "precision": 0.9354010516975593,
+                                "recall": 0.934170744138634,
+                                "f1-score": 0.9338391428771742,
+                                "support": 1981.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.9356726042734056,
+                                "recall": 0.933871781928319,
+                                "f1-score": 0.9338250487414526,
+                                "support": 1981.0
+                            }
+                        },
+                        "total_samples": 1981,
+                        "normal_samples": 981,
+                        "attack_samples": 1000,
+                        "both_classes_present": true
+                    },
+                    "pressure": {
+                        "accuracy": 0.9636547198384654,
+                        "balanced_accuracy": 0.9638450560652395,
+                        "precision": 0.9833333333333333,
+                        "recall": 0.944,
+                        "f1_score": 0.963265306122449,
+                        "false_positive_rate": 0.0163098878695209,
+                        "confusion_matrix": [
+                            [
+                                965,
+                                16
+                            ],
+                            [
+                                56,
+                                944
+                            ]
+                        ],
+                        "classification_report": {
+                            "Normal": {
+                                "precision": 0.9451518119490695,
+                                "recall": 0.9836901121304791,
+                                "f1-score": 0.964035964035964,
+                                "support": 981.0
+                            },
+                            "Attack": {
+                                "precision": 0.9833333333333333,
+                                "recall": 0.944,
+                                "f1-score": 0.963265306122449,
+                                "support": 1000.0
+                            },
+                            "accuracy": 0.9636547198384654,
+                            "macro avg": {
+                                "precision": 0.9642425726412014,
+                                "recall": 0.9638450560652395,
+                                "f1-score": 0.9636506350792065,
+                                "support": 1981.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.964425674333857,
+                                "recall": 0.9636547198384654,
+                                "f1-score": 0.9636469393446389,
+                                "support": 1981.0
+                            }
+                        },
+                        "total_samples": 1981,
+                        "normal_samples": 981,
+                        "attack_samples": 1000,
+                        "both_classes_present": true
+                    },
+                    "water-flow": {
+                        "accuracy": 0.9570923775870772,
+                        "balanced_accuracy": 0.9568124362895005,
+                        "precision": 0.9328287606433302,
+                        "recall": 0.986,
+                        "f1_score": 0.9586776859504132,
+                        "false_positive_rate": 0.07237512742099898,
+                        "confusion_matrix": [
+                            [
+                                910,
+                                71
+                            ],
+                            [
+                                14,
+                                986
+                            ]
+                        ],
+                        "classification_report": {
+                            "Normal": {
+                                "precision": 0.9848484848484849,
+                                "recall": 0.9276248725790011,
+                                "f1-score": 0.9553805774278216,
+                                "support": 981.0
+                            },
+                            "Attack": {
+                                "precision": 0.9328287606433302,
+                                "recall": 0.986,
+                                "f1-score": 0.9586776859504132,
+                                "support": 1000.0
+                            },
+                            "accuracy": 0.9570923775870772,
+                            "macro avg": {
+                                "precision": 0.9588386227459076,
+                                "recall": 0.9568124362895005,
+                                "f1-score": 0.9570291316891174,
+                                "support": 1981.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.9585891591517889,
+                                "recall": 0.9570923775870772,
+                                "f1-score": 0.9570449431636073,
+                                "support": 1981.0
+                            }
+                        },
+                        "total_samples": 1981,
+                        "normal_samples": 981,
+                        "attack_samples": 1000,
+                        "both_classes_present": true
+                    }
+                },
+                "per_anomaly": {
+                    "excessive_noise": {
+                        "total_attacks": 541,
+                        "detected_attacks": 532,
+                        "missed_attacks": 9,
+                        "detection_rate": 0.9833641404805915,
+                        "miss_rate": 0.0166358595194085
+                    },
+                    "gradual_drift": {
+                        "total_attacks": 446,
+                        "detected_attacks": 303,
+                        "missed_attacks": 143,
+                        "detection_rate": 0.679372197309417,
+                        "miss_rate": 0.32062780269058294
+                    },
+                    "sensor_manipulation": {
+                        "total_attacks": 447,
+                        "detected_attacks": 446,
+                        "missed_attacks": 1,
+                        "detection_rate": 0.9977628635346756,
+                        "miss_rate": 0.0022371364653243847
+                    },
+                    "spike": {
+                        "total_attacks": 640,
+                        "detected_attacks": 640,
+                        "missed_attacks": 0,
+                        "detection_rate": 1.0,
+                        "miss_rate": 0.0
+                    },
+                    "stuck_sensor": {
+                        "total_attacks": 443,
+                        "detected_attacks": 429,
+                        "missed_attacks": 14,
+                        "detection_rate": 0.9683972911963883,
+                        "miss_rate": 0.03160270880361174
+                    },
+                    "sudden_drop": {
+                        "total_attacks": 483,
+                        "detected_attacks": 483,
+                        "missed_attacks": 0,
+                        "detection_rate": 1.0,
+                        "miss_rate": 0.0
+                    }
+                },
+                "per_sensor_anomaly": {
+                    "temperature": {
+                        "excessive_noise": {
+                            "total_attacks": 49,
+                            "detected_attacks": 47,
+                            "missed_attacks": 2,
+                            "detection_rate": 0.9591836734693877,
+                            "miss_rate": 0.04081632653061224
+                        },
+                        "gradual_drift": {
+                            "total_attacks": 272,
+                            "detected_attacks": 185,
+                            "missed_attacks": 87,
+                            "detection_rate": 0.6801470588235294,
+                            "miss_rate": 0.31985294117647056
+                        },
+                        "sensor_manipulation": {
+                            "total_attacks": 134,
+                            "detected_attacks": 134,
+                            "missed_attacks": 0,
+                            "detection_rate": 1.0,
+                            "miss_rate": 0.0
+                        },
+                        "spike": {
+                            "total_attacks": 79,
+                            "detected_attacks": 79,
+                            "missed_attacks": 0,
+                            "detection_rate": 1.0,
+                            "miss_rate": 0.0
+                        },
+                        "stuck_sensor": {
+                            "total_attacks": 231,
+                            "detected_attacks": 223,
+                            "missed_attacks": 8,
+                            "detection_rate": 0.9653679653679653,
+                            "miss_rate": 0.03463203463203463
+                        },
+                        "sudden_drop": {
+                            "total_attacks": 235,
+                            "detected_attacks": 235,
+                            "missed_attacks": 0,
+                            "detection_rate": 1.0,
+                            "miss_rate": 0.0
+                        }
+                    },
+                    "pressure": {
+                        "excessive_noise": {
+                            "total_attacks": 275,
+                            "detected_attacks": 271,
+                            "missed_attacks": 4,
+                            "detection_rate": 0.9854545454545455,
+                            "miss_rate": 0.014545454545454545
+                        },
+                        "gradual_drift": {
+                            "total_attacks": 123,
+                            "detected_attacks": 75,
+                            "missed_attacks": 48,
+                            "detection_rate": 0.6097560975609756,
+                            "miss_rate": 0.3902439024390244
+                        },
+                        "sensor_manipulation": {
+                            "total_attacks": 71,
+                            "detected_attacks": 71,
+                            "missed_attacks": 0,
+                            "detection_rate": 1.0,
+                            "miss_rate": 0.0
+                        },
+                        "spike": {
+                            "total_attacks": 210,
+                            "detected_attacks": 210,
+                            "missed_attacks": 0,
+                            "detection_rate": 1.0,
+                            "miss_rate": 0.0
+                        },
+                        "stuck_sensor": {
+                            "total_attacks": 131,
+                            "detected_attacks": 127,
+                            "missed_attacks": 4,
+                            "detection_rate": 0.9694656488549618,
+                            "miss_rate": 0.030534351145038167
+                        },
+                        "sudden_drop": {
+                            "total_attacks": 190,
+                            "detected_attacks": 190,
+                            "missed_attacks": 0,
+                            "detection_rate": 1.0,
+                            "miss_rate": 0.0
+                        }
+                    },
+                    "water-flow": {
+                        "excessive_noise": {
+                            "total_attacks": 217,
+                            "detected_attacks": 214,
+                            "missed_attacks": 3,
+                            "detection_rate": 0.9861751152073732,
+                            "miss_rate": 0.013824884792626729
+                        },
+                        "gradual_drift": {
+                            "total_attacks": 51,
+                            "detected_attacks": 43,
+                            "missed_attacks": 8,
+                            "detection_rate": 0.8431372549019608,
+                            "miss_rate": 0.1568627450980392
+                        },
+                        "sensor_manipulation": {
+                            "total_attacks": 242,
+                            "detected_attacks": 241,
+                            "missed_attacks": 1,
+                            "detection_rate": 0.9958677685950413,
+                            "miss_rate": 0.004132231404958678
+                        },
+                        "spike": {
+                            "total_attacks": 351,
+                            "detected_attacks": 351,
+                            "missed_attacks": 0,
+                            "detection_rate": 1.0,
+                            "miss_rate": 0.0
+                        },
+                        "stuck_sensor": {
+                            "total_attacks": 81,
+                            "detected_attacks": 79,
+                            "missed_attacks": 2,
+                            "detection_rate": 0.9753086419753086,
+                            "miss_rate": 0.024691358024691357
+                        },
+                        "sudden_drop": {
+                            "total_attacks": 58,
+                            "detected_attacks": 58,
+                            "missed_attacks": 0,
+                            "detection_rate": 1.0,
+                            "miss_rate": 0.0
+                        }
+                    }
+                }
+            },
+            "training_time_seconds": 3.0140035999993415,
+            "inference": {
+                "batch_inference_seconds": 0.09107169999879261,
+                "average_batch_ms_per_sample": 0.015324196533534009,
+                "median_single_sample_ms": 97.21529999933409,
+                "batch_repetitions": 5,
+                "single_sample_repetitions": 100
+            },
+            "model_file": "random_forest_sensor_model.pkl",
+            "model_size_bytes": 11847545,
+            "model_parameters": {
+                "bootstrap": true,
+                "ccp_alpha": 0.0,
+                "class_weight": "balanced",
+                "criterion": "gini",
+                "max_depth": null,
+                "max_features": "sqrt",
+                "max_leaf_nodes": null,
+                "max_samples": null,
+                "min_impurity_decrease": 0.0,
+                "min_samples_leaf": 1,
+                "min_samples_split": 2,
+                "min_weight_fraction_leaf": 0.0,
+                "monotonic_cst": null,
+                "n_estimators": 100,
+                "n_jobs": -1,
+                "oob_score": false,
+                "random_state": 42,
+                "verbose": 0,
+                "warm_start": false
+            }
+        },
+        "SVM": {
+            "accuracy": 0.8487295978462056,
+            "balanced_accuracy": 0.8497179748555895,
+            "precision": 0.9415720891130728,
+            "recall": 0.7466666666666667,
+            "f1_score": 0.8328685629299126,
+            "false_positive_rate": 0.0472307169554876,
+            "confusion_matrix": [
+                [
+                    2804,
+                    139
+                ],
+                [
+                    760,
+                    2240
+                ]
+            ],
+            "classification_report": {
+                "Normal": {
+                    "precision": 0.7867564534231201,
+                    "recall": 0.9527692830445124,
+                    "f1-score": 0.8618410942062394,
+                    "support": 2943.0
+                },
+                "Attack": {
+                    "precision": 0.9415720891130728,
+                    "recall": 0.7466666666666667,
+                    "f1-score": 0.8328685629299126,
+                    "support": 3000.0
+                },
+                "accuracy": 0.8487295978462056,
+                "macro avg": {
+                    "precision": 0.8641642712680964,
+                    "recall": 0.8497179748555895,
+                    "f1-score": 0.8473548285680761,
+                    "support": 5943.0
+                },
+                "weighted avg": {
+                    "precision": 0.8649066985972507,
+                    "recall": 0.8487295978462056,
+                    "f1-score": 0.8472158891197544,
+                    "support": 5943.0
+                }
+            },
+            "detailed_evaluation": {
+                "overall": {
+                    "accuracy": 0.8487295978462056,
+                    "balanced_accuracy": 0.8497179748555895,
+                    "precision": 0.9415720891130728,
+                    "recall": 0.7466666666666667,
+                    "f1_score": 0.8328685629299126,
+                    "false_positive_rate": 0.0472307169554876,
+                    "confusion_matrix": [
+                        [
+                            2804,
+                            139
+                        ],
+                        [
+                            760,
+                            2240
+                        ]
+                    ],
+                    "classification_report": {
+                        "Normal": {
+                            "precision": 0.7867564534231201,
+                            "recall": 0.9527692830445124,
+                            "f1-score": 0.8618410942062394,
+                            "support": 2943.0
+                        },
+                        "Attack": {
+                            "precision": 0.9415720891130728,
+                            "recall": 0.7466666666666667,
+                            "f1-score": 0.8328685629299126,
+                            "support": 3000.0
+                        },
+                        "accuracy": 0.8487295978462056,
+                        "macro avg": {
+                            "precision": 0.8641642712680964,
+                            "recall": 0.8497179748555895,
+                            "f1-score": 0.8473548285680761,
+                            "support": 5943.0
+                        },
+                        "weighted avg": {
+                            "precision": 0.8649066985972507,
+                            "recall": 0.8487295978462056,
+                            "f1-score": 0.8472158891197544,
+                            "support": 5943.0
+                        }
+                    }
+                },
+                "per_sensor": {
+                    "temperature": {
+                        "accuracy": 0.8536092882382635,
+                        "balanced_accuracy": 0.8546126401630989,
+                        "precision": 0.9493670886075949,
+                        "recall": 0.75,
+                        "f1_score": 0.8379888268156425,
+                        "false_positive_rate": 0.040774719673802244,
+                        "confusion_matrix": [
+                            [
+                                941,
+                                40
+                            ],
+                            [
+                                250,
+                                750
+                            ]
+                        ],
+                        "classification_report": {
+                            "Normal": {
+                                "precision": 0.7900923593618808,
+                                "recall": 0.9592252803261978,
+                                "f1-score": 0.8664825046040515,
+                                "support": 981.0
+                            },
+                            "Attack": {
+                                "precision": 0.9493670886075949,
+                                "recall": 0.75,
+                                "f1-score": 0.8379888268156425,
+                                "support": 1000.0
+                            },
+                            "accuracy": 0.8536092882382635,
+                            "macro avg": {
+                                "precision": 0.8697297239847379,
+                                "recall": 0.8546126401630989,
+                                "f1-score": 0.852235665709847,
+                                "support": 1981.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.8704935351547702,
+                                "recall": 0.8536092882382635,
+                                "f1-score": 0.852099022631104,
+                                "support": 1981.0
+                            }
+                        },
+                        "total_samples": 1981,
+                        "normal_samples": 981,
+                        "attack_samples": 1000,
+                        "both_classes_present": true
+                    },
+                    "pressure": {
+                        "accuracy": 0.7445734477536597,
+                        "balanced_accuracy": 0.7465642201834863,
+                        "precision": 0.922945205479452,
+                        "recall": 0.539,
+                        "f1_score": 0.6805555555555556,
+                        "false_positive_rate": 0.045871559633027525,
+                        "confusion_matrix": [
+                            [
+                                936,
+                                45
+                            ],
+                            [
+                                461,
+                                539
+                            ]
+                        ],
+                        "classification_report": {
+                            "Normal": {
+                                "precision": 0.6700071581961345,
+                                "recall": 0.9541284403669725,
+                                "f1-score": 0.7872161480235492,
+                                "support": 981.0
+                            },
+                            "Attack": {
+                                "precision": 0.922945205479452,
+                                "recall": 0.539,
+                                "f1-score": 0.6805555555555556,
+                                "support": 1000.0
+                            },
+                            "accuracy": 0.7445734477536597,
+                            "macro avg": {
+                                "precision": 0.7964761818377932,
+                                "recall": 0.7465642201834863,
+                                "f1-score": 0.7338858517895523,
+                                "support": 1981.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.7976891608631297,
+                                "recall": 0.7445734477536597,
+                                "f1-score": 0.7333743547534868,
+                                "support": 1981.0
+                            }
+                        },
+                        "total_samples": 1981,
+                        "normal_samples": 981,
+                        "attack_samples": 1000,
+                        "both_classes_present": true
+                    },
+                    "water-flow": {
+                        "accuracy": 0.9480060575466935,
+                        "balanced_accuracy": 0.9479770642201835,
+                        "precision": 0.9462686567164179,
+                        "recall": 0.951,
+                        "f1_score": 0.9486284289276808,
+                        "false_positive_rate": 0.05504587155963303,
+                        "confusion_matrix": [
+                            [
+                                927,
+                                54
+                            ],
+                            [
+                                49,
+                                951
+                            ]
+                        ],
+                        "classification_report": {
+                            "Normal": {
+                                "precision": 0.9497950819672131,
+                                "recall": 0.944954128440367,
+                                "f1-score": 0.9473684210526315,
+                                "support": 981.0
+                            },
+                            "Attack": {
+                                "precision": 0.9462686567164179,
+                                "recall": 0.951,
+                                "f1-score": 0.9486284289276808,
+                                "support": 1000.0
+                            },
+                            "accuracy": 0.9480060575466935,
+                            "macro avg": {
+                                "precision": 0.9480318693418155,
+                                "recall": 0.9479770642201835,
+                                "f1-score": 0.9479984249901562,
+                                "support": 1981.0
+                            },
+                            "weighted avg": {
+                                "precision": 0.948014958165701,
+                                "recall": 0.9480060575466935,
+                                "f1-score": 0.9480044674307483,
+                                "support": 1981.0
+                            }
+                        },
+                        "total_samples": 1981,
+                        "normal_samples": 981,
+                        "attack_samples": 1000,
+                        "both_classes_present": true
+                    }
+                },
+                "per_anomaly": {
+                    "excessive_noise": {
+                        "total_attacks": 541,
+                        "detected_attacks": 525,
+                        "missed_attacks": 16,
+                        "detection_rate": 0.9704251386321626,
+                        "miss_rate": 0.029574861367837338
+                    },
+                    "gradual_drift": {
+                        "total_attacks": 446,
+                        "detected_attacks": 222,
+                        "missed_attacks": 224,
+                        "detection_rate": 0.4977578475336323,
+                        "miss_rate": 0.5022421524663677
+                    },
+                    "sensor_manipulation": {
+                        "total_attacks": 447,
+                        "detected_attacks": 324,
+                        "missed_attacks": 123,
+                        "detection_rate": 0.7248322147651006,
+                        "miss_rate": 0.2751677852348993
+                    },
+                    "spike": {
+                        "total_attacks": 640,
+                        "detected_attacks": 640,
+                        "missed_attacks": 0,
+                        "detection_rate": 1.0,
+                        "miss_rate": 0.0
+                    },
+                    "stuck_sensor": {
+                        "total_attacks": 443,
+                        "detected_attacks": 202,
+                        "missed_attacks": 241,
+                        "detection_rate": 0.45598194130925507,
+                        "miss_rate": 0.5440180586907449
+                    },
+                    "sudden_drop": {
+                        "total_attacks": 483,
+                        "detected_attacks": 327,
+                        "missed_attacks": 156,
+                        "detection_rate": 0.6770186335403726,
+                        "miss_rate": 0.32298136645962733
+                    }
+                },
+                "per_sensor_anomaly": {
+                    "temperature": {
+                        "excessive_noise": {
+                            "total_attacks": 49,
+                            "detected_attacks": 39,
+                            "missed_attacks": 10,
+                            "detection_rate": 0.7959183673469388,
+                            "miss_rate": 0.20408163265306123
+                        },
+                        "gradual_drift": {
+                            "total_attacks": 272,
+                            "detected_attacks": 170,
+                            "missed_attacks": 102,
+                            "detection_rate": 0.625,
+                            "miss_rate": 0.375
+                        },
+                        "sensor_manipulation": {
+                            "total_attacks": 134,
+                            "detected_attacks": 95,
+                            "missed_attacks": 39,
+                            "detection_rate": 0.7089552238805971,
+                            "miss_rate": 0.291044776119403
+                        },
+                        "spike": {
+                            "total_attacks": 79,
+                            "detected_attacks": 79,
+                            "missed_attacks": 0,
+                            "detection_rate": 1.0,
+                            "miss_rate": 0.0
+                        },
+                        "stuck_sensor": {
+                            "total_attacks": 231,
+                            "detected_attacks": 135,
+                            "missed_attacks": 96,
+                            "detection_rate": 0.5844155844155844,
+                            "miss_rate": 0.4155844155844156
+                        },
+                        "sudden_drop": {
+                            "total_attacks": 235,
+                            "detected_attacks": 232,
+                            "missed_attacks": 3,
+                            "detection_rate": 0.9872340425531915,
+                            "miss_rate": 0.01276595744680851
+                        }
+                    },
+                    "pressure": {
+                        "excessive_noise": {
+                            "total_attacks": 275,
+                            "detected_attacks": 272,
+                            "missed_attacks": 3,
+                            "detection_rate": 0.9890909090909091,
+                            "miss_rate": 0.01090909090909091
+                        },
+                        "gradual_drift": {
+                            "total_attacks": 123,
+                            "detected_attacks": 13,
+                            "missed_attacks": 110,
+                            "detection_rate": 0.10569105691056911,
+                            "miss_rate": 0.8943089430894309
+                        },
+                        "sensor_manipulation": {
+                            "total_attacks": 71,
+                            "detected_attacks": 6,
+                            "missed_attacks": 65,
+                            "detection_rate": 0.08450704225352113,
+                            "miss_rate": 0.9154929577464789
+                        },
+                        "spike": {
+                            "total_attacks": 210,
+                            "detected_attacks": 210,
+                            "missed_attacks": 0,
+                            "detection_rate": 1.0,
+                            "miss_rate": 0.0
+                        },
+                        "stuck_sensor": {
+                            "total_attacks": 131,
+                            "detected_attacks": 1,
+                            "missed_attacks": 130,
+                            "detection_rate": 0.007633587786259542,
+                            "miss_rate": 0.9923664122137404
+                        },
+                        "sudden_drop": {
+                            "total_attacks": 190,
+                            "detected_attacks": 37,
+                            "missed_attacks": 153,
+                            "detection_rate": 0.19473684210526315,
+                            "miss_rate": 0.8052631578947368
+                        }
+                    },
+                    "water-flow": {
+                        "excessive_noise": {
+                            "total_attacks": 217,
+                            "detected_attacks": 214,
+                            "missed_attacks": 3,
+                            "detection_rate": 0.9861751152073732,
+                            "miss_rate": 0.013824884792626729
+                        },
+                        "gradual_drift": {
+                            "total_attacks": 51,
+                            "detected_attacks": 39,
+                            "missed_attacks": 12,
+                            "detection_rate": 0.7647058823529411,
+                            "miss_rate": 0.23529411764705882
+                        },
+                        "sensor_manipulation": {
+                            "total_attacks": 242,
+                            "detected_attacks": 223,
+                            "missed_attacks": 19,
+                            "detection_rate": 0.9214876033057852,
+                            "miss_rate": 0.07851239669421488
+                        },
+                        "spike": {
+                            "total_attacks": 351,
+                            "detected_attacks": 351,
+                            "missed_attacks": 0,
+                            "detection_rate": 1.0,
+                            "miss_rate": 0.0
+                        },
+                        "stuck_sensor": {
+                            "total_attacks": 81,
+                            "detected_attacks": 66,
+                            "missed_attacks": 15,
+                            "detection_rate": 0.8148148148148148,
+                            "miss_rate": 0.18518518518518517
+                        },
+                        "sudden_drop": {
+                            "total_attacks": 58,
+                            "detected_attacks": 58,
+                            "missed_attacks": 0,
+                            "detection_rate": 1.0,
+                            "miss_rate": 0.0
+                        }
+                    }
+                }
+            },
+            "training_time_seconds": 26.29856970000037,
+            "inference": {
+                "batch_inference_seconds": 9.063679700000648,
+                "average_batch_ms_per_sample": 1.5251017499580428,
+                "median_single_sample_ms": 2.8761000003214576,
+                "batch_repetitions": 5,
+                "single_sample_repetitions": 100
+            },
+            "model_file": "svm_sensor_model.pkl",
+            "model_size_bytes": 2077997,
+            "model_parameters": {
+                "memory": null,
+                "steps": [
+                    [
+                        "scaler",
+                        "StandardScaler()"
+                    ],
+                    [
+                        "classifier",
+                        "SVC(class_weight='balanced', random_state=42)"
+                    ]
+                ],
+                "transform_input": null,
+                "verbose": false,
+                "scaler": "StandardScaler()",
+                "classifier": "SVC(class_weight='balanced', random_state=42)",
+                "scaler__copy": true,
+                "scaler__with_mean": true,
+                "scaler__with_std": true,
+                "classifier__C": 1.0,
+                "classifier__break_ties": false,
+                "classifier__cache_size": 200,
+                "classifier__class_weight": "balanced",
+                "classifier__coef0": 0.0,
+                "classifier__decision_function_shape": "ovr",
+                "classifier__degree": 3,
+                "classifier__gamma": "scale",
+                "classifier__kernel": "rbf",
+                "classifier__max_iter": -1,
+                "classifier__probability": "deprecated",
+                "classifier__random_state": 42,
+                "classifier__shrinking": true,
+                "classifier__tol": 0.001,
+                "classifier__verbose": false
+            }
+        }
+    }
+}

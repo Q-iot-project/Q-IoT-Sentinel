@@ -1,0 +1,475 @@
+{
+    "experiment": "Sensor ML Resource Benchmark",
+    "dataset": {
+        "filename": "sensor_dataset_v2.csv",
+        "sha256": "0cc86cd3f0ec78f2f2713dee06de1638993f3aa789600e1df235cbcc188d771e",
+        "total_records": 30000
+    },
+    "environment": {
+        "python": "3.13.5",
+        "platform": "Windows-10-10.0.19045-SP0",
+        "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+        "logical_cpu_count": 4,
+        "physical_cpu_count": 2,
+        "total_ram_mib": 16259.20703125,
+        "psutil": "7.2.2",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "scikit_learn": "1.9.1"
+    },
+    "settings": {
+        "repetitions": 3,
+        "minimum_inference_seconds": 5.0,
+        "memory_sampling_interval_seconds": 0.01
+    },
+    "split": {
+        "training_runs": [
+            "31f05413-aba7-5b76-949a-ffb57a7df85d",
+            "5b82b1e2-6715-59a2-b478-732c2a13c254",
+            "be8a69cb-a3e1-5bce-9179-f592d324bb36",
+            "d7e810dd-78b3-5287-b8f6-249685546d29"
+        ],
+        "testing_runs": [
+            "406761c2-c84d-5d28-ad3a-2b0085e297ec"
+        ],
+        "training_samples": 23772,
+        "testing_samples": 5943,
+        "number_of_features": 22,
+        "run_overlap": 0,
+        "sequence_overlap": 0
+    },
+    "limitations": [
+        "Memory measurements represent process-wide RSS.",
+        "Short memory peaks may be missed.",
+        "CPU usage can exceed 100 percent.",
+        "Models are benchmarked in the same process.",
+        "Short CPU measurements may have limited resolution.",
+        "Feature extraction and network latency are excluded."
+    ],
+    "models": {
+        "Random Forest": {
+            "training_measurements": [
+                {
+                    "elapsed_seconds": 3.032629999999699,
+                    "cpu_time_seconds": 10.21875,
+                    "process_cpu_percent": 336.95999841724887,
+                    "normalized_cpu_percent": 84.23999960431222,
+                    "baseline_rss_mib": 163.5,
+                    "peak_sampled_rss_mib": 183.58984375,
+                    "additional_sampled_rss_mib": 20.08984375
+                },
+                {
+                    "elapsed_seconds": 2.814094600000317,
+                    "cpu_time_seconds": 10.125,
+                    "process_cpu_percent": 359.7960068577247,
+                    "normalized_cpu_percent": 89.94900171443118,
+                    "baseline_rss_mib": 163.40625,
+                    "peak_sampled_rss_mib": 183.63671875,
+                    "additional_sampled_rss_mib": 20.23046875
+                },
+                {
+                    "elapsed_seconds": 2.8503553999998985,
+                    "cpu_time_seconds": 10.140625,
+                    "process_cpu_percent": 355.76703873490163,
+                    "normalized_cpu_percent": 88.94175968372541,
+                    "baseline_rss_mib": 163.5546875,
+                    "peak_sampled_rss_mib": 183.578125,
+                    "additional_sampled_rss_mib": 20.0234375
+                }
+            ],
+            "inference_measurements": [
+                {
+                    "elapsed_seconds": 5.0988205000012385,
+                    "cpu_time_seconds": 11.296875,
+                    "process_cpu_percent": 221.55859379629575,
+                    "normalized_cpu_percent": 55.38964844907394,
+                    "baseline_rss_mib": 175.5078125,
+                    "peak_sampled_rss_mib": 177.57421875,
+                    "additional_sampled_rss_mib": 2.06640625,
+                    "batches": 48,
+                    "total_predictions": 285264,
+                    "predictions_per_second": 55947.056775175886,
+                    "average_batch_ms": 106.22542708335914,
+                    "average_ms_per_prediction": 0.017874041238996993
+                },
+                {
+                    "elapsed_seconds": 5.052516600000672,
+                    "cpu_time_seconds": 11.5,
+                    "process_cpu_percent": 227.6093462018209,
+                    "normalized_cpu_percent": 56.902336550455225,
+                    "baseline_rss_mib": 175.62109375,
+                    "peak_sampled_rss_mib": 177.71484375,
+                    "additional_sampled_rss_mib": 2.09375,
+                    "batches": 44,
+                    "total_predictions": 261492,
+                    "predictions_per_second": 51754.80274522309,
+                    "average_batch_ms": 114.82992272728801,
+                    "average_ms_per_prediction": 0.019321878298382635
+                },
+                {
+                    "elapsed_seconds": 5.018346900000324,
+                    "cpu_time_seconds": 11.734375,
+                    "process_cpu_percent": 233.8294907432414,
+                    "normalized_cpu_percent": 58.45737268581035,
+                    "baseline_rss_mib": 175.70703125,
+                    "peak_sampled_rss_mib": 177.66796875,
+                    "additional_sampled_rss_mib": 1.9609375,
+                    "batches": 40,
+                    "total_predictions": 237720,
+                    "predictions_per_second": 47370.18080595119,
+                    "average_batch_ms": 125.4586725000081,
+                    "average_ms_per_prediction": 0.02111032685512504
+                }
+            ],
+            "training_summary": {
+                "elapsed_seconds": {
+                    "median": 2.8503553999998985,
+                    "mean": 2.899026666666638,
+                    "std": 0.11711575219598411,
+                    "min": 2.814094600000317,
+                    "max": 3.032629999999699
+                },
+                "cpu_time_seconds": {
+                    "median": 10.140625,
+                    "mean": 10.161458333333334,
+                    "std": 0.05022734771350497,
+                    "min": 10.125,
+                    "max": 10.21875
+                },
+                "process_cpu_percent": {
+                    "median": 355.76703873490163,
+                    "mean": 350.84101466995844,
+                    "std": 12.188933718322975,
+                    "min": 336.95999841724887,
+                    "max": 359.7960068577247
+                },
+                "normalized_cpu_percent": {
+                    "median": 88.94175968372541,
+                    "mean": 87.71025366748961,
+                    "std": 3.0472334295807437,
+                    "min": 84.23999960431222,
+                    "max": 89.94900171443118
+                },
+                "baseline_rss_mib": {
+                    "median": 163.5,
+                    "mean": 163.48697916666666,
+                    "std": 0.07507049638228945,
+                    "min": 163.40625,
+                    "max": 163.5546875
+                },
+                "peak_sampled_rss_mib": {
+                    "median": 183.58984375,
+                    "mean": 183.6015625,
+                    "std": 0.031004898176538172,
+                    "min": 183.578125,
+                    "max": 183.63671875
+                },
+                "additional_sampled_rss_mib": {
+                    "median": 20.08984375,
+                    "mean": 20.114583333333332,
+                    "std": 0.10570960153538955,
+                    "min": 20.0234375,
+                    "max": 20.23046875
+                }
+            },
+            "inference_summary": {
+                "elapsed_seconds": {
+                    "median": 5.052516600000672,
+                    "mean": 5.056561333334078,
+                    "std": 0.04038898333804113,
+                    "min": 5.018346900000324,
+                    "max": 5.0988205000012385
+                },
+                "cpu_time_seconds": {
+                    "median": 11.5,
+                    "mean": 11.510416666666666,
+                    "std": 0.2189359328852469,
+                    "min": 11.296875,
+                    "max": 11.734375
+                },
+                "process_cpu_percent": {
+                    "median": 227.6093462018209,
+                    "mean": 227.66581024711934,
+                    "std": 6.1356433331761195,
+                    "min": 221.55859379629575,
+                    "max": 233.8294907432414
+                },
+                "normalized_cpu_percent": {
+                    "median": 56.902336550455225,
+                    "mean": 56.916452561779835,
+                    "std": 1.5339108332940299,
+                    "min": 55.38964844907394,
+                    "max": 58.45737268581035
+                },
+                "baseline_rss_mib": {
+                    "median": 175.62109375,
+                    "mean": 175.61197916666666,
+                    "std": 0.09992164084869619,
+                    "min": 175.5078125,
+                    "max": 175.70703125
+                },
+                "peak_sampled_rss_mib": {
+                    "median": 177.66796875,
+                    "mean": 177.65234375,
+                    "std": 0.071602745233685,
+                    "min": 177.57421875,
+                    "max": 177.71484375
+                },
+                "additional_sampled_rss_mib": {
+                    "median": 2.06640625,
+                    "mean": 2.0403645833333335,
+                    "std": 0.07013142192445433,
+                    "min": 1.9609375,
+                    "max": 2.09375
+                },
+                "batches": {
+                    "median": 44.0,
+                    "mean": 44.0,
+                    "std": 4.0,
+                    "min": 40.0,
+                    "max": 48.0
+                },
+                "total_predictions": {
+                    "median": 261492.0,
+                    "mean": 261492.0,
+                    "std": 23772.0,
+                    "min": 237720.0,
+                    "max": 285264.0
+                },
+                "predictions_per_second": {
+                    "median": 51754.80274522309,
+                    "mean": 51690.68010878339,
+                    "std": 4288.797515882979,
+                    "min": 47370.18080595119,
+                    "max": 55947.056775175886
+                },
+                "average_batch_ms": {
+                    "median": 114.82992272728801,
+                    "mean": 115.50467410355175,
+                    "std": 9.634360351320138,
+                    "min": 106.22542708335914,
+                    "max": 125.4586725000081
+                },
+                "average_ms_per_prediction": {
+                    "median": 0.019321878298382635,
+                    "mean": 0.019435415464168222,
+                    "std": 0.0016211274358607006,
+                    "min": 0.017874041238996993,
+                    "max": 0.02111032685512504
+                }
+            }
+        },
+        "SVM": {
+            "training_measurements": [
+                {
+                    "elapsed_seconds": 23.420977499999935,
+                    "cpu_time_seconds": 23.09375,
+                    "process_cpu_percent": 98.60284439451796,
+                    "normalized_cpu_percent": 24.65071109862949,
+                    "baseline_rss_mib": 163.453125,
+                    "peak_sampled_rss_mib": 388.671875,
+                    "additional_sampled_rss_mib": 225.21875
+                },
+                {
+                    "elapsed_seconds": 19.83278369999971,
+                    "cpu_time_seconds": 19.828125,
+                    "process_cpu_percent": 99.97651010533781,
+                    "normalized_cpu_percent": 24.994127526334452,
+                    "baseline_rss_mib": 166.4765625,
+                    "peak_sampled_rss_mib": 390.53125,
+                    "additional_sampled_rss_mib": 224.0546875
+                },
+                {
+                    "elapsed_seconds": 21.100002099999983,
+                    "cpu_time_seconds": 21.109375,
+                    "process_cpu_percent": 100.04442132259322,
+                    "normalized_cpu_percent": 25.011105330648306,
+                    "baseline_rss_mib": 166.17578125,
+                    "peak_sampled_rss_mib": 391.0859375,
+                    "additional_sampled_rss_mib": 224.91015625
+                }
+            ],
+            "inference_measurements": [
+                {
+                    "elapsed_seconds": 8.518477900001017,
+                    "cpu_time_seconds": 8.515625,
+                    "process_cpu_percent": 99.96650927507817,
+                    "normalized_cpu_percent": 24.99162731876954,
+                    "baseline_rss_mib": 168.140625,
+                    "peak_sampled_rss_mib": 170.32421875,
+                    "additional_sampled_rss_mib": 2.18359375,
+                    "batches": 1,
+                    "total_predictions": 5943,
+                    "predictions_per_second": 697.6598483632024,
+                    "average_batch_ms": 8518.477900001017,
+                    "average_ms_per_prediction": 1.4333632677100818
+                },
+                {
+                    "elapsed_seconds": 8.417953699999998,
+                    "cpu_time_seconds": 8.4375,
+                    "process_cpu_percent": 100.23219776084063,
+                    "normalized_cpu_percent": 25.05804944021016,
+                    "baseline_rss_mib": 167.78125,
+                    "peak_sampled_rss_mib": 169.96484375,
+                    "additional_sampled_rss_mib": 2.18359375,
+                    "batches": 1,
+                    "total_predictions": 5943,
+                    "predictions_per_second": 705.9910533839122,
+                    "average_batch_ms": 8417.953699999998,
+                    "average_ms_per_prediction": 1.4164485445061414
+                },
+                {
+                    "elapsed_seconds": 8.75488889999906,
+                    "cpu_time_seconds": 8.78125,
+                    "process_cpu_percent": 100.30110147943674,
+                    "normalized_cpu_percent": 25.075275369859185,
+                    "baseline_rss_mib": 168.46484375,
+                    "peak_sampled_rss_mib": 170.61328125,
+                    "additional_sampled_rss_mib": 2.1484375,
+                    "batches": 1,
+                    "total_predictions": 5943,
+                    "predictions_per_second": 678.8207215285894,
+                    "average_batch_ms": 8754.88889999906,
+                    "average_ms_per_prediction": 1.4731430085813662
+                }
+            ],
+            "training_summary": {
+                "elapsed_seconds": {
+                    "median": 21.100002099999983,
+                    "mean": 21.451254433333208,
+                    "std": 1.8197025410335732,
+                    "min": 19.83278369999971,
+                    "max": 23.420977499999935
+                },
+                "cpu_time_seconds": {
+                    "median": 21.109375,
+                    "mean": 21.34375,
+                    "std": 1.645380014046907,
+                    "min": 19.828125,
+                    "max": 23.09375
+                },
+                "process_cpu_percent": {
+                    "median": 99.97651010533781,
+                    "mean": 99.54125860748299,
+                    "std": 0.8133996002447824,
+                    "min": 98.60284439451796,
+                    "max": 100.04442132259322
+                },
+                "normalized_cpu_percent": {
+                    "median": 24.994127526334452,
+                    "mean": 24.885314651870747,
+                    "std": 0.2033499000611956,
+                    "min": 24.65071109862949,
+                    "max": 25.011105330648306
+                },
+                "baseline_rss_mib": {
+                    "median": 166.17578125,
+                    "mean": 165.36848958333334,
+                    "std": 1.6655580012127003,
+                    "min": 163.453125,
+                    "max": 166.4765625
+                },
+                "peak_sampled_rss_mib": {
+                    "median": 390.53125,
+                    "mean": 390.0963541666667,
+                    "std": 1.2644268376875678,
+                    "min": 388.671875,
+                    "max": 391.0859375
+                },
+                "additional_sampled_rss_mib": {
+                    "median": 224.91015625,
+                    "mean": 224.72786458333334,
+                    "std": 0.6030614104538988,
+                    "min": 224.0546875,
+                    "max": 225.21875
+                }
+            },
+            "inference_summary": {
+                "elapsed_seconds": {
+                    "median": 8.518477900001017,
+                    "mean": 8.563773500000025,
+                    "std": 0.17297427781047234,
+                    "min": 8.417953699999998,
+                    "max": 8.75488889999906
+                },
+                "cpu_time_seconds": {
+                    "median": 8.515625,
+                    "mean": 8.578125,
+                    "std": 0.1801962905417312,
+                    "min": 8.4375,
+                    "max": 8.78125
+                },
+                "process_cpu_percent": {
+                    "median": 100.23219776084063,
+                    "mean": 100.16660283845185,
+                    "std": 0.17667769012180162,
+                    "min": 99.96650927507817,
+                    "max": 100.30110147943674
+                },
+                "normalized_cpu_percent": {
+                    "median": 25.05804944021016,
+                    "mean": 25.041650709612963,
+                    "std": 0.044169422530450406,
+                    "min": 24.99162731876954,
+                    "max": 25.075275369859185
+                },
+                "baseline_rss_mib": {
+                    "median": 168.140625,
+                    "mean": 168.12890625,
+                    "std": 0.3419475114486688,
+                    "min": 167.78125,
+                    "max": 168.46484375
+                },
+                "peak_sampled_rss_mib": {
+                    "median": 170.32421875,
+                    "mean": 170.30078125,
+                    "std": 0.3248534825983092,
+                    "min": 169.96484375,
+                    "max": 170.61328125
+                },
+                "additional_sampled_rss_mib": {
+                    "median": 2.18359375,
+                    "mean": 2.171875,
+                    "std": 0.02029747040119778,
+                    "min": 2.1484375,
+                    "max": 2.18359375
+                },
+                "batches": {
+                    "median": 1.0,
+                    "mean": 1.0,
+                    "std": 0.0,
+                    "min": 1.0,
+                    "max": 1.0
+                },
+                "total_predictions": {
+                    "median": 5943.0,
+                    "mean": 5943.0,
+                    "std": 0.0,
+                    "min": 5943.0,
+                    "max": 5943.0
+                },
+                "predictions_per_second": {
+                    "median": 697.6598483632024,
+                    "mean": 694.157207758568,
+                    "std": 13.919701925185683,
+                    "min": 678.8207215285894,
+                    "max": 705.9910533839122
+                },
+                "average_batch_ms": {
+                    "median": 8518.477900001017,
+                    "mean": 8563.773500000025,
+                    "std": 172.97427781047236,
+                    "min": 8417.953699999998,
+                    "max": 8754.88889999906
+                },
+                "average_ms_per_prediction": {
+                    "median": 1.4333632677100818,
+                    "mean": 1.440984940265863,
+                    "std": 0.029105549017410734,
+                    "min": 1.4164485445061414,
+                    "max": 1.4731430085813662
+                }
+            }
+        }
+    }
+}

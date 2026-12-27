@@ -1,0 +1,43 @@
+{
+    "model": "Classical RBF Kernel SVM",
+    "random_seed": 42,
+    "training_samples": 200,
+    "testing_samples": 100,
+    "features": 4,
+    "accuracy": 0.8,
+    "balanced_accuracy": 0.6078431372549019,
+    "precision": 0.8823529411764706,
+    "recall": 0.8823529411764706,
+    "f1_score": 0.8823529411764706,
+    "false_positive_rate": 0.6666666666666666,
+    "training_time_seconds": 0.00421589999950811,
+    "inference_time_seconds": 0.0019737000002351124,
+    "inference_ms_per_sample": 0.019737000002351124,
+    "confusion_matrix": [
+        [
+            5,
+            10
+        ],
+        [
+            10,
+            75
+        ]
+    ],
+    "parameters": {
+        "C": 1.0,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": "balanced",
+        "coef0": 0.0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "rbf",
+        "max_iter": -1,
+        "probability": "deprecated",
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+    }
+}
