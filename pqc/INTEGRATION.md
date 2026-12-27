@@ -289,3 +289,30 @@ and require team coordination.
 
 - Python unittest:
   https://docs.python.org/3/library/unittest.html
+
+## 16. Reproduce the signed telemetry envelope benchmark
+
+From the project root, use Python 3.12 with the pinned PQC requirements.
+The cross-module test additionally imports FastAPI, Pydantic and python-dotenv
+from the backend environment. Use a clean virtual environment.
+
+    python -m pip install -r pqc/requirements.txt -r backend/requirements.txt
+    python -m unittest pqc.test_pqc pqc.test_integration pqc.test_envelope
+    python -m pqc.benchmark_envelope
+
+The last command replaces frontend/src/envelope_results.json with aggregate
+measurements and environment metadata. Review changes before committing.
+Each of three v0.2 fixtures uses the simulator HMAC function, a fresh
+in-memory test key and a fixed synthetic timestamp. Never submit these
+fixtures to a live ingestion endpoint. The cross-module test checks the
+recovered model and backend HMAC validator with a temporary key lookup.
+It does not exercise freshness checks, replay handling, MQTT or PostgreSQL.
+
+Each sensor has 5 warmups and 100 measured in-process round trips.
+Timing includes protection, compact JSON encoding and decoding, recovery
+and verification. It excludes long-term key generation, initial HMAC creation,
+transport and persistence. The table reports mean, median and nearest-rank
+p95 in milliseconds. Overhead is compact JSON envelope bytes including
+Base64 minus serialized signed telemetry bytes. It excludes network framing.
+The preview leaves the team's MQTT schema unchanged. Live receiver and
+key provisioning decisions require team review before deployment.

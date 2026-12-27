@@ -38,13 +38,14 @@ readiness.
 From the repository root:
 
     cd frontend
-    npm install
+    npm ci
     npm run dev
 
 Open the URL printed by Vite.
 
 ## Development Checks
 
+    node --test tests/dashboard.test.mjs
     npm run lint
     npm run build
 
@@ -59,16 +60,39 @@ interpreted as actual experimental results.
 
 ### API Mode
 
-Copy .env.example to .env.local and configure approved
-dashboard-facing API URLs.
+For the isolated demo, start Docker Desktop with Linux containers.
+From the project root run `python scripts/demo_ai.py`. Open
+http://127.0.0.1:5174, select API and enable Auto refresh. Check
+Devices and Readings first, then AI Intelligence. A sensor prediction
+requires 20 consecutive samples. Network examples use offline inputs.
+Stop with Ctrl+C. Use `python scripts/demo_ai.py --check` for a smoke test.
 
-The frontend currently accepts JSON arrays or a JSON
-object containing a records array.
+For standalone Vite development use http://127.0.0.1:5173 and a separately
+running FastAPI on 127.0.0.1:8000. Set BACKEND_API_TOKEN in the repository
+root .env to match FastAPI and restart Vite. The development proxy adds
+X-Backend-Token server-side on these GET routes:
 
-Final response schemas require team confirmation.
+- /api/devices
+- /api/readings
+- /api/detections (optional source=sensor or source=network)
 
-Do not expose device credentials, authentication tokens,
-HMAC keys or private cryptographic keys to the frontend.
+Keep the three URLs blank for Vite defaults. For a built deployment,
+configure approved URLs at build time and arrange server-side authentication.
+Never place a secret in a VITE_ variable or browser code.
+Responses can be arrays, records wrappers or section arrays.
+Security event and alert feeds and online metrics require separately
+approved endpoints. An unconfigured feed says nothing about attack counts.
+Never treat prediction scores as calibrated probabilities or confirmed alerts.
+
+### Research results
+
+src/evaluation.json is a snapshot from
+[the detection experiments](https://github.com/Q-iot-project/Q-IoT-Sentinel/tree/4af31eedbffe917ed048d2ec596461ac52f47c62/detection).
+Each group records its source file. Compare rows within a group only.
+The repeated SVM comparison uses summary means. Other groups use the
+reported model results. Times are batch seconds converted to milliseconds.
+Missing metrics remain unavailable. These results do not establish general
+quantum advantage. The dashboard does not retrain models during refresh.
 
 ## Integration Contract
 
@@ -102,17 +126,11 @@ shared contract approval.
 
 ## Post-Quantum Cryptography
 
-Planned experimental algorithms:
-
-- ML-KEM: NIST FIPS 203
-- ML-DSA: NIST FIPS 204
-- AES-GCM: NIST SP 800-38D
-
-Benchmark tables are prepared for measured latency,
-input size, output size and data overhead.
-
-Cryptographic implementation and experimental
-validation remain separate integration tasks.
+The lab uses ML-KEM-768, HKDF-SHA256, ML-DSA-65 and AES-256-GCM.
+The original operation snapshot and the JSON envelope snapshot measure
+different workloads. See [method and reproduction](../pqc/INTEGRATION.md).
+The local snapshots do not indicate that MQTT traffic uses PQC.
+An explicitly configured benchmark API failure is shown as an error.
 
 ## Project Status
 

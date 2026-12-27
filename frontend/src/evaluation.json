@@ -1,0 +1,80 @@
+{
+  "commit": "4af31eedbffe917ed048d2ec596461ac52f47c62",
+  "groups": [
+    {
+      "file": "detection/quantum_ml/repeated_experiment_results.json",
+      "rows": [
+        {
+          "model": "Classical RBF SVM",
+          "accuracy": 0.592,
+          "balanced_accuracy": 0.6447058823529411,
+          "precision": 0.9261239369569658,
+          "recall": 0.5694117647058823,
+          "f1_score": 0.691318290134564,
+          "false_positive_rate": 0.27999999999999997,
+          "batch_ms": 1.9213599998693098
+        },
+        {
+          "model": "Quantum kernel SVM",
+          "accuracy": 0.764,
+          "balanced_accuracy": 0.7678431372549019,
+          "precision": 0.9513048552754435,
+          "recall": 0.7623529411764707,
+          "f1_score": 0.844373723387006,
+          "false_positive_rate": 0.22666666666666666,
+          "batch_ms": 1047.8708000000552
+        }
+      ]
+    },
+    {
+      "file": "detection/sensor_ml/results/sensor_model_results.json",
+      "rows": [
+        {
+          "model": "Random Forest",
+          "accuracy": 0.9515396264512872,
+          "balanced_accuracy": 0.951609412164458,
+          "precision": 0.9590385917400135,
+          "recall": 0.9443333333333334,
+          "f1_score": 0.9516291568693316,
+          "false_positive_rate": 0.04111450900441726,
+          "batch_ms": 91.07169999879261
+        },
+        {
+          "model": "SVM",
+          "accuracy": 0.8487295978462056,
+          "balanced_accuracy": 0.8497179748555895,
+          "precision": 0.9415720891130728,
+          "recall": 0.7466666666666667,
+          "f1_score": 0.8328685629299126,
+          "false_positive_rate": 0.0472307169554876,
+          "batch_ms": 9063.679700000648
+        }
+      ]
+    },
+    {
+      "file": "detection/evaluation/classical_results.json",
+      "rows": [
+        {
+          "model": "Random Forest",
+          "accuracy": 0.9906527249683144,
+          "balanced_accuracy": null,
+          "precision": 0.9960921354225378,
+          "recall": 0.9928464419475656,
+          "f1_score": 0.994466640406655,
+          "false_positive_rate": 0.02139917695473251,
+          "batch_ms": 91.68079999972178
+        },
+        {
+          "model": "Linear SVM",
+          "accuracy": 0.6699302915082382,
+          "balanced_accuracy": null,
+          "precision": 0.979165440527338,
+          "recall": 0.6231086142322098,
+          "f1_score": 0.7615756105376393,
+          "false_positive_rate": 0.0728395061728395,
+          "batch_ms": 3.7628999998560175
+        }
+      ]
+    }
+  ]
+}

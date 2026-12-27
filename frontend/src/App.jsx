@@ -19,6 +19,8 @@ import {
   exportCsv
 } from './api'
 
+import evaluation from './evaluation.json'
+import envelope from './envelope_results.json'
 import './App.css'
 
 const navigation = [
@@ -218,6 +220,7 @@ const deviceColumns = [
 ]
 
 const telemetryColumns = [
+  { key: 'id', label: 'Reading ID' },
   { key: 'device_id', label: 'Device' },
   { key: 'sensor_id', label: 'Sensor' },
   { key: 'sensor_type', label: 'Type' },
@@ -248,14 +251,14 @@ const alertColumns = [
 ]
 
 const predictionColumns = [
-  { key: 'prediction_id', label: 'Prediction ID' },
+  badgeColumn('prediction', 'Prediction'),
   { key: 'source', label: 'Source' },
   { key: 'telemetry_id', label: 'Reading ID' },
   { key: 'device_id', label: 'Device' },
   { key: 'input_event_id', label: 'Input Event' },
   { key: 'model_type', label: 'Model' },
   { key: 'model_version', label: 'Version' },
-  badgeColumn('prediction', 'Prediction'),
+  { key: 'prediction_id', label: 'Prediction ID' },
   { key: 'score', label: 'Score' },
   { key: 'score_type', label: 'Score Type' },
   timestampColumn
@@ -403,6 +406,67 @@ function SensorCard({ device, records }) {
           : 'No readings available'}
       </small>
     </article>
+  )
+}
+
+const experiments = [
+  ['ML vs QML', 'Five paired runs on Edge-IIoTset · 200 training and 100 test samples per run · four features',
+    'Four simulated qubits. The subsets may overlap. These results do not establish a general quantum advantage.'],
+  ['Sensors', 'Synthetic dataset V2 · 5,943 test windows · 22 features',
+    'One simulation run was held out. Performance on factory equipment is unknown.'],
+  ['Network', 'Edge-IIoTset · 31,560 test samples · 42 features',
+    'Network classification uses a separate input format from the sensor model.']
+]
+
+const measures = [
+  ['accuracy', 'Accuracy'], ['balanced_accuracy', 'Balanced accuracy'],
+  ['precision', 'Precision'], ['recall', 'Recall'], ['f1_score', 'F1-score'],
+  ['false_positive_rate', 'False positive rate'], ['batch_ms', 'Batch inference']
+]
+
+function ResearchResults() {
+  const [index, setIndex] = useState(0)
+  const [name, description, note] = experiments[index]
+  const { rows, file } = evaluation.groups[index]
+  const sourceUrl = 'https://github.com/Q-iot-project/Q-IoT-Sentinel/blob/' +
+    evaluation.commit + '/' + file
+
+  return (
+    <Panel title="Recorded experiments" subtitle={description}
+      action={<button className="button subtle" onClick={() =>
+        exportCsv('research-' + file.split('/').pop().replace('.json', '.csv'),
+          rows, Object.keys(rows[0]))}>Export CSV</button>}>
+      <div className="segmented research-switch">
+        {experiments.map(([label], i) => (
+          <button key={label} aria-pressed={name === label}
+            className={i === index ? 'selected' : ''} onClick={() => setIndex(i)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="research-grid">
+        <div className="research-key">Metric</div>
+        {rows.map(row => <strong key={row.model}>{row.model}</strong>)}
+        {measures.map(([key, label]) => (
+          <div key={key} className="research-row">
+            <span>{label}</span>
+            {rows.map(row => {
+              const value = row[key]
+              const time = key === 'batch_ms'
+              return <div key={row.model}>
+                {value == null ? '—' : time
+                  ? value.toFixed(2) + ' ms' : (value * 100).toFixed(2) + '%'}
+                {!time && value != null &&
+                  <div className="research-track"><div style={{ width: value * 100 + '%' }} /></div>}
+              </div>
+            })}
+          </div>
+        ))}
+      </div>
+      <p className="muted">{note} Lower false positive rates and shorter times are preferable.
+        {' '}<a className="research-link" href={sourceUrl} target="_blank" rel="noreferrer">View source data</a>
+      </p>
+    </Panel>
   )
 }
 
@@ -582,6 +646,10 @@ function App() {
   }
 
   function changeSource(nextSource) {
+    if (nextSource === source) return
+    setStream('All')
+    setModel('All')
+    setPrediction('All')
     setApiData({})
     setStatuses({})
     setErrors({})
@@ -687,9 +755,9 @@ function App() {
 
         <div className="metric-grid">
           <Metric
-            label="Configured Devices"
-            value="03"
-            detail="Shared simulator configuration"
+            label="Registered Devices"
+            value={ready('devices') ? devices.length : '—'}
+            detail={isDemo ? 'Simulated device list' : 'Backend registry'}
             icon="cpu"
             color="#22d3ee"
           />
@@ -792,7 +860,7 @@ function App() {
               </div>
               <div>
                 <span>PQC experiments</span>
-                <Badge>Pending</Badge>
+                <Badge>Local results</Badge>
               </div>
             </div>
           </Panel>
@@ -1073,40 +1141,23 @@ function App() {
           description="Classical machine learning and quantum machine learning evaluation."
         />
 
-        <div className="two-column">
-          {['Classical ML', 'Quantum ML'].map((name, i) => (
-            <div className="model-card" key={name}>
-              <div className="metric-icon"
-                style={{ '--accent': i ? '#a78bfa' : '#22d3ee' }}>
-                <Icon name={i ? 'atom' : 'brain'} size={30} />
-              </div>
-              <span className="eyebrow">DETECTION ENGINE</span>
-              <h2>{name}</h2>
-              <p>
-                {i
-                  ? 'Quantum-enhanced classification research'
-                  : 'Classical classification baseline'}
-              </p>
-              <Badge>
-                {isDemo ? 'Demo' : 'Model evaluation'}
-              </Badge>
-            </div>
-          ))}
-        </div>
-
         <Panel
-          title="ML / QML Predictions"
+          title={isDemo ? 'Example predictions' : 'Random Forest predictions'}
           subtitle={isDemo
-            ? 'Illustrative outputs, not trained model predictions.'
-            : 'Model outputs are separate from simulation labels.'}
+            ? 'Illustrative outputs for testing filters.'
+            : 'Sensor predictions need 20 consecutive readings. Network examples are offline inputs. Scores are uncalibrated. Predictions are separate from security alerts.'}
+          action={<button className="button subtle" disabled={!filteredDetections.length}
+            onClick={() => downloadRows('predictions', filteredDetections, predictionColumns)}>
+            Export CSV
+          </button>}
         >
           <div className="toolbar">
-            <Filter
+            {isDemo && <Filter
               label="Model"
               value={model}
               options={['All', 'Classical ML', 'Quantum ML']}
               onChange={setModel}
-            />
+            />}
             {!isDemo && endpoints.detections === '/api/detections' && (
               <Filter
                 label="Source"
@@ -1118,7 +1169,7 @@ function App() {
             <Filter
               label="Prediction"
               value={prediction}
-              options={['All', 'Normal', 'Attack', 'Suspicious']}
+              options={isDemo ? ['All', 'Normal', 'Attack', 'Suspicious'] : ['All', 'Normal', 'Attack']}
               onChange={setPrediction}
             />
             <button
@@ -1134,15 +1185,17 @@ function App() {
           </div>
 
           {sectionState('detections',
-            <Table
-              columns={predictionColumns}
-              rows={filteredDetections}
-            />
+            detections.length
+              ? <Table columns={predictionColumns} rows={filteredDetections} />
+              : <Empty title="No predictions received">
+                  A missing result does not mean normal behavior.
+                </Empty>
           )}
         </Panel>
 
-        <Panel
-          title="Model Performance Comparison"
+        <ResearchResults />
+        {!isDemo && endpoints.mlMetrics && <Panel
+          title="Model performance from API"
           subtitle="Actual measured evaluation results only. Score scales require confirmation."
         >
           {sectionState('mlMetrics',
@@ -1158,13 +1211,14 @@ function App() {
               </Empty>
             )
           )}
-        </Panel>
+        </Panel>}
       </>
     )
   }
 
   function renderQuantum() {
-    const rows = records('pqcBenchmarks')
+    const local = isDemo || !endpoints.pqcBenchmarks
+    const rows = local ? localBenchmarkReport.benchmarks : records('pqcBenchmarks')
     const report = localBenchmarkReport
     const total = rows.reduce((sum, row) => sum + row.iterations, 0)
     const comparisons = rows.filter(row => row.algorithm === 'PQC Secure Telemetry')
@@ -1216,7 +1270,7 @@ function App() {
                 ))}
               </div>
 
-              <Badge>{isDemo ? 'Local measurements available' : 'API research mode'}</Badge>
+              <Badge>{local ? 'Local measurements' : 'API research mode'}</Badge>
 
               <a
                 className="standard-link"
@@ -1231,7 +1285,18 @@ function App() {
           ))}
         </div>
 
-        {isDemo && (
+        <Panel title="Protected JSON messages"
+          subtitle="Local experiment · signed synthetic readings · includes Base64 and JSON, excludes MQTT and database time"
+          action={<button className="button subtle" onClick={() =>
+            exportCsv('local-envelope.csv', envelope.benchmarks, benchmarkColumns.map(c => c.key))}>
+            Export CSV
+          </button>}>
+          <Table columns={benchmarkColumns} rows={envelope.benchmarks} />
+          <p className="muted">{envelope.protocol} · {envelope.environment.system} · Python {envelope.environment.python} · {formatTimestamp(envelope.generated_at)}.
+            {' '}The live simulator still uses HMAC v0.2.</p>
+        </Panel>
+
+        {local && (
           <>
             <Panel title="Local Benchmark Snapshot" subtitle="Measured locally using synthetic telemetry; not live network performance.">
               <div className="metric-grid">
@@ -1265,35 +1330,18 @@ function App() {
         )}
 
         <Panel
-          title="Cryptographic Performance Benchmarks"
-          subtitle={isDemo ? "Local measured snapshot. Byte counts include key material for primitive operations; — means unavailable or not applicable." : "API-reported latency and byte counts."}
-          action={
-            <button
-              className="button"
-              disabled={!records('pqcBenchmarks').length}
-              onClick={() => downloadRows(
-                'pqc-benchmarks',
-                records('pqcBenchmarks'),
-                benchmarkColumns
-              )}
-            >
-              <Icon name="download" size={16} />
-              Export Results
-            </button>
-          }
+          title={local ? 'Local cryptography results' : 'API cryptography results'}
+          subtitle={local ? 'Recorded on Windows. Primitive byte counts include key material. Raw totals exclude JSON framing.' : 'API-reported latency and sizes.'}
+          action={<button className="button" disabled={!rows.length}
+            onClick={() => exportCsv(local ? 'local-pqc.csv' : 'api-pqc.csv',
+              rows, benchmarkColumns.map(c => c.key))}>
+            Export Results
+          </button>}
         >
-          {sectionState('pqcBenchmarks',
-            records('pqcBenchmarks').length ? (
-              <Table
-                columns={benchmarkColumns}
-                rows={records('pqcBenchmarks')}
-              />
-            ) : (
-              <Empty title="Awaiting cryptographic experiments">
-                No measured PQC benchmark results have been imported.
-              </Empty>
-            )
-          )}
+          {local ? <Table columns={benchmarkColumns} rows={rows} /> :
+            sectionState('pqcBenchmarks', rows.length
+              ? <Table columns={benchmarkColumns} rows={rows} />
+              : <Empty title="No benchmark results returned" />)}
         </Panel>
       </>
     )
