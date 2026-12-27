@@ -1,0 +1,84 @@
+{
+    "experiment": {
+        "random_seed": 42,
+        "training_samples": 200,
+        "testing_samples": 100,
+        "features": 4,
+        "qubits": 4,
+        "matching_settings_verified": true
+    },
+    "classification_comparison": {
+        "accuracy": {
+            "classical": 0.8,
+            "quantum": 0.81,
+            "difference_percentage_points": 1.0000000000000009,
+            "better": "Quantum"
+        },
+        "balanced_accuracy": {
+            "classical": 0.6078431372549019,
+            "quantum": 0.8333333333333334,
+            "difference_percentage_points": 22.549019607843146,
+            "better": "Quantum"
+        },
+        "precision": {
+            "classical": 0.8823529411764706,
+            "quantum": 0.9714285714285714,
+            "difference_percentage_points": 8.907563025210086,
+            "better": "Quantum"
+        },
+        "recall": {
+            "classical": 0.8823529411764706,
+            "quantum": 0.8,
+            "difference_percentage_points": -8.23529411764705,
+            "better": "Classical"
+        },
+        "f1_score": {
+            "classical": 0.8823529411764706,
+            "quantum": 0.8774193548387097,
+            "difference_percentage_points": -0.49335863377608646,
+            "better": "Classical"
+        },
+        "false_positive_rate": {
+            "classical": 0.6666666666666666,
+            "quantum": 0.13333333333333333,
+            "difference_percentage_points": -53.333333333333336,
+            "better": "Quantum"
+        }
+    },
+    "execution_time": {
+        "training_time_ratio": 305.38148441620956,
+        "inference_time_ratio": 712.2842883069173
+    },
+    "relative_fpr_reduction_percent": 80.0,
+    "confusion_matrices": {
+        "classical": [
+            [
+                5,
+                10
+            ],
+            [
+                10,
+                75
+            ]
+        ],
+        "quantum": [
+            [
+                13,
+                2
+            ],
+            [
+                17,
+                68
+            ]
+        ]
+    },
+    "limitations": [
+        "Small experimental dataset",
+        "Single train-test split",
+        "Class imbalance",
+        "Four PCA-reduced features",
+        "Exact statevector simulation",
+        "Single-run timing measurements",
+        "No demonstrated general quantum advantage"
+    ]
+}
