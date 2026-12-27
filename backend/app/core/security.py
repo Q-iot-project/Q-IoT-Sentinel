@@ -55,6 +55,10 @@ def verify_device_token(
         )
 
 
+class IntegrityMismatch(HTTPException):
+    """A device supplied valid credentials but its signature did not match."""
+
+
 def verify_telemetry_signature(
     device_id: str,
     sensor_id: str,
@@ -100,7 +104,7 @@ def verify_telemetry_signature(
         expected_signature,
         signature
     ):
-        raise HTTPException(
+        raise IntegrityMismatch(
             status_code=401,
             detail="Telemetry integrity verification failed"
         )

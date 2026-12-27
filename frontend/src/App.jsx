@@ -267,12 +267,12 @@ const predictionColumns = [
 const metricColumns = [
   { key: 'model_type', label: 'Model Type',
     render: row => row.model_type ?? row.model ?? '—' },
-  { key: 'model_version', label: 'Version' },
+  { key: 'model_version', label: 'Experiment' },
   { key: 'accuracy', label: 'Accuracy' },
   { key: 'precision', label: 'Precision' },
   { key: 'recall', label: 'Recall' },
   { key: 'f1', label: 'F1-score' },
-  { key: 'latency_ms', label: 'Latency (ms)' }
+  { key: 'latency_ms', label: 'Batch (ms)', render: row => row.latency_ms?.toFixed(3) ?? '—' }
 ]
 
 const benchmarkColumns = [
@@ -472,7 +472,7 @@ function ResearchResults() {
 
 function App() {
   const [page, setPage] = useState('overview')
-  const [source, setSource] = useState('demo')
+  const [source, setSource] = useState(import.meta.env.VITE_LAB === '1' ? 'api' : 'demo')
   const [mobileMenu, setMobileMenu] = useState(false)
 
   const [refresh, setRefresh] = useState(0)
@@ -480,7 +480,7 @@ function App() {
   const [statuses, setStatuses] = useState({})
   const [errors, setErrors] = useState({})
   const [lastRefresh, setLastRefresh] = useState(null)
-  const [autoRefresh, setAutoRefresh] = useState(false)
+  const [autoRefresh, setAutoRefresh] = useState(import.meta.env.VITE_LAB === '1')
 
   const [deviceStatus, setDeviceStatus] = useState('All')
   const [telemetryDevice, setTelemetryDevice] = useState('All')
@@ -1196,7 +1196,7 @@ function App() {
         <ResearchResults />
         {!isDemo && endpoints.mlMetrics && <Panel
           title="Model performance from API"
-          subtitle="Actual measured evaluation results only. Score scales require confirmation."
+          subtitle="Offline evaluations grouped by experiment. Batch times and scores use different evaluation sets."
         >
           {sectionState('mlMetrics',
             records('mlMetrics').length ? (
@@ -1331,7 +1331,7 @@ function App() {
 
         <Panel
           title={local ? 'Local cryptography results' : 'API cryptography results'}
-          subtitle={local ? 'Recorded on Windows. Primitive byte counts include key material. Raw totals exclude JSON framing.' : 'API-reported latency and sizes.'}
+          subtitle={local ? 'Recorded on Windows. Primitive byte counts include key material. Raw totals exclude JSON framing.' : 'Recorded offline benchmark measurements from the project API.'}
           action={<button className="button" disabled={!rows.length}
             onClick={() => exportCsv(local ? 'local-pqc.csv' : 'api-pqc.csv',
               rows, benchmarkColumns.map(c => c.key))}>

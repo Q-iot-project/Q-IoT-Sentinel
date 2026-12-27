@@ -116,3 +116,32 @@ def test_with_real_models(client):
     items = client.get("/api/detections", headers=READ).json()["detections"]
     assert {item["source"] for item in items} == {"sensor", "network"}
     assert all(0 <= item["score"] <= 1 for item in items)
+
+
+def test_dashboard_security_records(client):
+    for path in ("security-events", "alerts", "ml-metrics", "pqc-benchmarks"):
+        assert client.get("/api/" + path).status_code == 401
+        assert client.get("/api/" + path, headers=READ).status_code == 200
+    scenario = dict(event_id="lab-01", device_id="device01", event_type="attack",
+                    ground_truth_label="attack", attack_type="Sensor Manipulation",
+                    timestamp="2026-12-24T12:00:00Z", source="simulation")
+    url = "/api/security-events"
+    assert client.post(url, json=scenario, headers=READ).status_code == 401
+    assert client.post(url, json=dict(scenario, attack_type=None), headers=ADMIN).status_code == 422
+    assert client.post(url, json=scenario, headers=ADMIN).status_code == 201
+    assert client.post(url, json=scenario, headers=ADMIN).status_code == 409
+    assert client.get(url, headers=READ).json()["events"][0]["event_id"] == "lab-01"
+    payload = dict(DEVICES[0], value=27, timestamp=int(time.time()), signature="0"*64)
+    assert client.post("/api/v1/telemetry/", json=payload).status_code == 401
+    assert client.get("/api/alerts", headers=READ).json()["count"] == 0
+    response = client.post("/api/v1/telemetry/", json=payload, headers={"X-Device-Token": "fixture"})
+    assert response.status_code == 401
+    alerts = client.get("/api/alerts", headers=READ).json()["alerts"]
+    assert len(alerts) == 1 and alerts[0]["status"] == "New"
+    assert "signature" not in alerts[0]
+    assert client.get("/api/readings", headers=READ).json()["count"] == 0
+    assert client.get("/api/detections", headers=READ).json()["count"] == 0
+    path = "/api/alerts/" + alerts[0]["alert_id"] + "/resolve"
+    assert client.patch(path, headers=READ).status_code == 401
+    assert client.patch(path, headers=ADMIN).json()["status"] == "Resolved"
+    assert client.get("/api/alerts", headers=READ).json()["alerts"][0]["status"] == "Resolved"

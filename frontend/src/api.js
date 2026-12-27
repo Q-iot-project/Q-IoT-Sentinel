@@ -13,10 +13,16 @@ const endpointKeys = {
 
 export const API_SECTIONS = Object.keys(endpointKeys)
 
+const localPaths = {
+  devices: 'devices', readings: 'readings', detections: 'detections',
+  events: 'security-events', alerts: 'alerts',
+  mlMetrics: 'ml-metrics', pqcBenchmarks: 'pqc-benchmarks'
+}
+
 export const endpoints = Object.fromEntries(
   Object.entries(endpointKeys).map(([key, envKey]) => [
     key,
-    env[envKey]?.trim() || (env.DEV && ['devices', 'readings', 'detections'].includes(key) ? '/api/' + key : '')
+    env[envKey]?.trim() || (env.DEV ? '/api/' + localPaths[key] : '')
   ])
 )
 

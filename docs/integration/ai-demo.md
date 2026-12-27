@@ -2,13 +2,13 @@
 
 ## Run a disposable demonstration
 
-Start Docker Desktop with Linux containers. From a clean checkout of this branch with Python 3.10+ and Docker available, run the following command from the repository root.
+Start Docker Desktop with Linux containers. On Windows, extract the project archive and double-click Start-Demo.cmd to open the lab in your browser after its checks pass. From a clean checkout of this branch with Python 3.10+ and Docker available, run the following command from the repository root.
 
 ```powershell
 python scripts/demo_ai.py
 ```
 
-Open http://127.0.0.1:5174 and choose **API** and **Auto Refresh**. Open **AI Intelligence** and select **Source**. Choose **network** for the offline examples, or **sensor** for live simulated readings. The default view shows the newest 50 predictions, so the early network examples eventually move outside it. The dashboard opens in demo mode until you select API. The API demo covers devices, readings and detections. Other panels may show missing endpoints.
+Open http://127.0.0.1:5174 in the lab. API mode and automatic refresh are enabled by default in this container. Open **AI Intelligence** and select **Source**. Choose **network** for the offline examples, or **sensor** for live simulated readings. The default view shows the newest 50 predictions, so the early network examples eventually move outside it. Outside this lab choose API manually. The lab checks seven authenticated feeds through Vite before reporting success.
 
 The script builds the API and UI images, starts temporary PostgreSQL, runs migrations and seeds the devices, starts an authenticated Mosquitto broker and the main-branch MQTT bridge, then launches the three sensor simulators. It sends two offline network reference inputs and checks both prediction sources through Vite. Allow time for the first image builds and at least 20 uninterrupted samples. Use Ctrl+C for cleanup or run with `--check` to exit after verification. The lab removes its own temporary database on exit. Existing local PostgreSQL, MQTT and .env files are not used. Docker images remain cached. The lab uses generated credentials visible to local Docker administrators. It is for development only.
 
@@ -33,3 +33,13 @@ docker run --rm --network none qiot-ai:lab
 ```
 
 The sensor model comes from Zaid's 494e34c. Its size and SHA-256 pin match the tracked artifact and sensor specification. The simulator uses Laith's a6f568f scripts, with network fixtures from 3e77908. The Docker MQTT configuration comes from 514e1b4. The main API bridge is the single ingestion path.
+
+## Security Center and evaluation data
+
+Run Alembic through f73ab31018dd and reapply the supplied role grants after upgrading a persistent installation. The new tables are simulation_events and security_alerts. Existing /events stays separate for compatibility.
+
+- POST /api/security-events requires an admin bearer token and an existing device. Use the security event fields from the integration contract. Duplicate IDs return 409. An event alone never creates an alert.
+- The lab submits one synthetic bad-signature fixture. Only a current, well-formed reading with valid device credentials and mismatched HMAC raises a telemetry integrity alert. The rejected sample never enters telemetry. Medium is a proposed lab severity pending team review. It signals an integrity mismatch and does not identify an attacker. PATCH /api/alerts/{alert_id}/resolve is admin only.
+- GET /api/security-events and GET /api/alerts use the same dashboard read credential as /api/detections. They return the newest 50 records by default.
+- GET /api/ml-metrics and GET /api/pqc-benchmarks return offline snapshots from frontend/src/evaluation.json and frontend/src/benchmark_results.json at 1d20690. Batch times describe the original experiments. Quantum experiments and cryptographic benchmarks do not run on incoming MQTT messages.
+- The demo does not ingest incomplete network observations. Refer to ../ai/network_simulator_compatibility_report.md for the limitations.
