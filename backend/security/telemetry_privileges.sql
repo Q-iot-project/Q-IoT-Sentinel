@@ -15,4 +15,7 @@ GRANT INSERT ON TABLE public.telemetry TO qiot_telemetry_service;
 GRANT USAGE ON SEQUENCE public.telemetry_id_seq TO qiot_telemetry_service;
 REVOKE ALL ON TABLE public.predictions FROM PUBLIC, qiot_telemetry_service;
 GRANT SELECT, INSERT ON TABLE public.predictions TO qiot_telemetry_service;
+REVOKE ALL ON TABLE public.simulation_events, public.security_alerts FROM PUBLIC, qiot_telemetry_service;
+GRANT SELECT, INSERT ON TABLE public.simulation_events, public.security_alerts TO qiot_telemetry_service;
+GRANT UPDATE (status) ON TABLE public.security_alerts TO qiot_telemetry_service;
 COMMIT;

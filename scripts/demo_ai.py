@@ -87,19 +87,32 @@ def main(sim):
     run("sensors", "qiot-api:lab", "python", "/sim/run_all_sensors.py",
         env={**keys, **{d.upper()+"_MQTT_PASSWORD": passwords[d] for d in DEVICES}},
         options=(*shared, "--mount", f"type=bind,src={sim},dst=/sim,readonly"))
-    run("ui", "qiot-ui:lab", options=shared, env=dashboard)
+    run("ui", "qiot-ui:lab", options=shared, env={**dashboard, "VITE_LAB": "1"})
     samples = json.loads((ROOT / "network_simulation/samples/reference_inputs.json").read_text())
     # Only the validated inputs cross the predictor boundary. No labels are sent.
     docker("exec", "-i", api, "python", "-c", """
-import httpx, sys, os, json
+import httpx, sys, os, json, time
+from datetime import datetime, timezone
 with httpx.Client(base_url='http://127.0.0.1:8000', timeout=60, trust_env=False) as client:
+    admin = {"Authorization": "Bearer " + os.environ["ADMIN_API_TOKEN"]}
+    scenario = dict(event_id="lab-integrity-01", device_id="device01", event_type="attack",
+                    attack_type="Sensor Manipulation", ground_truth_label="attack",
+                    timestamp=datetime.now(timezone.utc).isoformat(), source="simulation")
+    client.post("/api/security-events", json=scenario, headers=admin).raise_for_status()
+    # One intentional negative test confined to the disposable loopback service.
+    fixture = dict(device_id="device01", sensor_id="temp_sensor_01", sensor_type="temperature",
+                   unit="C", value=27.0, timestamp=int(time.time()), signature="0"*64)
+    rejected = client.post("/api/v1/telemetry/", json=fixture,
+                           headers={"X-Device-Token": os.environ["DEVICE01_API_TOKEN"]})
+    if rejected.status_code != 401:
+        raise RuntimeError("Expected rejection of synthetic integrity fixture")
     for features in json.load(sys.stdin):
         response = client.post('/api/predictions/network', json=dict(device_id='device01', features=features),
                                headers={'Authorization': 'Bearer ' + os.environ['ADMIN_API_TOKEN']})
         response.raise_for_status()
         print('Offline network reference:', response.json()['prediction'])
 """, stdin=json.dumps([s["features"] for s in samples["samples"]]))
-    print("Open http://127.0.0.1:5174 and select API. Checking all three sensors...", flush=True)
+    print("Open http://127.0.0.1:5174 in API mode. Checking all three sensors...", flush=True)
     wait(api, "python", "-c", "import socket; socket.create_connection(('127.0.0.1',5173),2)")
     docker("exec", api, "python", "-c", """
 import httpx, time
@@ -110,6 +123,13 @@ with httpx.Client(base_url='http://127.0.0.1:5173', trust_env=False) as client:
         rows = r.json()['detections']
         if ({r['device_id'] for r in rows if r['source']=='sensor'} == {'device01','device02','device03'}
                 and any(r['source']=='network' for r in rows)):
+            for path, key in [('security-events', 'events'), ('alerts', 'alerts'),
+                              ('ml-metrics', 'mlMetrics'), ('pqc-benchmarks', 'pqcBenchmarks'),
+                              ('devices', 'devices'), ('readings', 'readings')]:
+                payload = client.get('/api/' + path).raise_for_status().json()
+                if not payload.get(key):
+                    raise RuntimeError('Missing dashboard data for ' + path)
+            print('PASS: all seven dashboard feeds returned records')
             print('PASS: both prediction sources and all three devices through the UI proxy')
             break
         time.sleep(2)
@@ -119,6 +139,9 @@ with httpx.Client(base_url='http://127.0.0.1:5173', trust_env=False) as client:
     print("Press Ctrl+C to dispose of this demo database and containers.", flush=True)
     if '--check' in sys.argv:
         return
+    if "--open" in sys.argv:
+        import webbrowser
+        webbrowser.open("http://127.0.0.1:5174")
     while True:
         time.sleep(5)
         for name in containers:

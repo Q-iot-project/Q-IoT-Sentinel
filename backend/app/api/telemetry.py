@@ -1,5 +1,8 @@
 
+from datetime import datetime, timezone
+from uuid import uuid4
 import time
+from app.models.db_models import SecurityAlert
 from app.services.predictions import predict_sensor
 import logging
 
@@ -18,6 +21,7 @@ from app.database import get_db
 from app.models.telemetry import TelemetryInput
 
 from app.core.security import (
+    IntegrityMismatch,
     verify_device_token,
     verify_backend_token,
     verify_telemetry_signature
@@ -80,15 +84,20 @@ def receive_telemetry(
             detail="Telemetry timestamp is invalid or expired"
         )
 
-    verify_telemetry_signature(
-        device_id=data.device_id,
-        sensor_id=data.sensor_id,
-        sensor_type=data.sensor_type,
-        value=data.value,
-        unit=data.unit,
-        timestamp=data.timestamp,
-        signature=data.signature
-    )
+    try:
+        verify_telemetry_signature(**data.model_dump())
+    except IntegrityMismatch:
+        try:
+            db.add(SecurityAlert(
+                alert_id=str(uuid4()), device_id=data.device_id,
+                alert_type="Telemetry integrity mismatch",
+                severity="Medium", status="New", timestamp=datetime.now(timezone.utc)
+            ))
+            db.commit()
+        except SQLAlchemyError:
+            db.rollback()
+            logger.error("Could not persist integrity alert")
+        raise
 
     try:
 
