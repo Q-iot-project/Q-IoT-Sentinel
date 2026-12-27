@@ -1,4 +1,6 @@
 
+const env = import.meta.env ?? {}
+
 const endpointKeys = {
   devices: 'VITE_DEVICES_API_URL',
   readings: 'VITE_READINGS_API_URL',
@@ -14,7 +16,7 @@ export const API_SECTIONS = Object.keys(endpointKeys)
 export const endpoints = Object.fromEntries(
   Object.entries(endpointKeys).map(([key, envKey]) => [
     key,
-    import.meta.env[envKey] ?? (import.meta.env.DEV && ['devices', 'readings', 'detections'].includes(key) ? '/api/' + key : '')
+    env[envKey]?.trim() || (env.DEV && ['devices', 'readings', 'detections'].includes(key) ? '/api/' + key : '')
   ])
 )
 
@@ -25,7 +27,7 @@ const allowedFields = {
   ],
   readings: [
     'device_id', 'sensor_id', 'sensor_type',
-    'value', 'unit', 'timestamp', 'message_id'
+    'id', 'value', 'unit', 'timestamp', 'received_at', 'message_id'
   ],
   events: [
     'event_id', 'device_id', 'event_type',
@@ -49,7 +51,7 @@ const allowedFields = {
   pqcBenchmarks: [
     'id', 'algorithm', 'operation', 'latency_ms',
     'input_bytes', 'output_bytes',
-    'overhead_bytes', 'iterations', 'status'
+    'overhead_bytes', 'iterations', 'status', 'median_ms', 'p95_ms'
   ]
 }
 
@@ -71,6 +73,10 @@ function normalizeDeviceStatus(value) {
 export function normalizeSection(section, payload) {
   if (!Object.hasOwn(allowedFields, section)) {
     throw new Error('Unsupported API section')
+  }
+
+  if (section === 'pqcBenchmarks' && Array.isArray(payload?.benchmarks)) {
+    payload = payload.benchmarks
   }
 
   const records = Array.isArray(payload)
@@ -125,6 +131,21 @@ export function normalizeSection(section, payload) {
       ) {
         throw new Error('Invalid telemetry record')
       }
+    }
+
+    if (section === 'detections' && (
+      !safe.prediction_id || !safe.device_id || !safe.model_type ||
+      !safe.prediction || !Number.isFinite(timestampValue(safe.timestamp)) ||
+      (safe.score != null && !Number.isFinite(safe.score))
+    )) {
+      throw new Error('Invalid prediction record')
+    }
+
+    if (section === 'pqcBenchmarks' && (
+      !safe.algorithm || !safe.operation || !Number.isFinite(safe.latency_ms) ||
+      safe.latency_ms < 0 || !Number.isInteger(safe.iterations) || safe.iterations < 1
+    )) {
+      throw new Error('Invalid benchmark record')
     }
 
     return safe
@@ -184,7 +205,7 @@ export function formatTimestamp(value) {
 
   return date.toISOString()
     .replace('T', ' ')
-    .replace('.000Z', ' UTC')
+    .replace(/(?:\.000)?Z$/, ' UTC')
 }
 
 export function latestFirst(a, b) {

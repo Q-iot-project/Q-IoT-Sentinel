@@ -1,0 +1,50 @@
+{
+  "protocol": "pqc-integration-v1-preview",
+  "warmup": 5,
+  "benchmarks": [
+    {
+      "algorithm": "PQC JSON preview",
+      "operation": "temperature",
+      "iterations": 100,
+      "input_bytes": 207,
+      "output_bytes": 6411,
+      "overhead_bytes": 6204,
+      "latency_ms": 17.133492,
+      "median_ms": 16.878918,
+      "p95_ms": 23.326006,
+      "status": "PASS"
+    },
+    {
+      "algorithm": "PQC JSON preview",
+      "operation": "pressure",
+      "iterations": 100,
+      "input_bytes": 209,
+      "output_bytes": 6411,
+      "overhead_bytes": 6202,
+      "latency_ms": 14.386819,
+      "median_ms": 14.255247,
+      "p95_ms": 20.556037,
+      "status": "PASS"
+    },
+    {
+      "algorithm": "PQC JSON preview",
+      "operation": "water-flow",
+      "iterations": 100,
+      "input_bytes": 210,
+      "output_bytes": 6415,
+      "overhead_bytes": 6205,
+      "latency_ms": 9.854438,
+      "median_ms": 9.630607,
+      "p95_ms": 10.964825,
+      "status": "PASS"
+    }
+  ],
+  "generated_at": "2026-12-27T01:43:58.167806+00:00",
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "architecture": "x86_64",
+    "pqcrypto": "1.0.0",
+    "cryptography": "50.0.2"
+  }
+}
