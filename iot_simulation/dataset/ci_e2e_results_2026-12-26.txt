@@ -1,0 +1,31 @@
+Q-IoT Sentinel — Disposable IoT integration evidence
+Date: 2026-12-26
+Source commit: d9f654e0c75b8f8065f2a6d893a1124b0faef4f2
+GitHub Actions run: https://github.com/Q-iot-project/Q-IoT-Sentinel/actions/runs/51960391068
+Job: disposable-iot (success), ID 160652082427
+
+Tested environment: CPython 3.14.10, Paho MQTT 2.2.0, python-dotenv 1.2.4,
+Mosquitto 2.0.18 (Ubuntu package 2.0.18-1build3), PostgreSQL 16.16,
+FastAPI 0.162.2, SQLAlchemy 2.1.9, psycopg 3.3.9.
+PostgreSQL image digest: sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+
+Simulator scripts: all 10 passed, including the secure MQTT publisher mock test.
+Dataset regression: Ran 2 tests in 1.214s — OK.
+Alembic migration a661657ab1c0 applied; devices seeded successfully.
+
+Sanitized observed acceptance output:
+Broker: PASS (authenticated loopback fixture)
+Backend health: PASS
+MQTT publishers -> authenticated consumer -> FastAPI -> PostgreSQL: PASS
+Dashboard GET counts equal database counts: PASS
+device01: 3 accepted records
+device02: 3 accepted records
+device03: 3 accepted records
+Total: 9 persisted and retrieved records
+Three-device online status and telemetry field mapping: PASS
+Simulator launcher clean shutdown: PASS
+
+Scope: disposable CI-only environment, current v0.2 fields, three normal devices,
+actual PostgreSQL reads and dashboard API; not a React browser, live PQC or
+replay-protection test. This is distinct from the historical 51-record test.
+No real credentials or raw application payload logs included here.

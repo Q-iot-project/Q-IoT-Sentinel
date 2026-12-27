@@ -1,0 +1,59 @@
+name: IoT simulator and dataset validation
+on:
+  pull_request:
+    paths:
+      - 'iot_simulation/**'
+      - '.github/workflows/iot-simulation-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  disposable-iot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+        env:
+          POSTGRES_DB: qiot_iot_test
+          POSTGRES_USER: postgres
+          # Public, disposable runner fixture only (not a project credential).
+          POSTGRES_PASSWORD: disposable-iot-ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d qiot_iot_test"
+          --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      QIOT_RUN_DISPOSABLE_E2E: '1'
+      DB_HOST: '127.0.0.1'
+      DB_PORT: '5432'
+      DB_NAME: qiot_iot_test
+      DB_USER: postgres
+      DB_PASSWORD: disposable-iot-ci-only
+      PYTHONPATH: ${{ github.workspace }}/backend:${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.10'
+      - name: Install declared team dependencies
+        run: python -m pip install -r backend/requirements.txt -r iot_simulation/requirements.txt
+      - name: Simulator test scripts and dataset regression tests
+        run: |
+          for test in iot_simulation/test_*.py; do python "$test"; done
+          python iot_simulation/dataset/test_dataset_validation.py -v
+      - name: Install local broker and prepare disposable database
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mosquitto=2.0.18-1build3
+          sudo systemctl stop mosquitto.service
+          mosquitto -h | head -n 1
+          python -m alembic -c backend/alembic.ini upgrade head
+          python -m app.seed_devices
+      - name: End-to-end simulator, MQTT, FastAPI, PostgreSQL and dashboard API
+        run: python iot_simulation/ci_e2e_disposable.py

@@ -1,0 +1,42 @@
+Q-IoT Sentinel — Simulation and Dataset V2 review
+Date: 2026-12-26
+Source: feature/synthetic-dataset-v2 commit 8286ac6b34975b17b8af7ae48fc295fd86d0476a + validator follow-up
+Python 3.12.16
+
+Regenerated canonical CSV SHA-256:
+0cc86cd3f0ec78f2f2713dee06de1638993f3aa789600e1df235cbcc188d771e  iot_simulation/dataset/sensor_dataset.csv
+Missing coverage: 0
+Total records: 30000
+Simulation runs: 5
+Anomaly sequences: 317
+Short sequences: 0
+Schema validation: PASSED
+Device validation: PASSED
+Timestamp validation: PASSED
+Run ID validation: PASSED
+Run class balance: PASSED
+Sequence integrity: PASSED
+Normal value validation: PASSED
+Anomaly coverage: PASSED
+ALL VALIDATION TESTS PASSED
+
+test_canonical_dataset_and_validator (__main__.DatasetValidationTests.test_canonical_dataset_and_validator) ... ok
+test_missing_anomaly_in_one_run_fails_even_with_global_coverage (__main__.DatasetValidationTests.test_missing_anomaly_in_one_run_fails_even_with_global_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.967s
+
+OK
+
+Existing simulator scripts (nine re-run; Paho-dependent publisher script skipped):
+PASS test_device_config.py
+PASS test_env_loading.py
+PASS test_hmac_compatibility.py
+PASS test_pressure.py
+PASS test_run_all_sensors.py
+SKIP test_secure_mqtt_publisher.py: paho-mqtt not installed
+PASS test_telemetry_payload.py
+PASS test_telemetry_security.py
+PASS test_temperature.py
+PASS test_water_flow.py
+Scope: no fresh live MQTT/PostgreSQL/dashboard test.

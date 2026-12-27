@@ -1,0 +1,543 @@
+
+Simulation Run: 31f05413-aba7-5b76-949a-ffb57a7df85d
+device01 Normal: 1000 Attack: 1000
+Temporal distribution:
+Period 1: 54.0% attacks
+
+Per-run anomaly coverage:
+Period 2: 47.5% attacks
+
+Per-run anomaly coverage:
+Period 3: 50.5% attacks
+
+Per-run anomaly coverage:
+Period 4: 52.5% attacks
+
+Per-run anomaly coverage:
+Period 5: 37.0% attacks
+
+Per-run anomaly coverage:
+Period 6: 59.5% attacks
+
+Per-run anomaly coverage:
+Period 7: 52.0% attacks
+
+Per-run anomaly coverage:
+Period 8: 48.5% attacks
+
+Per-run anomaly coverage:
+Period 9: 63.5% attacks
+
+Per-run anomaly coverage:
+Period 10: 35.0% attacks
+
+Per-run anomaly coverage:
+device02 Normal: 1000 Attack: 1000
+Temporal distribution:
+Period 1: 62.0% attacks
+
+Per-run anomaly coverage:
+Period 2: 27.5% attacks
+
+Per-run anomaly coverage:
+Period 3: 75.5% attacks
+
+Per-run anomaly coverage:
+Period 4: 29.5% attacks
+
+Per-run anomaly coverage:
+Period 5: 57.5% attacks
+
+Per-run anomaly coverage:
+Period 6: 61.5% attacks
+
+Per-run anomaly coverage:
+Period 7: 37.5% attacks
+
+Per-run anomaly coverage:
+Period 8: 51.0% attacks
+
+Per-run anomaly coverage:
+Period 9: 41.5% attacks
+
+Per-run anomaly coverage:
+Period 10: 56.5% attacks
+
+Per-run anomaly coverage:
+device03 Normal: 1000 Attack: 1000
+Temporal distribution:
+Period 1: 55.5% attacks
+
+Per-run anomaly coverage:
+Period 2: 51.5% attacks
+
+Per-run anomaly coverage:
+Period 3: 43.5% attacks
+
+Per-run anomaly coverage:
+Period 4: 43.5% attacks
+
+Per-run anomaly coverage:
+Period 5: 60.5% attacks
+
+Per-run anomaly coverage:
+Period 6: 48.0% attacks
+
+Per-run anomaly coverage:
+Period 7: 48.0% attacks
+
+Per-run anomaly coverage:
+Period 8: 50.0% attacks
+
+Per-run anomaly coverage:
+Period 9: 47.0% attacks
+
+Per-run anomaly coverage:
+Period 10: 52.5% attacks
+
+Per-run anomaly coverage:
+
+Simulation Run: 406761c2-c84d-5d28-ad3a-2b0085e297ec
+device01 Normal: 1000 Attack: 1000
+Temporal distribution:
+Period 1: 46.5% attacks
+
+Per-run anomaly coverage:
+Period 2: 66.0% attacks
+
+Per-run anomaly coverage:
+Period 3: 41.0% attacks
+
+Per-run anomaly coverage:
+Period 4: 47.5% attacks
+
+Per-run anomaly coverage:
+Period 5: 43.0% attacks
+
+Per-run anomaly coverage:
+Period 6: 49.5% attacks
+
+Per-run anomaly coverage:
+Period 7: 50.5% attacks
+
+Per-run anomaly coverage:
+Period 8: 53.5% attacks
+
+Per-run anomaly coverage:
+Period 9: 64.0% attacks
+
+Per-run anomaly coverage:
+Period 10: 38.5% attacks
+
+Per-run anomaly coverage:
+device02 Normal: 1000 Attack: 1000
+Temporal distribution:
+Period 1: 39.0% attacks
+
+Per-run anomaly coverage:
+Period 2: 53.0% attacks
+
+Per-run anomaly coverage:
+Period 3: 63.5% attacks
+
+Per-run anomaly coverage:
+Period 4: 49.0% attacks
+
+Per-run anomaly coverage:
+Period 5: 45.5% attacks
+
+Per-run anomaly coverage:
+Period 6: 57.5% attacks
+
+Per-run anomaly coverage:
+Period 7: 47.5% attacks
+
+Per-run anomaly coverage:
+Period 8: 49.0% attacks
+
+Per-run anomaly coverage:
+Period 9: 50.0% attacks
+
+Per-run anomaly coverage:
+Period 10: 46.0% attacks
+
+Per-run anomaly coverage:
+device03 Normal: 1000 Attack: 1000
+Temporal distribution:
+Period 1: 50.0% attacks
+
+Per-run anomaly coverage:
+Period 2: 51.5% attacks
+
+Per-run anomaly coverage:
+Period 3: 39.5% attacks
+
+Per-run anomaly coverage:
+Period 4: 65.5% attacks
+
+Per-run anomaly coverage:
+Period 5: 47.5% attacks
+
+Per-run anomaly coverage:
+Period 6: 39.0% attacks
+
+Per-run anomaly coverage:
+Period 7: 44.5% attacks
+
+Per-run anomaly coverage:
+Period 8: 66.5% attacks
+
+Per-run anomaly coverage:
+Period 9: 53.0% attacks
+
+Per-run anomaly coverage:
+Period 10: 43.0% attacks
+
+Per-run anomaly coverage:
+
+Simulation Run: 5b82b1e2-6715-59a2-b478-732c2a13c254
+device01 Normal: 1000 Attack: 1000
+Temporal distribution:
+Period 1: 45.0% attacks
+
+Per-run anomaly coverage:
+Period 2: 58.5% attacks
+
+Per-run anomaly coverage:
+Period 3: 37.5% attacks
+
+Per-run anomaly coverage:
+Period 4: 53.0% attacks
+
+Per-run anomaly coverage:
+Period 5: 65.5% attacks
+
+Per-run anomaly coverage:
+Period 6: 49.5% attacks
+
+Per-run anomaly coverage:
+Period 7: 45.0% attacks
+
+Per-run anomaly coverage:
+Period 8: 44.0% attacks
+
+Per-run anomaly coverage:
+Period 9: 53.5% attacks
+
+Per-run anomaly coverage:
+Period 10: 48.5% attacks
+
+Per-run anomaly coverage:
+device02 Normal: 1000 Attack: 1000
+Temporal distribution:
+Period 1: 43.5% attacks
+
+Per-run anomaly coverage:
+Period 2: 46.5% attacks
+
+Per-run anomaly coverage:
+Period 3: 67.5% attacks
+
+Per-run anomaly coverage:
+Period 4: 49.5% attacks
+
+Per-run anomaly coverage:
+Period 5: 50.5% attacks
+
+Per-run anomaly coverage:
+Period 6: 44.0% attacks
+
+Per-run anomaly coverage:
+Period 7: 41.0% attacks
+
+Per-run anomaly coverage:
+Period 8: 56.5% attacks
+
+Per-run anomaly coverage:
+Period 9: 58.0% attacks
+
+Per-run anomaly coverage:
+Period 10: 43.0% attacks
+
+Per-run anomaly coverage:
+device03 Normal: 1000 Attack: 1000
+Temporal distribution:
+Period 1: 43.5% attacks
+
+Per-run anomaly coverage:
+Period 2: 53.5% attacks
+
+Per-run anomaly coverage:
+Period 3: 52.0% attacks
+
+Per-run anomaly coverage:
+Period 4: 48.0% attacks
+
+Per-run anomaly coverage:
+Period 5: 47.5% attacks
+
+Per-run anomaly coverage:
+Period 6: 52.5% attacks
+
+Per-run anomaly coverage:
+Period 7: 62.5% attacks
+
+Per-run anomaly coverage:
+Period 8: 49.5% attacks
+
+Per-run anomaly coverage:
+Period 9: 26.5% attacks
+
+Per-run anomaly coverage:
+Period 10: 64.5% attacks
+
+Per-run anomaly coverage:
+
+Simulation Run: be8a69cb-a3e1-5bce-9179-f592d324bb36
+device01 Normal: 1000 Attack: 1000
+Temporal distribution:
+Period 1: 45.0% attacks
+
+Per-run anomaly coverage:
+Period 2: 55.5% attacks
+
+Per-run anomaly coverage:
+Period 3: 52.0% attacks
+
+Per-run anomaly coverage:
+Period 4: 44.5% attacks
+
+Per-run anomaly coverage:
+Period 5: 48.0% attacks
+
+Per-run anomaly coverage:
+Period 6: 59.5% attacks
+
+Per-run anomaly coverage:
+Period 7: 40.0% attacks
+
+Per-run anomaly coverage:
+Period 8: 52.5% attacks
+
+Per-run anomaly coverage:
+Period 9: 54.5% attacks
+
+Per-run anomaly coverage:
+Period 10: 48.5% attacks
+
+Per-run anomaly coverage:
+device02 Normal: 1000 Attack: 1000
+Temporal distribution:
+Period 1: 43.5% attacks
+
+Per-run anomaly coverage:
+Period 2: 40.0% attacks
+
+Per-run anomaly coverage:
+Period 3: 65.0% attacks
+
+Per-run anomaly coverage:
+Period 4: 55.5% attacks
+
+Per-run anomaly coverage:
+Period 5: 46.5% attacks
+
+Per-run anomaly coverage:
+Period 6: 45.5% attacks
+
+Per-run anomaly coverage:
+Period 7: 56.5% attacks
+
+Per-run anomaly coverage:
+Period 8: 46.5% attacks
+
+Per-run anomaly coverage:
+Period 9: 53.5% attacks
+
+Per-run anomaly coverage:
+Period 10: 47.5% attacks
+
+Per-run anomaly coverage:
+device03 Normal: 1000 Attack: 1000
+Temporal distribution:
+Period 1: 54.5% attacks
+
+Per-run anomaly coverage:
+Period 2: 38.0% attacks
+
+Per-run anomaly coverage:
+Period 3: 59.0% attacks
+
+Per-run anomaly coverage:
+Period 4: 51.5% attacks
+
+Per-run anomaly coverage:
+Period 5: 32.5% attacks
+
+Per-run anomaly coverage:
+Period 6: 73.0% attacks
+
+Per-run anomaly coverage:
+Period 7: 37.5% attacks
+
+Per-run anomaly coverage:
+Period 8: 55.0% attacks
+
+Per-run anomaly coverage:
+Period 9: 41.5% attacks
+
+Per-run anomaly coverage:
+Period 10: 57.5% attacks
+
+Per-run anomaly coverage:
+
+Simulation Run: d7e810dd-78b3-5287-b8f6-249685546d29
+device01 Normal: 1000 Attack: 1000
+Temporal distribution:
+Period 1: 37.0% attacks
+
+Per-run anomaly coverage:
+Period 2: 63.5% attacks
+
+Per-run anomaly coverage:
+Period 3: 50.5% attacks
+
+Per-run anomaly coverage:
+Period 4: 49.0% attacks
+
+Per-run anomaly coverage:
+Period 5: 56.5% attacks
+
+Per-run anomaly coverage:
+Period 6: 45.0% attacks
+
+Per-run anomaly coverage:
+Period 7: 47.0% attacks
+
+Per-run anomaly coverage:
+Period 8: 47.5% attacks
+
+Per-run anomaly coverage:
+Period 9: 59.0% attacks
+
+Per-run anomaly coverage:
+Period 10: 45.0% attacks
+
+Per-run anomaly coverage:
+device02 Normal: 1000 Attack: 1000
+Temporal distribution:
+Period 1: 39.0% attacks
+
+Per-run anomaly coverage:
+Period 2: 58.5% attacks
+
+Per-run anomaly coverage:
+Period 3: 54.0% attacks
+
+Per-run anomaly coverage:
+Period 4: 55.0% attacks
+
+Per-run anomaly coverage:
+Period 5: 52.0% attacks
+
+Per-run anomaly coverage:
+Period 6: 43.5% attacks
+
+Per-run anomaly coverage:
+Period 7: 54.0% attacks
+
+Per-run anomaly coverage:
+Period 8: 58.0% attacks
+
+Per-run anomaly coverage:
+Period 9: 36.5% attacks
+
+Per-run anomaly coverage:
+Period 10: 49.5% attacks
+
+Per-run anomaly coverage:
+device03 Normal: 1000 Attack: 1000
+Temporal distribution:
+Period 1: 61.0% attacks
+
+Per-run anomaly coverage:
+Period 2: 37.5% attacks
+
+Per-run anomaly coverage:
+Period 3: 53.5% attacks
+
+Per-run anomaly coverage:
+Period 4: 42.0% attacks
+
+Per-run anomaly coverage:
+Period 5: 65.0% attacks
+
+Per-run anomaly coverage:
+Period 6: 41.5% attacks
+
+Per-run anomaly coverage:
+Period 7: 53.5% attacks
+
+Per-run anomaly coverage:
+Period 8: 43.0% attacks
+
+Per-run anomaly coverage:
+Period 9: 60.0% attacks
+
+Per-run anomaly coverage:
+Period 10: 43.0% attacks
+
+Per-run anomaly coverage:
+31f05413-aba7-5b76-949a-ffb57a7df85d device01 6/6 anomaly types
+31f05413-aba7-5b76-949a-ffb57a7df85d device02 6/6 anomaly types
+31f05413-aba7-5b76-949a-ffb57a7df85d device03 6/6 anomaly types
+406761c2-c84d-5d28-ad3a-2b0085e297ec device01 6/6 anomaly types
+406761c2-c84d-5d28-ad3a-2b0085e297ec device02 6/6 anomaly types
+406761c2-c84d-5d28-ad3a-2b0085e297ec device03 6/6 anomaly types
+5b82b1e2-6715-59a2-b478-732c2a13c254 device01 6/6 anomaly types
+5b82b1e2-6715-59a2-b478-732c2a13c254 device02 6/6 anomaly types
+5b82b1e2-6715-59a2-b478-732c2a13c254 device03 6/6 anomaly types
+be8a69cb-a3e1-5bce-9179-f592d324bb36 device01 6/6 anomaly types
+be8a69cb-a3e1-5bce-9179-f592d324bb36 device02 6/6 anomaly types
+be8a69cb-a3e1-5bce-9179-f592d324bb36 device03 6/6 anomaly types
+d7e810dd-78b3-5287-b8f6-249685546d29 device01 6/6 anomaly types
+d7e810dd-78b3-5287-b8f6-249685546d29 device02 6/6 anomaly types
+d7e810dd-78b3-5287-b8f6-249685546d29 device03 6/6 anomaly types
+
+Missing coverage: 0
+
+Total records: 30000
+Simulation runs: 5
+Anomaly sequences: 317
+Short sequences: 0
+
+Anomaly distribution:
+('device01', 'excessive_noise') 728
+('device01', 'gradual_drift') 714
+('device01', 'sensor_manipulation') 744
+('device01', 'spike') 748
+('device01', 'stuck_sensor') 1294
+('device01', 'sudden_drop') 772
+('device02', 'excessive_noise') 1252
+('device02', 'gradual_drift') 986
+('device02', 'sensor_manipulation') 603
+('device02', 'spike') 912
+('device02', 'stuck_sensor') 626
+('device02', 'sudden_drop') 621
+('device03', 'excessive_noise') 954
+('device03', 'gradual_drift') 440
+('device03', 'sensor_manipulation') 839
+('device03', 'spike') 1140
+('device03', 'stuck_sensor') 921
+('device03', 'sudden_drop') 706
+
+Schema validation: PASSED
+Device validation: PASSED
+Timestamp validation: PASSED
+Run ID validation: PASSED
+Run class balance: PASSED
+Sequence integrity: PASSED
+Normal value validation: PASSED
+Anomaly coverage: PASSED
+
+ALL VALIDATION TESTS PASSED
